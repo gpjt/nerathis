@@ -9,23 +9,26 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ## State of the repo
 
-- So far (11 December 2026): the water, a swimmer, the city, and a
-  connection to the server that only counts who is here. Giles tried the
+- So far (11 December 2026): the water, a swimmer, the city, other
+  visitors as dolphins, and signing in, joining in and chat from core.
+  No Places menu and no portals yet. Giles tried the
   water and the swimming on his desktop and phone before the city was
   built; the city is checked in headless Chromium only.
 - `src/00-core.js` helpers, renderer, the place's dimensions.
   `src/20-water.js` the seabed, the surface from below and above, the
   sky, light shafts, specks. `src/30-city.js` the seven places of the
   city, and what is solid in them. `src/60-swim.js` the swimmer: movement, floating and leaping at
-  the surface, collisions, keyboard, mouse and touch. `src/80-net.js` the
-  connection, as a watcher only. `src/90-main.js` start-up, the frame
+  the surface, collisions, keyboard, mouse and touch.
+  `src/70-dolphins.js` how other visitors look. `src/80-net.js` tells
+  core's visitors code about this place. `src/90-main.js` start-up, the frame
   loop and the tests' hooks. `src/page.html` the page.
 - `build.mjs` joins `wwwad-core`'s client and `src/*.js` into
   `dist/index.html`. `place.json` is what the server is told about the
   place. `scripts/serve.cjs` runs the server from `wwwad-core`.
 - `test/browser.cjs` is what the tests share. `test/swim.cjs` checks the
   swimming with no server. `test/server.cjs` checks the page against
-  core's real server. `test/shot.cjs` takes pictures.
+  core's real server, with another denizen there: watching, signing in,
+  joining in, seeing, moving and talking. `test/shot.cjs` takes pictures.
 - `wwwad-core` is a git dependency pinned to a commit in `package.json`.
   To take a newer core, change the commit there and run `npm install`.
 

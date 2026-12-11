@@ -83,9 +83,23 @@ has been checked in headless Chromium only.
   along the surface; looking down and pushing forward dives. Arriving
   faster, they leave the water, fall under gravity, and come back in.
   Nobody can fly: in the air there is nothing to push against.
-- **Other people**: the page connects to its server as a watcher and says
-  how many are here. Nobody is drawn, and there is no way to sign in or
-  join in yet.
+- **Other people are dolphins** (`src/70-dolphins.js`), about 2.6 m
+  long, grey-blue above and pale below, drawn where their visitor is (the
+  middle of the body). A visitor's colour is the colour of the eyes. The
+  tail beats as they move. They tilt nose up when rising and nose down
+  when diving, worked out from how they move, since the server says only
+  which way someone faces along the ground. Giles has not yet seen them:
+  whether eye colour is enough to tell people apart is for him to judge.
+- **Signing in, joining in, names and chat** are core's shared code, as
+  on the walking sites: a watcher sees dolphins named "Denizen 21" and
+  the like; "Sign in with Google", then a name and a colour, makes a
+  denizen. Enter opens the chat. A name is shown 0.62 m above the middle
+  of the body.
+- **The hint is at the top of the page**, not the bottom as on the
+  walking sites, where it ran into the chat's lines.
+- Not built: stepping aside from someone already at the spot one joins
+  in at. In water two visitors can be in one place without it looking
+  wrong for long.
 - **Colour**: the page uses a neutral tone mapping, not the filmic one the
   other sites use, which greyed the water.
 - **Stone's texture is laid by position in the world**, not by each
@@ -133,12 +147,24 @@ are for Giles to decide.
 7. **The frame loop and its resolution tuner were copied again**, a
    fifth time. That scaffolding is the clearest candidate for core, or
    for a template scene.
+8. **The visitors code needed three changes to stop assuming walking**
+   (made in core on 11 December 2026). It judged a jump by distance over
+   the ground only; it gave a site nothing to tilt a figure by; and it
+   measured how far off someone was from a head 1.6 m above their
+   position. Now people are eased in all three directions, each carries a
+   speed along the ground and a rate of rise, and the height comes from
+   the site. The chat box and the portal links needed no change beyond
+   their wording. All three came to core together, because the visitors
+   code calls the other two.
+9. **Core has no browser test of its own for that code.** On the walking
+   sites it is tested through the scenes; here, through this site. A
+   plain page in core that the three files can be tested against is
+   still to be written.
+10. **A site's tests can sign in through core's stand-in for Google**
+    with no extra set-up (shown by `test/server.cjs` here).
 
 ## Still to do, in order
 
-1. Other visitors drawn, as dolphins. This is where the walking sites'
-   `wwwad-visitors.js` comes across to core.
-2. Joining in, the chat box, and sign-in.
-3. A Places menu, portals out, and the three portals in from the other
+1. A Places menu, portals out, and the three portals in from the other
    sites.
-4. Deploying it.
+2. Deploying it.

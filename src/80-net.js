@@ -1,23 +1,19 @@
 // ===========================================================================
-// Other people. FOR NOW this only connects to the site's server as a watcher
-// and counts who is here: nobody is drawn, there is no chat and no way to join
-// in. Those come next, adapted from the walking sites' shared code. With no
-// server the page carries on alone.
+// Other people. The shared code from wwwad-core keeps the list of who is here,
+// their names over them, the chat box, and signing in and joining in; this
+// file tells it about Nerathis. How visitors look is in 70-dolphins.js. With
+// no server none of this shows, and the city is swum alone.
 // ===========================================================================
 
-const net = { client: null, state: 'off', people: new Map() };
-function bindNet() {
-  const meta = document.querySelector('meta[name="wwwad-server"]');
-  if (!meta || !/^https?:$/.test(location.protocol)) return;             // no server named, or the page was opened as a file
-  const url = new URL(meta.content, location.href); url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
-  const here = $('here');
-  const show = () => {
-    document.body.dataset.net = net.state === 'open' ? 'watch' : net.state === 'present' ? 'on' : 'off';
-    const n = net.people.size;
-    here.textContent = net.state === 'open' || net.state === 'present' ? (n === 0 ? 'Nobody else is here.' : n === 1 ? 'One other is here.' : n + ' others are here.') : '';
-  };
-  net.client = wwwadConnect({ url: url.href });
-  net.client.on('status', ({ state }) => { net.state = state; if (state === 'closed') net.people.clear(); show(); });
-  net.client.on('join', (person) => { net.people.set(person.id, person); show(); });
-  net.client.on('leave', (person) => { net.people.delete(person.id); show(); });
-}
+const net = wwwadVisitors({
+  url: wwwadServerUrl(), camera, view: canvas,
+  me: () => [P.x, P.y, P.z, P.yaw],                        // the middle of the body, and the way it faces along the ground
+  draw: (list) => drawVisitors(list),
+  headHeight: DOLPHIN.name,
+  labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),
+  chatOptions: {
+    buttonClass: 'chip',
+    onOpen() { input.keys.clear(); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); },      // typing is not swimming
+    onClose(byUser) { if (byUser) canvas.focus({ preventScroll: true }); },
+  },
+});

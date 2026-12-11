@@ -10,9 +10,8 @@ first site to be.
 
 11 December 2026: the water, a swimmer that can be steered, and the city
 (a temple, a theatre, houses, an aqueduct, a tower and a well round a
-paved circle). It connects to its server as a watcher and counts who is
-there. Not yet: other visitors drawn (they are to be dolphins), chat,
-signing in and joining in, portals. See `docs/DESIGN.md`.
+paved circle). Other visitors are dolphins; signing in, joining in and chat
+work as on the other sites. Not yet: a Places menu, and portals. See `docs/DESIGN.md`.
 
 ## Commands
 

@@ -10,6 +10,9 @@
 // ===========================================================================
 
 const SWIM = { cruise: 3.4, hurry: 7.2, back: 1.8, turn: 1.9, radius: 0.5, float: 0.22, gravity: 9.8, step: 0.65 };       // metres a second, radians a second, metres
+// The city's places: name, x, y, z, heading in degrees (0 = north, 90 = west). The same list is in place.json, which the server reads;
+// a test checks that the two agree.
+const PLACES = [['The Round', 0, 6, 30, 0], ['Temple', 0, 6, -22, 0], ['Theatre', -30, 8, 4, 90], ['Houses', 14, 8, 12, 232], ['Arches', -46, 6, -22, 0], ['The Light', 44, 5, -22, 0], ['The Well', -34, 6, 58, 0]];
 const P = { x: 0, y: 6, z: 30, yaw: 0, pitch: 0, vx: 0, vy: 0, vz: 0, afloat: false };                         // yaw and pitch in radians: yaw 0 looks north (-Z), positive turns left; pitch up is positive
 const input = { keys: new Set(), stick: { id: -1, ox: 0, oy: 0, x: 0, y: 0 }, look: { id: -1, x: 0, y: 0, mouse: false, travel: 0 }, drive: null };      // drive: a test's stand-in for the keys, { forward, turn, hurry }
 
@@ -98,6 +101,7 @@ function bindSwim() {
   const view = canvas, joy = $('joy'), knob = $('knob'), k = input.keys, look = input.look, stick = input.stick;
   addEventListener('keydown', (e) => {
     if (e.target !== view && e.target !== document.body) return;
+    if (net.present && !e.repeat && (e.code === 'Enter' || e.code === 'KeyT')) { e.preventDefault(); net.chat.open(); return; }
     k.add(e.code);
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     hideHint();
@@ -139,6 +143,8 @@ function bindSwim() {
   view.addEventListener('contextmenu', (e) => e.preventDefault());
   $('hint').textContent = TOUCH ? 'Left thumb: push up to swim, sideways to turn. Right thumb: look. You swim where you look.'
     : 'W and S (or the arrow keys) swim forward and back, A and D turn, drag to look (or click to hold the view), Shift to hurry. You swim where you look.';
+  $('fsBtn').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) { const r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } });
+  if (!document.documentElement.requestFullscreen) $('fsBtn').hidden = true;
 }
 let hintGone = false;
 function hideHint() { if (hintGone) return; hintGone = true; setTimeout(() => $('hint').classList.add('gone'), 2500); }

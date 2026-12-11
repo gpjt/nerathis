@@ -14,7 +14,8 @@ const { launch, open, checker } = require('./browser.cjs');
   check('the page is ready, alone', await page.evaluate(() => document.body.dataset.ready === '1'));
   check('and the log on the black screen goes', await page.waitForFunction(() => getComputedStyle(document.getElementById('boot')).visibility === 'hidden', null, { timeout: 5000 }).then(() => true, () => false));
   check('it starts under water', (await page.evaluate(() => window.__dbg.at())).where === 'under');
-  check('with no server it says nothing about other people', await page.evaluate(() => document.getElementById('here').textContent === '' && document.body.dataset.net !== 'watch' && document.body.dataset.net !== 'on'));
+  check('with no server there is no chat, no button to join in, and nobody', await page.evaluate(() => document.body.dataset.net !== 'watch' && document.body.dataset.net !== 'on' && getComputedStyle(document.getElementById('chat')).display === 'none' && window.__dbg.net.visitors.size === 0));
+  check('the places in the page are the ones the server is told of', JSON.stringify(await page.evaluate(() => window.__dbg.PLACES.map((p) => ({ name: p[0], p: [p[1], p[2], p[3]], yaw: p[4] })))) === JSON.stringify(require('../place.json').arrivals));
 
   console.log('--- forward, back and turning');
   r = await swim(4, { forward: 1 }, { at: [-40, 6, 40], yaw: 0, pitch: 0 });

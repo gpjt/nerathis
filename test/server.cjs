@@ -1,38 +1,73 @@
-// The page against wwwad-core's real server, started by core's own test helper: the page comes from the server, connects as a
-// watcher, and is told when someone joins in. This is the check that the dependency on core works end to end.
+// The page against wwwad-core's real server, started by core's own test helper, with someone else there. The page comes from
+// the server; its visitor watches, signs in (against core's stand-in for Google), joins in, sees and hears another denizen,
+// and is seen and heard. The other denizen is a client in Node, since one software-drawn browser is slow enough.
 const path = require('path');
-const { startServer } = require('wwwad-core/test/server.cjs');
+const { startServer, asUser } = require('wwwad-core/test/server.cjs');
 const { wwwadConnect } = require('wwwad-core/client/wwwad.js');
-const { REPO, FLAG, launch, serveLibrary, watch, checker } = require('./browser.cjs');
+const { REPO, SHOTS, FLAG, launch, serveLibrary, watch, checker } = require('./browser.cjs');
 
 (async () => {
   const { check, finish } = checker();
   const server = await startServer({ place: path.join(REPO, 'place.json'), page: path.join(REPO, 'dist', 'index.html'), quiet: true });
   const browser = await launch();
-  const page = await (await browser.newContext({ viewport: { width: 1000, height: 640 } })).newPage(), errs = [];
+  const context = await browser.newContext({ viewport: { width: 1000, height: 640 } });
+  await asUser(context, 'ada@example.com');
+  const page = await context.newPage(), errs = [];
   watch(page, errs);
   await page.addInitScript(([flag]) => { window[flag] = {}; }, [FLAG]);
   await serveLibrary(page);
-  await page.goto(server.http);
+  const load = async (url) => { await page.goto(url); await page.waitForFunction('window.__ready === true', null, { timeout: 120000 }); };
+  const until = (js, arg) => page.waitForFunction(js, arg, { timeout: 30000 }).then(() => true, () => false);
+  const lines = () => page.evaluate(() => [...document.querySelectorAll('#chat .wwwad-line')].map((l) => l.textContent));
+  const others = () => page.evaluate(() => window.__dbg.visitors());
+  const tags = () => page.evaluate(() => [...document.querySelectorAll('#labels .wwwad-tag .wwwad-name')].map((l) => l.textContent));
+
+  console.log('--- watching');
+  await load(server.http);
+  check('the page comes from the server and connects as a watcher', await until('document.body.dataset.net === "watch"'), await page.evaluate(() => document.body.dataset.net));
+  check('not signed in: the button offers to sign in', await until(() => { const b = document.querySelector('#chat .wwwad-join'); return b && !b.hidden && b.textContent === 'Sign in with Google'; }));
+
+  // Another denizen, from Node: she arrives a little ahead of where the page's visitor starts.
+  const ben = wwwadConnect({ url: server.ws, headers: { Cookie: await server.cookieFor('ben@example.com') } });
+  const heard = [], seen = new Map(), benErrors = [];
+  ben.on('error', (e) => benErrors.push(e.code)); ben.on('say', (s) => heard.push(s.text));
+  ben.on('join', (p) => seen.set(p.id, p)); ben.on('leave', (p) => seen.delete(p.id));
+  ben.enter({ name: '<b>Ben</b>', colour: '#ffb02e' }, { p: [0.5, 6, 24], yaw: 180 });
+  check('a watcher sees a dolphin arrive', await until('window.__dbg.net.drawn === 1'), await others());
+  check('named as the server names people to a watcher, not by his name', /^Denizen \d+$/.test((await tags())[0] || ''), await tags());
+
+  console.log('--- signing in and joining in');
+  const back = page.waitForResponse((r) => r.url().includes('/auth/google/callback'), { timeout: 30000 });
+  await page.click('#chat .wwwad-join'); await back;
   await page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
-  const until = (js) => page.waitForFunction(js, null, { timeout: 20000 }).then(() => true, () => false);
-  const here = () => page.textContent('#here');
+  check('back from signing in, the panel that asks for a name is open, with her first name offered', (await until('!document.getElementById("who").hidden')) && (await page.inputValue('#name')) === 'Ada', await page.inputValue('#name'));
+  await page.fill('#name', 'Ada'); await page.click('#swatches button:nth-child(2)'); await page.press('#name', 'Enter');
+  check('she is a denizen', await until('document.body.dataset.net === "on"'));
+  check('the other denizen sees her arrive, where she is in the water: the middle of her body, well off the seabed', await (async () => { for (let i = 0; i < 100 && ![...seen.values()].some((p) => p.appearance.name === 'Ada'); i++) await new Promise((r) => setTimeout(r, 100)); const a = [...seen.values()].find((p) => p.appearance.name === 'Ada'); return !!a && a.p[1] > 4 && a.appearance.colour === '#ff2e88'; })(), [...seen.values()]);
+  check('and now she is shown him as he is: his name is text, markup and all', (await until(() => [...document.querySelectorAll('#labels .wwwad-name')].some((l) => l.textContent === '<b>Ben</b>'))) && (await page.evaluate(() => document.querySelectorAll('#labels b, #chat b').length === 0)), await tags());
+  check('his colour is known to the page, for his eyes', (await others())[0].colour === '#ffb02e', await others());
 
-  check('the page comes from the server and is ready', true);
-  check('it connects, as a watcher', await until('document.body.dataset.net === "watch"'), await page.evaluate(() => document.body.dataset.net));
-  check('and says nobody else is here', (await here()) === 'Nobody else is here.', await here());
+  console.log('--- moving in three dimensions');
+  for (let y = 6; y <= 12; y += 0.5) { ben.move([0.5, y, 24], 180); await new Promise((r) => setTimeout(r, 110)); }       // he rises six metres, as nobody on foot could
+  check('he rises, and the page follows him up', await until('window.__dbg.visitors()[0].at[1] > 11.5'), await others());
+  check('the server refused him nothing', benErrors.length === 0, benErrors);
+  await page.evaluate(() => window.__dbg.view({ at: [0, 9, 30], yaw: 0, pitch: 12 }));
+  await page.screenshot({ path: path.join(SHOTS, 'presence.jpg'), type: 'jpeg', quality: 88 });
+  check('his name is over him on the page', (await others())[0].shown, await others());
 
-  // Someone signed in joins in, from Node, at the place's arrival point.
-  const other = wwwadConnect({ url: server.ws, headers: { Cookie: await server.cookieFor('ada@example.com') } });
-  const errors = []; other.on('error', (e) => errors.push(e.code));
-  other.enter({ name: 'Ada', colour: '#ff2e88' }, { p: [0, 6, 30], yaw: 0 });
-  check('when someone joins in, the page is told', await until('document.getElementById("here").textContent === "One other is here."'), await here());
-  check('a watcher is not told who: the page holds a disguise, not her name', await page.evaluate(() => [...window.__dbg.net.people.values()].every((p) => /^Denizen \d+$/.test(p.appearance.name))));
-  other.move([0, 14, 30], 0);                            // straight up toward the surface, as no walker could go
-  check('she can move in three dimensions: the server passes a climb on', await until('[...window.__dbg.net.people.values()][0].p[1] === 14'), await page.evaluate(() => [...window.__dbg.net.people.values()].map((p) => p.p)));
-  check('and refuses her nothing', errors.length === 0, errors);
-  other.close();
-  check('when she goes, the page is told', await until('document.getElementById("here").textContent === "Nobody else is here."'), await here());
+  console.log('--- talking');
+  ben.say('hello from the deep');
+  check('what he says shows in the chat', await until(() => [...document.querySelectorAll('#chat .wwwad-line')].some((l) => l.textContent.includes('hello from the deep'))), await lines());
+  await page.focus('#view'); await page.keyboard.press('Enter');
+  check('Enter opens the chat box', await until('window.__dbg.net.chat.isOpen'));
+  await page.keyboard.type('swsw hello Ben'); await page.keyboard.press('Enter');       // the letters w and s would swim, were they not typed into the box
+  check('and what she types is heard, without moving her', (await (async () => { for (let i = 0; i < 100 && !heard.includes('swsw hello Ben'); i++) await new Promise((r) => setTimeout(r, 100)); return heard.includes('swsw hello Ben'); })()) && (await page.evaluate(() => window.__dbg.input.keys.size === 0)), heard);
+
+  console.log('--- coming back');
+  await page.reload(); await page.waitForFunction('window.__ready === true', null, { timeout: 120000 });
+  check('reloading, still signed in and known here, she is a denizen again without being asked', (await until('document.body.dataset.net === "on"')) && (await page.evaluate(() => document.getElementById('who').hidden)));
+  ben.close();
+  check('when he goes, the page is told', await until('window.__dbg.net.visitors.size === 0 && window.__dbg.net.drawn === 0'), await others());
   check('no errors or warnings', errs.length === 0, errs);
 
   await browser.close(); await server.stop();

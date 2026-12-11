@@ -13,7 +13,7 @@ function resize() {
 }
 function update(dt) {
   clock += dt;
-  if (mode === 'swim') swimStep(dt);
+  if (mode === 'swim') { swimStep(dt); net.frame(dt); }
   for (const fn of animated) fn(clock, dt);
   waterFrame(clock);
 }
@@ -51,14 +51,19 @@ async function main() {
   resize();
   await stage('letting the sea in', () => { buildLight(); buildSeabed(); buildSurface(); buildSky(); });
   await stage('sinking the city', () => { buildCity(); });
-  await stage('waiting for the silt to settle', () => { buildRays(); buildSpecks(); });
+  await stage('waiting for the silt to settle', () => { buildRays(); buildSpecks(); buildVisitors(); });
   scene.updateMatrixWorld(true);
-  bindSwim(); bindNet();
+  bindSwim(); net.bind();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
-  placeAt(0, 6, 30, 0, 0);
+  const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are?
+  const start = PLACES[Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive))];
+  placeAt(start[1], start[2], start[3], start[4], 0);
+  net.arrive(arrival);
+  if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, y, z, yaw / RAD, 0); }       // back from signing in: put them where they were
   window.__boot('ready'); document.body.dataset.ready = '1';
   canvas.focus({ preventScroll: true });
+  net.enter();                                              // does nothing unless they have joined in here before, or came through a portal as someone
 
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame_(t); });
@@ -68,7 +73,8 @@ async function main() {
 function installDebug() {                                  // hooks for the headless tests; never set on the published page
   const at = () => ({ at: [+P.x.toFixed(2), +P.y.toFixed(2), +P.z.toFixed(2)], yaw: +(P.yaw / RAD).toFixed(1), pitch: +(P.pitch / RAD).toFixed(1), vy: +P.vy.toFixed(2), afloat: P.afloat, where: P.y < SURF ? 'under' : 'over' });
   window.__dbg = {
-    P, SURF, EDGE, THREE, scene, camera, renderer, net, input, seabedHeight, groundAt, boxes, posts, at,
+    P, PLACES, SURF, EDGE, THREE, scene, camera, renderer, net, input, seabedHeight, groundAt, boxes, posts, at,
+    visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, tilt: +(v.tilt || 0).toFixed(2), shown: v.el.style.display !== 'none' })),
     // Put the eye somewhere and draw one frame. { at: [x, y, z], yaw, pitch } swims there; { pos, look } is a free camera. t sets the clock.
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
@@ -77,6 +83,7 @@ function installDebug() {                                  // hooks for the head
       if (s.at) { mode = 'swim'; placeAt(s.at[0], s.at[1], s.at[2], s.yaw || 0, s.pitch || 0); }
       else if (s.pos) { mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); }
       for (const fn of animated) fn(clock, 0); waterFrame(clock);
+      if (s.dolphins) drawVisitors(s.dolphins.map((d, i) => Object.assign({ x: 0, y: 0, z: 0, yaw: 0, speed: 0, rise: 0, ph: i * 1.3, s: 1, tall: 1, colour: '#2ee6ff' }, d)));      // dolphins put there to be looked at: no server, no names
       renderer.render(scene, camera);
       const r = renderer.info.render; return { calls: r.calls, tris: r.triangles };
     },

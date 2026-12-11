@@ -16,6 +16,8 @@ const VIEWS = [
   { out: 'light_inside.jpg', at: [44, 4, -38], yaw: 0, pitch: 80, t: 8 },
   { out: 'well.jpg', at: [-30, 6, 54], yaw: 20, pitch: -28, t: 5 },
   { out: 'well_down.jpg', at: [-34, -9, 44], yaw: 0, pitch: 85, t: 5 },
+  { out: 'dolphins.jpg', at: [0, 5, 24], yaw: 0, pitch: 2, t: 4, dolphins: [{ x: -2.2, y: 5.2, z: 19.5, yaw: -1.2, colour: '#ff2e88' }, { x: 1.6, y: 4.6, z: 20.5, yaw: 0.6, colour: '#3dff8e', speed: 3, rise: 1.5 }, { x: 0.3, y: 6.4, z: 15, yaw: 2.6, colour: '#ffb02e', speed: 3, rise: -2 }, { x: 6, y: 7, z: 8, yaw: 1.57, colour: '#2ee6ff' }, { x: -9, y: 9, z: 2, yaw: -1.57, colour: '#b06bff', speed: 3 }] },
+  { out: 'dolphin_near.jpg', at: [0, 5, 24], yaw: 0, pitch: 0, t: 4, dolphins: [{ x: -0.5, y: 5.05, z: 21.6, yaw: -1.9, colour: '#ffb02e' }] },
   { out: 'afloat.jpg', at: [30, 16.22, -22], yaw: -44, pitch: -2, t: 6 },
   { out: 'above.jpg', pos: [0, 60, 90], look: [0, 0, -10], t: 6 },
   { out: 'plan.jpg', pos: [0, 150, 1], look: [0, 0, 0], t: 6, drained: 1 },       // the sea taken away, north at the top
