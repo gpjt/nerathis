@@ -1,0 +1,133 @@
+// ===========================================================================
+// Swimming. The visitor is a point with some room round it, moving through
+// water: forward and back along whatever way they are looking, turning left
+// and right, with no sidestep. Above the surface there is nothing to push
+// against, so a swimmer who arrives there fast leaps and falls back, and one
+// who arrives gently floats with their eyes just out of the water.
+//
+// This is Nerathis's own, written fresh; it uses nothing of the walking code
+// the other sites share. Positions are the middle of the body.
+// ===========================================================================
+
+const SWIM = { cruise: 3.4, hurry: 7.2, back: 1.8, turn: 1.9, radius: 0.5, float: 0.22, gravity: 9.8 };       // metres a second, radians a second, metres
+const P = { x: 0, y: 6, z: 30, yaw: 0, pitch: 0, vx: 0, vy: 0, vz: 0, afloat: false };                         // yaw and pitch in radians: yaw 0 looks north (-Z), positive turns left; pitch up is positive
+const input = { keys: new Set(), stick: { id: -1, ox: 0, oy: 0, x: 0, y: 0 }, look: { id: -1, x: 0, y: 0, mouse: false, travel: 0 }, drive: null };      // drive: a test's stand-in for the keys, { forward, turn, hurry }
+
+function placeAt(x, y, z, yawDeg = 0, pitchDeg = 0) { Object.assign(P, { x, y, z, yaw: yawDeg * RAD, pitch: pitchDeg * RAD, vx: 0, vy: 0, vz: 0, afloat: false }); eyeFollows(); }
+function eyeFollows() { camera.position.set(P.x, P.y, P.z); camera.rotation.set(P.pitch, P.yaw, 0); }
+function turn(dx, dy, k) { P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k, -1.45, 1.45); }
+
+// What the keys, the stick or a test are asking for: forward in -1..1, turn in -1..1 (left is positive), and whether to hurry.
+function wanted() {
+  if (input.drive) return input.drive;
+  const k = input.keys, s = input.stick;
+  let forward = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0);
+  let turnBy = (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0) - (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0);
+  let hurry = k.has('ShiftLeft') || k.has('ShiftRight');
+  if (s.id >= 0) { forward = -s.y; turnBy = -s.x * Math.abs(s.x); hurry = Math.hypot(s.x, s.y) > 0.92; }      // pushing the stick to its rim hurries
+  return { forward, turn: turnBy, hurry };
+}
+
+// Keep the body out of the seabed, the stones and the deep water past the city.
+function resolve() {
+  const R = SWIM.radius;
+  for (let pass = 0; pass < 2; pass++) {
+    for (const b of boxes) {
+      const cx = clamp(P.x, b.min[0], b.max[0]), cy = clamp(P.y, b.min[1], b.max[1]), cz = clamp(P.z, b.min[2], b.max[2]);
+      let dx = P.x - cx, dy = P.y - cy, dz = P.z - cz; const d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 >= R * R) continue;
+      if (d2 > 1e-9) { const d = Math.sqrt(d2), push = (R - d) / d; P.x += dx * push; P.y += dy * push; P.z += dz * push; continue; }
+      // the middle of the body is inside the box: leave by the nearest face
+      const out = [[P.x - b.min[0], -1, 0, 0], [b.max[0] - P.x, 1, 0, 0], [P.y - b.min[1], 0, -1, 0], [b.max[1] - P.y, 0, 1, 0], [P.z - b.min[2], 0, 0, -1], [b.max[2] - P.z, 0, 0, 1]].sort((a, c) => a[0] - c[0])[0];
+      P.x += out[1] * (out[0] + R); P.y += out[2] * (out[0] + R); P.z += out[3] * (out[0] + R);
+    }
+    for (const p of posts) {
+      if (P.y < p.y0 - R || P.y > p.y1 + R) continue;
+      const dx = P.x - p.x, dz = P.z - p.z, d = Math.hypot(dx, dz);
+      if (d >= p.r + R) continue;
+      const over = P.y - p.y1, under = p.y0 - P.y;
+      if (d < p.r && over > -R && over >= -(p.r + R - d)) { P.y = p.y1 + R; if (P.vy < 0) P.vy = 0; continue; }      // above its top: rest on it
+      if (d < p.r && under > -R && under >= -(p.r + R - d)) { P.y = p.y0 - R; if (P.vy > 0) P.vy = 0; continue; }
+      if (d > 1e-6) { const push = (p.r + R - d) / d; P.x += dx * push; P.z += dz * push; } else P.x += p.r + R;
+    }
+  }
+  const bed = seabedHeight(P.x, P.z) + R; if (P.y < bed) { P.y = bed; if (P.vy < 0) P.vy = 0; }
+  const out = Math.hypot(P.x, P.z); if (out > EDGE) { P.x *= EDGE / out; P.z *= EDGE / out; }
+}
+
+function swimStep(dt) {
+  const w = wanted();
+  P.yaw += w.turn * SWIM.turn * dt;
+  const inWater = P.y < SURF;
+  const speed = w.forward > 0 ? (w.hurry ? SWIM.hurry : SWIM.cruise) * w.forward : SWIM.back * w.forward;
+  const cp = Math.cos(P.pitch), fx = -Math.sin(P.yaw) * cp, fy = Math.sin(P.pitch), fz = -Math.cos(P.yaw) * cp;
+  if (inWater || P.afloat) {
+    // In water the body takes up the speed asked for within about a third of a second, and loses it as quickly.
+    const ease = 1 - Math.exp(-dt / 0.3);
+    P.vx += (fx * speed - P.vx) * ease; P.vz += (fz * speed - P.vz) * ease;
+    if (P.afloat) {
+      // Afloat: held at the surface with the eyes just out. Looking down and pushing forward dives; so does backing away while looking up.
+      const down = fy * speed < -0.5;
+      if (down) { P.afloat = false; P.y = SURF - 0.05; P.vy = fy * speed; }
+      else { P.vy = 0; P.y += (SURF + SWIM.float - P.y) * (1 - Math.exp(-dt / 0.15)); }
+    } else P.vy += (fy * speed - P.vy) * ease;
+  } else {
+    P.vy -= SWIM.gravity * dt;                         // in the air: nothing to push against
+  }
+  const y0 = P.y;
+  P.x += P.vx * dt; P.z += P.vz * dt; if (!P.afloat) P.y += P.vy * dt;
+  if (!P.afloat && y0 < SURF && P.y >= SURF && P.vy < 2.6) { P.afloat = true; P.vy = 0; }       // came up gently: float. Faster than that is a leap
+  if (!P.afloat && y0 >= SURF && P.y < SURF && P.vy < 0) P.vy *= 0.45;                          // falling back in: the water takes most of the speed
+  resolve();
+  eyeFollows();
+}
+
+// --- input ----------------------------------------------------------------------------------
+function bindSwim() {
+  const view = canvas, joy = $('joy'), knob = $('knob'), k = input.keys, look = input.look, stick = input.stick;
+  addEventListener('keydown', (e) => {
+    if (e.target !== view && e.target !== document.body) return;
+    k.add(e.code);
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+    hideHint();
+  });
+  addEventListener('keyup', (e) => k.delete(e.code));
+  addEventListener('blur', () => k.clear());
+  // A drag on the view is ours, never the browser's: on an iPhone a downward drag is otherwise taken as a gesture of its own
+  // (learnt on the walking sites). touch-action and preventDefault on pointerdown do not stop that there; refusing the touch events does.
+  for (const type of ['touchstart', 'touchmove']) view.addEventListener(type, (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+  view.addEventListener('pointerdown', (e) => {
+    view.focus({ preventScroll: true }); hideHint();
+    if (e.pointerType === 'mouse') { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; look.mouse = true; look.travel = 0; }
+    else if (e.clientX < innerWidth * 0.45 && stick.id < 0) {            // a thumb on the left half: the stick appears under it
+      stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.x = stick.y = 0;
+      joy.style.left = e.clientX + 'px'; joy.style.top = e.clientY + 'px'; joy.classList.add('on'); knob.style.transform = 'translate(-50%,-50%)';
+    } else if (look.id < 0) { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; look.mouse = false; }
+    try { view.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
+    e.preventDefault();
+  });
+  view.addEventListener('pointermove', (e) => {
+    if (document.pointerLockElement === view) { turn(e.movementX, e.movementY, 0.0021); return; }
+    if (e.pointerId === stick.id) {
+      let dx = (e.clientX - stick.ox) / 50, dy = (e.clientY - stick.oy) / 50; const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
+      stick.x = dx; stick.y = dy; knob.style.transform = `translate(calc(-50% + ${dx * 34}px), calc(-50% + ${dy * 34}px))`;
+    } else if (e.pointerId === look.id) {
+      look.travel += Math.abs(e.clientX - look.x) + Math.abs(e.clientY - look.y);
+      turn(e.clientX - look.x, e.clientY - look.y, e.pointerType === 'mouse' ? 0.0032 : 0.0046); look.x = e.clientX; look.y = e.clientY;
+    }
+  });
+  const up = (e) => {
+    if (e.pointerId === stick.id) { stick.id = -1; stick.x = stick.y = 0; joy.classList.remove('on'); }
+    if (e.pointerId === look.id) look.id = -1;
+  };
+  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+  view.addEventListener('click', () => {                 // a plain mouse click (not the end of a drag) holds the pointer for free looking; Esc lets go
+    if (!look.mouse || look.travel > 6 || TEST || !view.requestPointerLock || document.pointerLockElement === view) return;
+    const held = view.requestPointerLock(); if (held && held.catch) held.catch(() => {});
+  });
+  view.addEventListener('contextmenu', (e) => e.preventDefault());
+  $('hint').textContent = TOUCH ? 'Left thumb: push up to swim, sideways to turn. Right thumb: look. You swim where you look.'
+    : 'W and S (or the arrow keys) swim forward and back, A and D turn, drag to look (or click to hold the view), Shift to hurry. You swim where you look.';
+}
+let hintGone = false;
+function hideHint() { if (hintGone) return; hintGone = true; setTimeout(() => $('hint').classList.add('gone'), 2500); }

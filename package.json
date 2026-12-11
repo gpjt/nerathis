@@ -1,0 +1,22 @@
+{
+  "name": "nerathis",
+  "private": true,
+  "description": "Nerathis: a drowned city one swims through. A World-wide WAD site.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "npm run build && node --check dist/app.mjs",
+    "serve": "npm run build && node scripts/serve.cjs",
+    "shots": "npm run build && node test/shot.cjs",
+    "test:swim": "node test/swim.cjs",
+    "test:server": "node test/server.cjs",
+    "test": "npm run check && npm run test:swim && npm run test:server"
+  },
+  "dependencies": {
+    "three": "0.185.1",
+    "wwwad-core": "git+ssh://git@github.com/gpjt/wwwad-core.git#20c6e23f35758b0d1de7d38cea86bb8409f393d6b9bef091ddc41e8b19415855"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Nerathis",
+  "bounds": {"min": [-130, -30, -130], "max": [130, 40, 130]},
+  "max_speed": 8,
+  "arrivals": [
+    {"name": "The square", "p": [0, 6, 30], "yaw": 0}
+  ]
+}

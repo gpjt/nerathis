@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Nerathis</title>
+<!-- Where this site's presence and chat server listens, relative to this page. Remove it and the city is single-player. -->
+<meta name="wwwad-server" content="ws">
+<style>
+:root {
+  /* One visual world by choice (sunlit shallows), so no light/dark pair. Layout: full-bleed 3D view with a few quiet words over it. */
+  --glass: rgba(8, 44, 52, 0.62);
+  --paper: #f2fbf8;
+  --mist: rgba(242, 251, 248, 0.8);
+  --line: rgba(242, 251, 248, 0.28);
+  --body: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }      /* the page never scrolls, and a drag past its edge is not a gesture for the browser */
+body { background: linear-gradient(#bfe3ee 0%, #2c9aa6 45%, #0d4d5c 100%); color: var(--paper); font: 400 15px/1.45 var(--body); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; opacity: 0; transition: opacity 1.2s ease; }
+body[data-ready] #view { opacity: 1; }
+[data-ui="0"] .ui { display: none !important; }
+#title { position: fixed; left: 16px; top: 12px; margin: 0; font-size: 17px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist); text-shadow: 0 1px 8px rgba(0, 40, 50, 0.6); pointer-events: none; }
+#here { position: fixed; left: 16px; bottom: 16px; color: var(--mist); font-size: 13px; text-shadow: 0 1px 6px rgba(0, 40, 50, 0.7); pointer-events: none; }
+#hint { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 8px 14px; border-radius: 18px; background: var(--glass); color: var(--mist); font-size: 13px; text-align: center; pointer-events: none; transition: opacity 0.8s ease; }
+#hint.gone { opacity: 0; }
+#joy { position: fixed; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 1px solid var(--line); background: rgba(8, 44, 52, 0.3); display: none; pointer-events: none; }
+#joy.on { display: block; }
+#knob { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; border-radius: 50%; background: rgba(242, 251, 248, 0.55); transform: translate(-50%, -50%); }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D view of a drowned city, swum through"></canvas>
+<h1 id="title" class="ui">Nerathis</h1>
+<div id="hint" class="ui"></div>
+<div id="here" class="ui" role="status"></div>
+<div id="joy" class="ui"><div id="knob"></div></div>
+<style>
+/* While the scene is being made: a black screen with a log of the steps, as an old terminal would show it. It goes when the scene is ready. */
+#boot { position: fixed; inset: 0; z-index: 10; margin: 0; padding: 18px 20px; box-sizing: border-box; overflow: hidden; background: #000; color: #3dff6e;
+  font: 14px/1.55 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; text-shadow: 0 0 7px rgba(61, 255, 110, 0.45);
+  -webkit-user-select: text; user-select: text; transition: opacity 0.45s ease, visibility 0s linear 0.45s; }
+#boot::after { content: "\2588"; animation: boot-cursor 1s steps(1) infinite; }
+#boot[data-failed]::after { content: none; }
+@keyframes boot-cursor { 50% { opacity: 0; } }
+body[data-ready] #boot { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #boot { transition: none; } #boot::after { animation: none; } }
+</style>
+<pre id="boot" role="status" aria-live="polite"></pre>
+<script>
+// The log on the black screen. __boot(text) adds a line. __fail(why) adds the last one, if the 3D view cannot start (no WebGL 2, or the
+// library did not arrive), so that the page says so instead of waiting for ever.
+(function () {
+  var el = document.getElementById('boot'), t0 = performance.now();
+  window.__boot = function (text) { el.textContent += '[' + ('     ' + ((performance.now() - t0) / 1000).toFixed(2)).slice(-6) + '] ' + text + '\n'; };
+  window.__fail = function (why) {
+    if (document.body.dataset.ready || el.dataset.failed) return;
+    window.__boot('ERROR: this device could not start the 3D view (' + String(why).replace(/^Uncaught (Error: )?/, '') + ').'); el.dataset.failed = '1';
+  };
+  addEventListener('error', function (e) { window.__fail(e && e.message ? e.message : 'script error'); });
+  window.__boot('nerathis'); window.__boot('fetching three.js 0.185.1 ...');
+})();
+</script>
+<script type="module" onerror="window.__fail('the 3D library did not load')">
+/*__CODE__*/
+</script>
+</body>
+</html>
