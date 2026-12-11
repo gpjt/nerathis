@@ -50,7 +50,7 @@ async function main() {
   const stage = async (label, fn) => { window.__boot(label + ' ...'); await pause(); fn(); };
   resize();
   await stage('letting the sea in', () => { buildLight(); buildSeabed(); buildSurface(); buildSky(); });
-  await stage('sinking the city', () => { buildRuins(); });
+  await stage('sinking the city', () => { buildCity(); });
   await stage('waiting for the silt to settle', () => { buildRays(); buildSpecks(); });
   scene.updateMatrixWorld(true);
   bindSwim(); bindNet();
@@ -68,11 +68,12 @@ async function main() {
 function installDebug() {                                  // hooks for the headless tests; never set on the published page
   const at = () => ({ at: [+P.x.toFixed(2), +P.y.toFixed(2), +P.z.toFixed(2)], yaw: +(P.yaw / RAD).toFixed(1), pitch: +(P.pitch / RAD).toFixed(1), vy: +P.vy.toFixed(2), afloat: P.afloat, where: P.y < SURF ? 'under' : 'over' });
   window.__dbg = {
-    P, SURF, EDGE, THREE, scene, camera, renderer, net, input, seabedHeight, at,
+    P, SURF, EDGE, THREE, scene, camera, renderer, net, input, seabedHeight, groundAt, boxes, posts, at,
     // Put the eye somewhere and draw one frame. { at: [x, y, z], yaw, pitch } swims there; { pos, look } is a free camera. t sets the clock.
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
       if (s.t !== undefined) clock = s.t;
+      drained = !!s.drained;
       if (s.at) { mode = 'swim'; placeAt(s.at[0], s.at[1], s.at[2], s.yaw || 0, s.pitch || 0); }
       else if (s.pos) { mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); }
       for (const fn of animated) fn(clock, 0); waterFrame(clock);

@@ -36,12 +36,53 @@ const { launch, open, checker } = require('./browser.cjs');
   check('a swimmer cannot go into the seabed', Math.abs(r.at[1] - (bed + 0.5)) < 0.05, { r, bed });
   r = await swim(6, { forward: 1 }, { at: [0, 4, 26], yaw: 0, pitch: 0 });
   check('nor through a column: swum straight at one, they slide round it', Math.hypot(r.at[0], r.at[2] - 11.5) > 1.1, r);
-  r = await swim(5, { forward: 1 }, { at: [24, 2.5, -8], yaw: 0, pitch: 0 });
-  check('but through the doorway in the tower, and stopped by its far wall', r.at[2] < -21 && r.at[2] > -25.3 && Math.abs(r.at[0] - 24) < 0.9, r);
-  r = await swim(5, { forward: 1 }, { at: [24, 6, -8], yaw: 0, pitch: 0 });
-  check('above the doorway, its lintel stops them', r.at[2] > -17.4, r);
-  r = await swim(6, { forward: 1 }, { at: [14, 6, -22], yaw: -90, pitch: 0 });
-  check('a wall of the tower stops them', r.at[0] < 24 - 4.2 - 0.45, r);
+  console.log('--- the Light: a hollow tower');
+  r = await swim(6, { forward: 1 }, { at: [44, 2.5, -24], yaw: 0, pitch: 0 });
+  check('through the doorway at its foot, and stopped by the far wall inside', r.at[2] < -38 && r.at[2] > -41 && Math.abs(r.at[0] - 44) < 0.9, r);
+  r = await swim(5, { forward: 1 }, { at: [44, 8, -24], yaw: 0, pitch: 0 });
+  check('above the doorway, the wall stops them', r.at[2] > -33.1 && r.at[2] < -32.5, r);
+  r = await swim(6, { forward: 1 }, { at: [30, 6, -38], yaw: -90, pitch: 0 });
+  check('a side wall stops them', r.at[0] < 39.05 && r.at[0] > 38.5, r);
+  r = await swim(8, { forward: 1 }, { at: [46.5, 3, -38], yaw: 0, pitch: 40 });       // off to one side, where the wall has no opening at the waterline
+  check('inside, they can rise to the surface and float there, still within its walls', r.afloat && Math.abs(r.at[0] - 44) < 3.3 && Math.abs(r.at[2] + 38) < 3.3, r);
+  r = await swim(6, { forward: 1 }, { at: [44, SURF + 0.22, -38], yaw: 180, pitch: 0 });
+  check('and swim out at the waterline through the opening', r.at[2] > -33, r);
+
+  console.log('--- the Well: a shaft down through the seabed');
+  r = await swim(6, { forward: 1 }, { at: [-34, 4, 44], yaw: 0, pitch: -85 });
+  check('diving straight down over it goes far below the seabed', r.at[1] < -12 && Math.hypot(r.at[0] + 34, r.at[2] - 44) < 2.15, r);
+  r = await swim(5, { forward: 1 }, { at: [-34, -8, 44], yaw: 0, pitch: 0 });
+  check('down the shaft, its wall keeps them in, at the depth they were', Math.abs(r.at[1] + 8) < 0.05 && Math.hypot(r.at[0] + 34, r.at[2] - 44) < 2.15, r);
+  r = await swim(6, { forward: 1 }, { at: [-34, 0.9, 56], yaw: 0, pitch: 0 });
+  check('swum at along the court, the kerb round it lifts them over, not in', r.at[1] > 0.5, r);
+  r = await swim(4, { forward: 1 }, { at: [-34, -16, 44], yaw: 0, pitch: -85 });
+  check('the shaft has a bottom', Math.abs(r.at[1] - (-18 + 0.5)) < 0.05, r);
+
+  console.log('--- the Theatre: tiers to ride up');
+  r = await swim(8, { forward: 1 }, { at: [-46, 0.8, 4], yaw: 90, pitch: 0 });
+  check('swum level into the tiers, they ride up them', r.at[1] > 5 && r.at[0] < -60, r);
+  r = await swim(6, { forward: 1 }, { at: [-86, 1.5, 4], yaw: -90, pitch: 0 });
+  check('from behind, the back of the theatre is a wall', r.at[0] < -70.9 && Math.abs(r.at[1] - 1.5) < 0.6, r);
+
+  console.log('--- the Temple: a platform, a room, a hole in the roof');
+  r = await swim(8, { forward: 1 }, { at: [0, 0.8, -24], yaw: 0, pitch: 0 });
+  check('up the steps from the south, onto the platform', r.at[1] > 2.4 && r.at[2] < -36, r);
+  r = await swim(6, { forward: 1 }, { at: [-20, 0.8, -52], yaw: -90, pitch: 0 });
+  check('from the side, the platform is a wall', r.at[0] < -11.4, r);
+  r = await swim(8, { forward: 1 }, { at: [0, 4, -38], yaw: 0, pitch: 0 });
+  check('through the doorway into the room, and stopped by its back wall', r.at[2] < -55 && r.at[2] > -62.2, r);
+  r = await swim(6, { forward: 1 }, { at: [0.5, 5, -54], yaw: 0, pitch: 88 });
+  check('up out of the room through the hole in the roof', r.at[1] > 12.5, r);
+  r = await swim(6, { forward: 1 }, { at: [-8, 5, -47], yaw: 0, pitch: 88 });
+  check('but elsewhere the roof stops them', r.at[1] < 10.8, r);
+
+  console.log('--- the Arches, the Houses and the edge');
+  r = await swim(6, { forward: 1 }, { at: [-49, 5, -24], yaw: 0, pitch: 0 });
+  check('through an arch between two piers', r.at[2] < -40 && Math.abs(r.at[0] + 49) < 0.3, r);
+  r = await swim(6, { forward: 1 }, { at: [-46, 5, -24], yaw: 0, pitch: 0 });
+  check('but not through a pier', r.at[2] > -33.5 || Math.abs(r.at[0] + 46) > 1.3, r);
+  r = await swim(6, { forward: 1 }, { at: [25, 6, 8], yaw: 180, pitch: 0 });
+  check('over the houses\' walls without touching them', r.at[2] > 26 && Math.abs(r.at[1] - 6) < 0.05, r);
   r = await swim(30, { forward: 1, hurry: true }, { at: [60, 6, 0], yaw: -90, pitch: 0 });
   check('past the city there is no going further out', Math.abs(Math.hypot(r.at[0], r.at[2]) - EDGE) < 0.01, r);
 

@@ -7,12 +7,18 @@ const { SHOTS, launch, open } = require('./browser.cjs');
 const VIEWS = [
   { out: 'start.jpg', at: [0, 6, 30], yaw: 0, pitch: 0, t: 3 },
   { out: 'round.jpg', at: [-9, 5, 17], yaw: -30, pitch: 4, t: 7 },
-  { out: 'up.jpg', at: [0, 4, 6], yaw: 0, pitch: 70, t: 5 },
-  { out: 'tower_below.jpg', at: [20, 5, -6], yaw: -14, pitch: 22, t: 9 },
-  { out: 'seabed.jpg', at: [-30, 2.2, 34], yaw: 60, pitch: -12, t: 4 },
-  { out: 'afloat.jpg', at: [6, 16.22, 12], yaw: -28, pitch: -2, t: 6 },
-  { out: 'above.jpg', pos: [-10, 24, 40], look: [22, 17, -22], t: 6 },
-  { out: 'edge.jpg', at: [70, 6, 60], yaw: -130, pitch: -8, t: 2 },
+  { out: 'temple.jpg', at: [6, 6, -16], yaw: 8, pitch: 6, t: 9 },
+  { out: 'temple_inside.jpg', at: [0, 5, -46.5], yaw: 0, pitch: 18, t: 5 },
+  { out: 'theatre.jpg', at: [-33, 9, 8], yaw: 82, pitch: -16, t: 4 },
+  { out: 'houses.jpg', at: [14, 9, 12], yaw: -128, pitch: -18, t: 6 },
+  { out: 'arches.jpg', at: [-24, 6, -22], yaw: 66, pitch: 8, t: 2 },
+  { out: 'light.jpg', at: [36, 5, -18], yaw: -20, pitch: 22, t: 8 },
+  { out: 'light_inside.jpg', at: [44, 4, -38], yaw: 0, pitch: 80, t: 8 },
+  { out: 'well.jpg', at: [-30, 6, 54], yaw: 20, pitch: -28, t: 5 },
+  { out: 'well_down.jpg', at: [-34, -9, 44], yaw: 0, pitch: 85, t: 5 },
+  { out: 'afloat.jpg', at: [30, 16.22, -22], yaw: -44, pitch: -2, t: 6 },
+  { out: 'above.jpg', pos: [0, 60, 90], look: [0, 0, -10], t: 6 },
+  { out: 'plan.jpg', pos: [0, 150, 1], look: [0, 0, 0], t: 6, drained: 1 },       // the sea taken away, north at the top
   { out: 'phone.jpg', w: 390, h: 780, touch: true, ui: 1, at: [0, 6, 30], yaw: 0, pitch: 0, t: 3 },
 ];
 

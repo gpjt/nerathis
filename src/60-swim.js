@@ -9,7 +9,7 @@
 // the other sites share. Positions are the middle of the body.
 // ===========================================================================
 
-const SWIM = { cruise: 3.4, hurry: 7.2, back: 1.8, turn: 1.9, radius: 0.5, float: 0.22, gravity: 9.8 };       // metres a second, radians a second, metres
+const SWIM = { cruise: 3.4, hurry: 7.2, back: 1.8, turn: 1.9, radius: 0.5, float: 0.22, gravity: 9.8, step: 0.65 };       // metres a second, radians a second, metres
 const P = { x: 0, y: 6, z: 30, yaw: 0, pitch: 0, vx: 0, vy: 0, vz: 0, afloat: false };                         // yaw and pitch in radians: yaw 0 looks north (-Z), positive turns left; pitch up is positive
 const input = { keys: new Set(), stick: { id: -1, ox: 0, oy: 0, x: 0, y: 0 }, look: { id: -1, x: 0, y: 0, mouse: false, travel: 0 }, drive: null };      // drive: a test's stand-in for the keys, { forward, turn, hurry }
 
@@ -28,8 +28,9 @@ function wanted() {
   return { forward, turn: turnBy, hurry };
 }
 
-// Keep the body out of the seabed, the stones and the deep water past the city.
-function resolve() {
+const GIRTH = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [Math.sin(i * PI / 4), Math.cos(i * PI / 4)]);
+// Keep the body out of the ground, the stones and the deep water past the city. (fromX, fromZ) is where it was before this step.
+function resolve(fromX, fromZ) {
   const R = SWIM.radius;
   for (let pass = 0; pass < 2; pass++) {
     for (const b of boxes) {
@@ -51,7 +52,17 @@ function resolve() {
       if (d > 1e-6) { const push = (p.r + R - d) / d; P.x += dx * push; P.z += dz * push; } else P.x += p.r + R;
     }
   }
-  const bed = seabedHeight(P.x, P.z) + R; if (P.y < bed) { P.y = bed; if (P.vy < 0) P.vy = 0; }
+  // Solid ground. A swimmer rides up over a rise no higher than a step (a stair, a tier of the theatre); anything higher is a wall
+  // to them (the temple's platform, the side of the well's shaft), and they are kept on the side they came from.
+  // The ground under a body is the highest under any part of it: its middle and eight points round its girth.
+  const groundUnder = (x, z) => { let h = groundAt(x, z); for (const [dx, dz] of GIRTH) { const v = groundAt(x + dx * R, z + dz * R); if (v > h) h = v; } return h; };
+  const under = (x, z) => groundUnder(x, z) + R - P.y;
+  if (under(P.x, P.z) > SWIM.step) {
+    if (under(fromX, P.z) <= SWIM.step) { P.x = fromX; P.vx = 0; }
+    else if (under(P.x, fromZ) <= SWIM.step) { P.z = fromZ; P.vz = 0; }
+    else if (under(fromX, fromZ) <= SWIM.step) { P.x = fromX; P.z = fromZ; P.vx = P.vz = 0; }
+  }
+  const bed = groundUnder(P.x, P.z) + R; if (P.y < bed) { P.y = bed; if (P.vy < 0) P.vy = 0; }
   const out = Math.hypot(P.x, P.z); if (out > EDGE) { P.x *= EDGE / out; P.z *= EDGE / out; }
 }
 
@@ -74,11 +85,11 @@ function swimStep(dt) {
   } else {
     P.vy -= SWIM.gravity * dt;                         // in the air: nothing to push against
   }
-  const y0 = P.y;
+  const y0 = P.y, x0 = P.x, z0 = P.z;
   P.x += P.vx * dt; P.z += P.vz * dt; if (!P.afloat) P.y += P.vy * dt;
   if (!P.afloat && y0 < SURF && P.y >= SURF && P.vy < 2.6) { P.afloat = true; P.vy = 0; }       // came up gently: float. Faster than that is a leap
   if (!P.afloat && y0 >= SURF && P.y < SURF && P.vy < 0) P.vy *= 0.45;                          // falling back in: the water takes most of the speed
-  resolve();
+  resolve(x0, z0);
   eyeFollows();
 }
 

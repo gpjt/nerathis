@@ -9,13 +9,14 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ## State of the repo
 
-- A first cut (11 December 2026): water, a swimmer, stand-in ruins, and a
-  connection to the server that only counts who is here. Checked in
-  headless Chromium only; nobody has tried it on a real device.
+- So far (11 December 2026): the water, a swimmer, the city, and a
+  connection to the server that only counts who is here. Giles tried the
+  water and the swimming on his desktop and phone before the city was
+  built; the city is checked in headless Chromium only.
 - `src/00-core.js` helpers, renderer, the place's dimensions.
   `src/20-water.js` the seabed, the surface from below and above, the
-  sky, light shafts, specks. `src/30-ruins.js` **a stand-in** for the
-  city. `src/60-swim.js` the swimmer: movement, floating and leaping at
+  sky, light shafts, specks. `src/30-city.js` the seven places of the
+  city, and what is solid in them. `src/60-swim.js` the swimmer: movement, floating and leaping at
   the surface, collisions, keyboard, mouse and touch. `src/80-net.js` the
   connection, as a watcher only. `src/90-main.js` start-up, the frame
   loop and the tests' hooks. `src/page.html` the page.

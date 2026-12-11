@@ -10,9 +10,9 @@ const waterTime = { value: 0 };                      // one clock for every shad
 function seabedHeight(x, z) {
   const r = Math.hypot(x, z);
   const dunes = 1.1 * fbm(x * 0.021, z * 0.021, 4) + 0.25 * noise2(x * 0.11, z * 0.11);
-  const flat = smoothstep(40, 14, r);                // the middle of the city was levelled when it was built
+  const flat = smoothstep(76, 58, r);                // the city's ground was levelled when it was built
   const fall = r > CITY ? -Math.pow((r - CITY) * 0.16, 1.7) : 0;
-  return dunes * (1 - 0.8 * flat) + fall;
+  return dunes * (1 - 0.82 * flat) + fall;
 }
 
 // Light that has come through a rippling surface falls in a net of bright lines. Any material given to this is lit that way on
@@ -29,11 +29,15 @@ float caustic(vec2 p, float t) {
   }
   return clamp(c / 3.0 - 0.62, 0.0, 1.5);
 }`;
-function underwater(material, strength = 1) {
+// o.triplanar: lay the material's texture by position in the world, this many repeats to a metre, so that it is the same size on
+// every block whatever the block's shape. o.hole: { x, z, r }, a round hole through which nothing is drawn (the well, in the seabed).
+function underwater(material, strength = 1, o = {}) {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uWaterTime = waterTime;
     shader.uniforms.uCaustic = { value: strength };
     shader.uniforms.uSurf = { value: SURF };
+    shader.uniforms.uLay = { value: o.triplanar || 0 };
+    shader.uniforms.uHole = { value: o.hole ? new THREE.Vector3(o.hole.x, o.hole.z, o.hole.r) : new THREE.Vector3(0, 0, -1) };
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vWorldAt; varying vec3 vWorldUp;')
       .replace('#include <project_vertex>', `#include <project_vertex>
@@ -43,13 +47,21 @@ function underwater(material, strength = 1) {
           #endif
           vWorldAt = (modelMatrix * wp).xyz; vWorldUp = normalize(mat3(modelMatrix) * wn); }`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform float uCaustic; uniform float uSurf;' + CAUSTIC_GLSL)
+      .replace('#include <common>', '#include <common>\nuniform float uCaustic; uniform float uSurf; uniform float uLay; uniform vec3 uHole;' + CAUSTIC_GLSL)
+      .replace('#include <map_fragment>', `
+        if (uHole.z > 0.0 && distance(vWorldAt.xz, uHole.xy) < uHole.z) discard;
+        #ifdef USE_MAP
+          if (uLay > 0.0) {
+            vec3 w = abs(vWorldUp); w /= (w.x + w.y + w.z);
+            diffuseColor *= texture2D(map, vWorldAt.zy * uLay) * w.x + texture2D(map, vWorldAt.xz * uLay) * w.y + texture2D(map, vWorldAt.xy * uLay) * w.z;
+          } else diffuseColor *= texture2D(map, vMapUv);
+        #endif`)
       .replace('#include <opaque_fragment>', `{ float depth = uSurf - vWorldAt.y;
           float lit = smoothstep(-0.15, 0.6, vWorldUp.y) * step(0.0, depth) * exp(-depth * 0.045);
           outgoingLight += diffuseColor.rgb * caustic(vWorldAt.xz + vWorldAt.y * 0.35, uWaterTime) * uCaustic * lit; }
         #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey = () => 'underwater';
+  material.customProgramCacheKey = () => 'underwater';       // one program serves them all: what differs is in the uniforms
   return material;
 }
 
@@ -73,7 +85,7 @@ function buildSeabed() {
     g.strokeStyle = 'rgba(120,110,80,0.10)'; g.lineWidth = 3;
     for (let y = 0; y < h; y += 16) { g.beginPath(); for (let x = 0; x <= w; x += 8) g.lineTo(x, y + 4 * Math.sin((x / w) * TAU * 2 + y)); g.stroke(); }
   }, size / 6);
-  const mesh = new THREE.Mesh(geo, underwater(new THREE.MeshLambertMaterial({ map: sand }), 1.25));
+  const mesh = new THREE.Mesh(geo, underwater(new THREE.MeshLambertMaterial({ map: sand }), 1.25, { hole: WELL }));
   scene.add(mesh);
 }
 
@@ -96,6 +108,7 @@ vec3 rippleNormal(vec2 p, float t) {                // the tilt of the surface a
   float e = 0.12, h = ripple(p, t);
   return normalize(vec3(ripple(p + vec2(e, 0.0), t) - h, e * 4.5, ripple(p + vec2(0.0, e), t) - h));
 }`;
+const surfaces = [];
 function buildSurface() {
   const geo = new THREE.PlaneGeometry(5200, 5200); geo.rotateX(-PI / 2);
   const vertex = `varying vec3 vAt; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vAt = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
@@ -138,7 +151,7 @@ function buildSurface() {
         #include <colorspace_fragment>
       }`,
   });
-  for (const m of [below, above]) { const mesh = new THREE.Mesh(geo, m); mesh.position.y = SURF; mesh.frustumCulled = false; scene.add(mesh); }
+  for (const m of [below, above]) { const mesh = new THREE.Mesh(geo, m); mesh.position.y = SURF; mesh.frustumCulled = false; scene.add(mesh); surfaces.push(mesh); }
 }
 
 // --- the sky ----------------------------------------------------------------------------------
@@ -230,12 +243,14 @@ function buildSpecks() {
 
 // --- under or over ------------------------------------------------------------------------------
 // The water's colour and reach when the eye is under the surface; clear air when it is above.
+let drained = false;                                 // a test's view of the city with the sea taken away, to see its plan
 function waterFrame(clock) {
   waterTime.value = clock;
-  const under = camera.position.y < SURF;
+  const under = camera.position.y < SURF && !drained;
   scene.fog.color.copy(under ? WATER : AIR);
   if (under) { const deep = clamp((SURF - camera.position.y) / 30, 0, 1); scene.fog.color.multiplyScalar(1 - 0.22 * deep); }      // a little darker further down
   scene.fog.density = under ? WATER_DENSITY : AIR_DENSITY;
+  for (const m of surfaces) m.visible = !drained;
   skyLight.intensity = under ? 2.0 : 1.9; sunLight.intensity = under ? 2.2 : 2.6;
   skyUnder.value = under ? 1 : 0;
   document.body.dataset.where = under ? 'under' : 'over';

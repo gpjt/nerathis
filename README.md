@@ -8,10 +8,11 @@ first site to be.
 
 ## Status
 
-A first cut, 11 December 2026: the water, a swimmer that can be steered,
-and a few stand-in ruins. It connects to its server as a watcher and
-counts who is there. Not yet: the city itself, other visitors drawn (they
-are to be dolphins), chat, joining in, portals. See `docs/DESIGN.md`.
+11 December 2026: the water, a swimmer that can be steered, and the city
+(a temple, a theatre, houses, an aqueduct, a tower and a well round a
+paved circle). It connects to its server as a watcher and counts who is
+there. Not yet: other visitors drawn (they are to be dolphins), chat,
+signing in and joining in, portals. See `docs/DESIGN.md`.
 
 ## Commands
 

@@ -30,35 +30,72 @@ shows which assumptions in the shared code are accidents (decision 23).
    back of the game arcade on the street, and through one of the lesser
    trilithons on Hainmoor.
 
+8. **The city's layout** (proposed by Claude, agreed by Giles on 11
+   December 2026): seven places, described under "As built".
+9. **Portals out, as a start, to be adjusted later**: the temple's inner
+   doorway to the palace; the top of the Light, at the waterline, to the
+   street; the bottom of the Well to the moor.
+
 ## As built so far (11 December 2026)
 
-Checked in headless Chromium only. Nobody has tried it on a real device.
+Giles tried the first cut on 11 December 2026, on his desktop and his
+phone, with stand-in ruins: the look was "solid", the controls worked
+well and the speed felt about right. The city was built after that and
+has been checked in headless Chromium only.
 
 - **The place.** The surface is at y = 16 m and the seabed near 0. The
-  city is to lie within 78 m of the middle; past that the seabed falls
-  away, and nobody swims further out than 104 m. Under water a thing 30 m
-  off is clear and one 70 m off is a shadow.
+  city lies within 78 m of the middle; past that the seabed falls away,
+  and nobody swims further out than 104 m. Under water a thing 30 m off
+  is clear and one 70 m off is a shadow.
+- **The city**, all of one pale stone, with sea-grass on the open sand
+  between:
+  - **the Round** (middle): a paved circle ringed with columns, two of
+    them fallen. Where one arrives. A paved way leads north.
+  - **the Temple** (north): on a platform with steps up from the south,
+    columns all round, a room inside with a doorway, and a roof with a
+    hole fallen in over the room, which one can swim up through.
+  - **the Theatre** (west): thirteen tiers in a bowl, facing a stage wall
+    with three doorways.
+  - **the Houses** (south-east): six roofless houses in lanes, each with
+    doorways and a wall inside.
+  - **the Arches** (north-west): an aqueduct of nine piers; the last two
+    are stumps.
+  - **the Light** (north-east): a hollow square tower whose top stands
+    5 m out of the water, the one thing seen from the surface. A doorway
+    at its foot, and an opening in each side at the waterline, so that
+    one can go in at the bottom, rise inside it, and float out.
+  - **the Well** (south-west): a paved court with a kerbed shaft 5.2 m
+    across, going 18 m down through the seabed.
 - **The swimmer** (`src/60-swim.js`, written fresh, sharing nothing with
   the walking library). Forward at 3.4 m/s, 7.2 hurrying, back at 1.8,
   along the line of sight. The body takes up a speed over about a third
-  of a second. It is a ball of radius 0.5 m that cannot enter the seabed,
-  a box or a post.
-- **The stick's sideways push, and A and D, turn the swimmer.** This was
-  left open; it is built as a trial, so that a phone can be steered with
-  one thumb. Giles has not tried it.
+  of a second. It is a ball of radius 0.5 m.
+- **What stops a swimmer** is of two kinds. Solid ground is a height at
+  each spot: the seabed, platforms, steps, tiers, the well's shaft. A
+  swimmer rides up over a rise of up to 0.65 m and is stopped by anything
+  higher. Whatever has water under or behind it is a box or an upright
+  post.
+- **The stick's sideways push, and A and D, turn the swimmer.** Giles
+  used the turn on his phone and did not use A and D on the keyboard.
+  Both are kept.
 - **The surface.** Arriving from below at less than 2.6 m/s upward, a
   swimmer floats with their eyes 0.22 m out of the water, and can swim
   along the surface; looking down and pushing forward dives. Arriving
   faster, they leave the water, fall under gravity, and come back in.
-  Nobody can fly: in the air there is nothing to push against. These
-  numbers are first guesses.
-- **What stands in the water is a stand-in**: a paved round, a ring of
-  columns, a stair, and a tower whose top is out of the water. It gives
-  the water a scale and the tests something to bump into.
+  Nobody can fly: in the air there is nothing to push against.
 - **Other people**: the page connects to its server as a watcher and says
-  how many are here. Nobody is drawn.
+  how many are here. Nobody is drawn, and there is no way to sign in or
+  join in yet.
 - **Colour**: the page uses a neutral tone mapping, not the filmic one the
   other sites use, which greyed the water.
+- **Stone's texture is laid by position in the world**, not by each
+  block's own shape, so that its courses are the same size everywhere.
+- `place.json` lists an arrival point for each of the seven places. There
+  is no Places menu yet.
+
+Not yet looked at closely: how the city performs on a phone (it is one
+mesh of stone and one of sea-grass, about 10,000 blades on a desktop and
+5,000 on a phone).
 
 ## What this has shown about core
 
@@ -99,9 +136,9 @@ are for Giles to decide.
 
 ## Still to do, in order
 
-1. The city: a layout proposed to Giles, then built.
-2. Other visitors drawn, as dolphins. This is where the walking sites'
+1. Other visitors drawn, as dolphins. This is where the walking sites'
    `wwwad-visitors.js` comes across to core.
-3. Joining in, the chat box, and sign-in.
-4. Portals out, and the three portals in from the other sites.
-5. Deploying it.
+2. Joining in, the chat box, and sign-in.
+3. A Places menu, portals out, and the three portals in from the other
+   sites.
+4. Deploying it.

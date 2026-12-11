@@ -3,6 +3,12 @@
   "bounds": {"min": [-130, -30, -130], "max": [130, 40, 130]},
   "max_speed": 8,
   "arrivals": [
-    {"name": "The square", "p": [0, 6, 30], "yaw": 0}
+    {"name": "The Round", "p": [0, 6, 30], "yaw": 0},
+    {"name": "Temple", "p": [0, 6, -22], "yaw": 0},
+    {"name": "Theatre", "p": [-30, 8, 4], "yaw": 90},
+    {"name": "Houses", "p": [14, 8, 12], "yaw": 232},
+    {"name": "Arches", "p": [-46, 6, -22], "yaw": 0},
+    {"name": "The Light", "p": [44, 5, -22], "yaw": 0},
+    {"name": "The Well", "p": [-34, 6, 58], "yaw": 0}
   ]
 }
