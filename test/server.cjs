@@ -54,6 +54,16 @@ const { REPO, SHOTS, FLAG, launch, serveLibrary, watch, checker } = require('./b
   await page.evaluate(() => window.__dbg.view({ at: [0, 9, 30], yaw: 0, pitch: 12 }));
   await page.screenshot({ path: path.join(SHOTS, 'presence.jpg'), type: 'jpeg', quality: 88 });
   check('his name is over him on the page', (await others())[0].shown, await others());
+  ben.move([0.5, 12, 24], 180, 70);                         // he stays where he is and looks up
+  check('he looks up without moving, and his dolphin points up', await until('window.__dbg.visitors()[0].tilt > 1.1'), await others());
+  await page.evaluate(() => window.__dbg.view({ at: [0, 9, 30], yaw: 0, pitch: -50 }));
+  await page.evaluate(() => new Promise((r) => setTimeout(r, 400)));
+  check('and he is told which way she looks, down as well as round', [...seen.values()].some((p) => p.appearance.name === 'Ada' && p.pitch < -40), [...seen.values()]);
+  await page.evaluate(() => window.__dbg.view({ at: [0, 9, 30], yaw: 0, pitch: 0 }));
+  check('from outside he is drawn', await until('!window.__dbg.visitors()[0].hidden'), await others());
+  for (let i = 1; i <= 12; i++) { ben.move([0.5 - i * 0.04, 12 - i * 0.25, 24 + i * 0.48], 180, 0); await new Promise((r) => setTimeout(r, 110)); }       // he swims to where she is
+  check('with her eye inside his body, he is not drawn', await until('window.__dbg.visitors()[0].hidden'), await others());
+  check('the server refused him nothing on the way', benErrors.length === 0, benErrors);
 
   console.log('--- talking');
   ben.say('hello from the deep');

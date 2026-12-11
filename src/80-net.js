@@ -7,7 +7,7 @@
 
 const net = wwwadVisitors({
   url: wwwadServerUrl(), camera, view: canvas,
-  me: () => [P.x, P.y, P.z, P.yaw],                        // the middle of the body, and the way it faces along the ground
+  me: () => [P.x, P.y, P.z, P.yaw, P.pitch],               // the middle of the body, and the way it looks: round, and up or down
   draw: (list) => drawVisitors(list),
   headHeight: DOLPHIN.name,
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),

@@ -85,11 +85,21 @@ has been checked in headless Chromium only.
   Nobody can fly: in the air there is nothing to push against.
 - **Other people are dolphins** (`src/70-dolphins.js`), about 2.6 m
   long, grey-blue above and pale below, drawn where their visitor is (the
-  middle of the body). A visitor's colour is the colour of the eyes. The
-  tail beats as they move. They tilt nose up when rising and nose down
-  when diving, worked out from how they move, since the server says only
-  which way someone faces along the ground. Giles has not yet seen them:
-  whether eye colour is enough to tell people apart is for him to judge.
+  middle of the body). The tail beats as they move.
+- **A visitor's colour is a stripe along each flank.** It was first the
+  colour of the eyes; Giles tried that on 11 December 2026 and found it
+  cute in blue and disturbing in purple. The eyes are now dark. Whether
+  the stripe is right is for him to judge.
+- **A dolphin points where its visitor looks**, up and down as well as
+  round, whether or not they are moving. For this the protocol gained
+  `pitch` (Giles, 11 December 2026; see core's `docs/PROTOCOL.md`). The
+  first version worked the tilt out from movement, so someone looking
+  straight up while still was drawn level.
+- **A dolphin that the eye is inside is not drawn.** Two visitors can be
+  at one spot, as when one joins in where another already is, and the
+  inside of the model is no view. Its name still shows.
+- The tail carries a ball at its joint, so that no gap opens between tail
+  and body as it beats.
 - **Signing in, joining in, names and chat** are core's shared code, as
   on the walking sites: a watcher sees dolphins named "Denizen 21" and
   the like; "Sign in with Google", then a name and a colour, makes a
@@ -98,8 +108,7 @@ has been checked in headless Chromium only.
 - **The hint is at the top of the page**, not the bottom as on the
   walking sites, where it ran into the chat's lines.
 - Not built: stepping aside from someone already at the spot one joins
-  in at. In water two visitors can be in one place without it looking
-  wrong for long.
+  in at.
 - **Colour**: the page uses a neutral tone mapping, not the filmic one the
   other sites use, which greyed the water.
 - **Stone's texture is laid by position in the world**, not by each

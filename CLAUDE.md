@@ -10,7 +10,8 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 ## State of the repo
 
 - So far (11 December 2026): the water, a swimmer, the city, other
-  visitors as dolphins, and signing in, joining in and chat from core.
+  visitors as dolphins (their colour is a flank stripe; they point where
+  their visitor looks, by the protocol's `pitch`), and signing in, joining in and chat from core.
   No Places menu and no portals yet. Giles tried the
   water and the swimming on his desktop and phone before the city was
   built; the city is checked in headless Chromium only.
@@ -78,3 +79,5 @@ They check behaviour, not appearance. Run browser tests one at a time.
 - Say what a claim rests on: read in the source, shown by a test,
   documented, or only plausible.
 - Commit or push only when asked. Commit directly to `main`.
+
+- **To move to a newer core**, run `npm install "git+ssh://git@github.com/gpjt/wwwad-core.git#<commit>"`. Editing the commit in `package.json` and running `npm install` keeps the old one, because the lock file still names it.
