@@ -65,6 +65,10 @@ const { REPO, SHOTS, FLAG, launch, serveLibrary, watch, checker } = require('./b
   check('with her eye inside his body, he is not drawn', await until('window.__dbg.visitors()[0].hidden'), await others());
   check('the server refused him nothing on the way', benErrors.length === 0, benErrors);
 
+  ben.move([0.02, 29, 29.76], 180, 0);                      // twenty metres straight up in one go
+  check('a leap no swimmer could make is refused: here the server counts height (place.json)', await (async () => { for (let i = 0; i < 50 && !benErrors.includes('too_fast'); i++) await new Promise((r) => setTimeout(r, 100)); return benErrors.includes('too_fast'); })(), benErrors);
+  ben.move([0.02, 9, 29.76], 180, 0);
+
   console.log('--- talking');
   ben.say('hello from the deep');
   check('what he says shows in the chat', await until(() => [...document.querySelectorAll('#chat .wwwad-line')].some((l) => l.textContent.includes('hello from the deep'))), await lines());

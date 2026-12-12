@@ -135,9 +135,10 @@ has been checked in headless Chromium only.
 - `place.json` lists an arrival point for each of the seven places. There
   is no Places menu yet.
 
-Not yet looked at closely: how the city performs on a phone (it is one
-mesh of stone and one of sea-grass, about 10,000 blades on a desktop and
-5,000 on a phone).
+Giles tried the deployed site on his phone on 12 December 2026, with
+the city, and reports that it works well (the city is one mesh of stone
+and one of sea-grass, about 10,000 blades on a desktop and 5,000 on a
+phone). Nothing was measured.
 
 ## What this has shown about core
 
@@ -157,12 +158,16 @@ are for Giles to decide.
    a walking site that is right, since the ground decides height. Here a
    visitor's client could claim to jump from the seabed to the surface in
    one message and not be refused; only the place's bounding box limits
-   height. Changing it is a change to the protocol's behaviour.
+   height. Changing it is a change to the protocol's behaviour. Settled
+   on 12 December 2026: a place file may say `"height_counts": true`,
+   and then the server measures a move in all three directions. This
+   site's `place.json` says so, and `test/server.cjs` checks that a leap
+   of twenty metres is refused. The walking sites leave it out.
 4. **The conventions speak of feet.** `docs/PROTOCOL.md` says a position
    is "of the feet" and gives an eye height; the client's comments say
    the same. Here a position is the middle of the body. Nothing breaks,
    because each site draws its own visitors, but the wording assumes
-   walking.
+   walking. Reworded in core on 12 December 2026.
 5. **Facing is a compass direction only**, as expected (decision 23). A
    swimmer looking up or down cannot say so. Not yet a problem, since
    nobody is drawn.
@@ -184,10 +189,10 @@ are for Giles to decide.
    the site. The chat box and the portal links needed no change beyond
    their wording. All three came to core together, because the visitors
    code calls the other two.
-9. **Core has no browser test of its own for that code.** On the walking
-   sites it is tested through the scenes; here, through this site. A
-   plain page in core that the three files can be tested against is
-   still to be written.
+9. **Core had no browser test of its own for that code.** On the walking
+   sites it is tested through the scenes; here, through this site. Since
+   12 December 2026 core has a plain page (`test/page/`, the Plain) and
+   a browser test of the three files against it.
 10. **A site's tests can sign in through core's stand-in for Google**
     with no extra set-up (shown by `test/server.cjs` here).
 11. **The portal-links code worked unchanged for a site that swims**:
