@@ -104,6 +104,10 @@ const { launch, open, checker } = require('./browser.cjs');
 
   console.log('--- the page');
   check('the hint is for a keyboard here', /W and S/.test(await page.textContent('#hint')));
+  console.log('--- coming back to the page');
+  await page.evaluate(() => { window.__dbg.input.keys.add('KeyW'); window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+  check('a key held when the page was left is let go when the browser brings the page back', await page.evaluate(() => window.__dbg.input.keys.size === 0));
+
   console.log('--- places');
   // What link has been taken since last asked, forgetting it: under test a portal records its link and the page stays (the checks above went to the bottom of the Well).
   const taken = () => page.evaluate(() => { const d = window.__dbg, u = d.portalTaken || ''; d.portalTaken = null; d.portalWays.leaving = null; return u; });

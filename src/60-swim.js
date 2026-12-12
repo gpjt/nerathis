@@ -109,7 +109,10 @@ function bindSwim() {
     hideHint();
   });
   addEventListener('keyup', (e) => k.delete(e.code));
-  addEventListener('blur', () => k.clear());
+  // Let go of everything held when the page is left, and again when the browser brings it back. Going through a portal with W down,
+  // the key is let up on another page; the Back button can then restore this one as it was, still swimming forward.
+  const letGo = () => { k.clear(); stick.id = -1; stick.x = stick.y = 0; look.id = -1; joy.classList.remove('on'); };
+  for (const type of ['blur', 'pagehide', 'pageshow']) addEventListener(type, letGo);
   // A drag on the view is ours, never the browser's: on an iPhone a downward drag is otherwise taken as a gesture of its own
   // (learnt on the walking sites). touch-action and preventDefault on pointerdown do not stop that there; refusing the touch events does.
   for (const type of ['touchstart', 'touchmove']) view.addEventListener(type, (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
