@@ -198,13 +198,17 @@ are for Giles to decide.
 
 ## Still to do, in order
 
-1. Deploying it. The steps are in `docs/DEPLOY.md` and
-   `deploy/nerathis.service` (12 December 2026): a fourth site on the VM
-   that runs the other three, with a folder and a service of its own,
-   sharing their user, settings folder, Google client and nginx. Not yet
-   carried out. Found while writing them: a fresh `npm ci` fetches core
-   from GitHub with no key, although the lock file names an `ssh`
-   address (tried with ssh disabled).
+Nothing is waiting here. What comes next for the project (bringing the
+three walking sites over to core) is in `world-wide-wad`'s design note.
+
+**Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
+`docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
+that runs the other three, with a folder and a service of its own,
+sharing their user, settings folder, Google client and nginx. He reports
+that everything works. Found on the way, about building on core: a site
+that depends on core by a git address needs `allow-git` set for npm 12
+(`.npmrc`), and a fresh `npm ci` fetches core from GitHub with no key,
+although the lock file names an `ssh` address.
 
 The three portals in from the other sites were built in `world-wide-wad`
 on 12 December 2026. Each repository tests its own side of a portal: no

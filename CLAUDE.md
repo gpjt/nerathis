@@ -13,8 +13,8 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   visitors as dolphins (their colour is a flank stripe; they point where
   their visitor looks, by the protocol's `pitch`), and signing in, joining in and chat from core.
   A Places menu and three portals out (`src/75-portals.js`); the other
-  three sites (in `world-wide-wad`) each have a portal here. Not yet
-  deployed.
+  three sites (in `world-wide-wad`) each have a portal here. Deployed
+  at `nerathis.gpjt.dev` by Giles on 12 December 2026.
 - If the Places change, change `place.json` too: the server uses that
   list to tell a menu jump from an impossible move. A test checks that
   the two agree. Giles tried the
@@ -31,9 +31,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - `build.mjs` joins `wwwad-core`'s client and `src/*.js` into
   `dist/index.html`. `place.json` is what the server is told about the
   place. `scripts/serve.cjs` runs the server from `wwwad-core`.
-- `docs/DEPLOY.md` and `deploy/nerathis.service`: how it is to be
-  deployed at `nerathis.gpjt.dev`, beside the other three sites. Written
-  and not yet carried out. The VM's nginx configuration is in
+- `docs/DEPLOY.md` and `deploy/nerathis.service`: how it is
+  deployed at `nerathis.gpjt.dev`, beside the other three sites, and how
+  to update it there. The VM's nginx configuration is in
   `world-wide-wad` (`deploy/nginx.conf`).
 - `test/browser.cjs` is what the tests share. `test/swim.cjs` checks the
   swimming with no server. `test/server.cjs` checks the page against

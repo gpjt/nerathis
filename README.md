@@ -18,7 +18,8 @@ other sites, and each of those has a portal here.
 `WWWAD_SITES=deploy/sites.json npm run build` writes the deployed
 addresses. After a `git pull` that changes `package.json`, run
 `npm install` before building. See `docs/DESIGN.md`; `docs/DEPLOY.md`
-is how it is to be deployed, at `nerathis.gpjt.dev`.
+is how it is deployed, at `nerathis.gpjt.dev` (by Giles, on 12 December
+2026).
 
 ## Commands
 

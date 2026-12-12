@@ -4,14 +4,17 @@ How Nerathis is put on the internet as `nerathis.gpjt.dev`, as a fourth
 site on the VM that already runs `amagasa.gpjt.dev`, `palazzo.gpjt.dev`
 and `hainmoor.gpjt.dev`.
 
-Status: **written on 12 December 2026 and not yet carried out.** What it
-rests on: steps 2 and 4 (install, build, the server's start command) were
-rehearsed on a developer's machine from a fresh clone, with no GitHub key
-and no sign-in settings; the page was served and named the deployed
-addresses. systemd, nginx, DNS, the certificate and Google were not
-rehearsed. They follow what Giles did for the first three sites on 10
-December 2026, which is written in `docs/DEPLOY.md` of the
-`world-wide-wad` repository. Read that first: the shape of the thing, and
+Status: **carried out by Giles on 12 December 2026**, by following this
+document; he reports that everything works, and that the other three
+sites were rebuilt with their portals here. Which of the checks under
+"Checking it" he ran is not recorded. Two things went wrong on the way
+and are mended below: npm 12 on the VM refused the git dependency (now
+`.npmrc`), and the `git pull` in step 5 was in a sentence and not among
+the commands, so it was missed.
+
+It follows what Giles did for the first three sites on 10 December 2026,
+which is written in `docs/DEPLOY.md` of the `world-wide-wad` repository.
+Read that first: the shape of the thing, and
 what each nginx must do, are there and are not repeated here.
 
 ## What is different about this site
@@ -28,6 +31,8 @@ what each nginx must do, are there and are not repeated here.
   (`deploy/nginx.conf`).
 
 ## The order matters
+
+(For a first deployment. Both steps are done.)
 
 1. Nerathis goes up first (below).
 2. Then the three sites are rebuilt, so that their new portals lead
@@ -107,11 +112,18 @@ to an address that does not answer.
 
 5. **nginx on the VM.** Its configuration is `deploy/nginx.conf` in
    `world-wide-wad`, which has a server block for `nerathis.gpjt.dev`
-   from 12 December 2026. As `wwwad` in `/opt/wwwad`, `git pull` (and
-   nothing else yet: do not build there until "Then the other three
-   sites"). Then:
+   from 12 December 2026. Fetch it first, as `wwwad`:
 
    ```
+   cd /opt/wwwad
+   git pull
+   ```
+
+   Only the pull: do not build there until "Then the other three sites".
+   Then, as yourself:
+
+   ```
+   grep -c nerathis /opt/wwwad/deploy/nginx.conf      # not 0: the pull brought the new block
    sudo cp /opt/wwwad/deploy/nginx.conf /etc/nginx/nginx.conf
    sudo nginx -t && sudo systemctl reload nginx
    ```
