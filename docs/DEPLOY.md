@@ -60,7 +60,9 @@ to an address that does not answer.
    ```
 
    `npm ci` fetches `wwwad-core` from GitHub at the commit `package.json`
-   names; the repository is public and no key is needed. `--omit=dev`
+   names; the repository is public and no key is needed. npm 12 refuses
+   git dependencies by default (`EALLOWGIT`, met on the VM on 12 December
+   2026); `.npmrc` here sets `allow-git=all` so that it does not. `--omit=dev`
    leaves out the browser the tests use. `WWWAD_SITES=deploy/sites.json`
    makes the portals lead to the real addresses. `uv sync` makes
    `node_modules/wwwad-core/server/.venv`, with the `wwwad-server` command
