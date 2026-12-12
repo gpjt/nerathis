@@ -13,7 +13,7 @@ function resize() {
 }
 function update(dt) {
   clock += dt;
-  if (mode === 'swim') { swimStep(dt); net.frame(dt); }
+  if (mode === 'swim') { swimStep(dt); portalFrame(); net.frame(dt); }
   for (const fn of animated) fn(clock, dt);
   waterFrame(clock);
 }
@@ -51,14 +51,14 @@ async function main() {
   resize();
   await stage('letting the sea in', () => { buildLight(); buildSeabed(); buildSurface(); buildSky(); });
   await stage('sinking the city', () => { buildCity(); });
-  await stage('waiting for the silt to settle', () => { buildRays(); buildSpecks(); buildVisitors(); });
+  await stage('waiting for the silt to settle', () => { buildRays(); buildSpecks(); buildVisitors(); buildPortals(); });
   scene.updateMatrixWorld(true);
-  bindSwim(); net.bind();
+  bindSwim(); bindPlaces(); net.bind();
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are?
   const start = PLACES[Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive))];
-  placeAt(start[1], start[2], start[3], start[4], 0);
+  placeAt(start[1], start[2], start[3], start[4], start[5] || 0);
   net.arrive(arrival);
   if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, y, z, yaw / RAD, 0); }       // back from signing in: put them where they were
   window.__boot('ready'); document.body.dataset.ready = '1';
@@ -73,7 +73,7 @@ async function main() {
 function installDebug() {                                  // hooks for the headless tests; never set on the published page
   const at = () => ({ at: [+P.x.toFixed(2), +P.y.toFixed(2), +P.z.toFixed(2)], yaw: +(P.yaw / RAD).toFixed(1), pitch: +(P.pitch / RAD).toFixed(1), vy: +P.vy.toFixed(2), afloat: P.afloat, where: P.y < SURF ? 'under' : 'over' });
   window.__dbg = {
-    P, PLACES, SURF, EDGE, THREE, scene, camera, renderer, net, input, seabedHeight, groundAt, boxes, posts, at,
+    P, PLACES, PORTALS, portalWays, goTo, SURF, EDGE, THREE, scene, camera, renderer, net, input, seabedHeight, groundAt, boxes, posts, at,
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, tilt: +(v.tilt || 0).toFixed(2), hidden: !!v.hidden, shown: v.el.style.display !== 'none' })),
     // Put the eye somewhere and draw one frame. { at: [x, y, z], yaw, pitch } swims there; { pos, look } is a free camera. t sets the clock.
     view(s) {
@@ -91,7 +91,7 @@ function installDebug() {                                  // hooks for the head
     swim(seconds, drive, from) {
       mode = 'swim'; if (from) placeAt(from.at[0], from.at[1], from.at[2], from.yaw || 0, from.pitch || 0);
       input.drive = Object.assign({ forward: 0, turn: 0, hurry: false }, drive);
-      let top = P.y; for (let t = 0; t < seconds; t += 1 / 60) { swimStep(1 / 60); top = Math.max(top, P.y); }
+      let top = P.y; for (let t = 0; t < seconds; t += 1 / 60) { swimStep(1 / 60); portalFrame(); top = Math.max(top, P.y); }
       input.drive = null;
       return Object.assign(at(), { top: +top.toFixed(2) });
     },

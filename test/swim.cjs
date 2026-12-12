@@ -104,6 +104,46 @@ const { launch, open, checker } = require('./browser.cjs');
 
   console.log('--- the page');
   check('the hint is for a keyboard here', /W and S/.test(await page.textContent('#hint')));
+  console.log('--- places');
+  // What link has been taken since last asked, forgetting it: under test a portal records its link and the page stays (the checks above went to the bottom of the Well).
+  const taken = () => page.evaluate(() => { const d = window.__dbg, u = d.portalTaken || ''; d.portalTaken = null; d.portalWays.leaving = null; return u; });
+  await taken();
+  await page.evaluate(() => window.__dbg.view({ at: [0, 6, 30], ui: 1 }));
+  check('the Places menu is shut until asked for', await page.evaluate(() => document.getElementById('places').hidden));
+  await page.click('#placesBtn');
+  check('it lists every place', await page.evaluate(() => !document.getElementById('places').hidden && [...document.querySelectorAll('#places button')].map((b) => b.textContent).join('|') === window.__dbg.PLACES.map((p) => p[0]).join('|')));
+  await page.click('#places button:nth-child(7)');
+  r = await page.evaluate(() => window.__dbg.at());
+  check('choosing one goes there and shuts the menu', Math.abs(r.at[0] + 34) < 0.01 && Math.abs(r.at[2] - 58) < 0.01 && (await page.evaluate(() => document.getElementById('places').hidden)), r);
+  for (const [name, i] of [['Palazzo door', 7], ['Amagasa door', 8], ['Hainmoor door', 9]]) {
+    await page.evaluate((n) => window.__dbg.goTo(n), i);
+    const before = await page.evaluate(() => window.__dbg.at()); r = await swim(0.5, {});
+    check('arriving at the ' + name + ' leaves one in open water, not in a portal', Math.hypot(r.at[0] - before.at[0], r.at[2] - before.at[2]) < 0.2 && !(await page.evaluate(() => window.__dbg.portalTaken || window.__dbg.portalWays.leaving)), r);
+    check('and with one\'s back to the portal, nothing says where it leads', await page.evaluate(() => !document.getElementById('door').classList.contains('on')));
+  }
+
+  console.log('--- portals');
+  const sign = () => page.evaluate(() => (document.getElementById('door').classList.contains('on') ? document.getElementById('door').textContent : ''));
+  r = await swim(0.2, {}, { at: [0, 4.5, -50], yaw: 0, pitch: 0 });
+  check('in the temple\'s room, looking at the doorway, the page says where it leads', (await sign()) === 'To the Palazzo Lariano · nerathis.test:8766', await sign());
+  r = await swim(0.2, {}, { at: [0, 4.5, -50], yaw: 180, pitch: 0 });
+  check('and says nothing when one turns away', (await sign()) === '', await sign());
+  check('nothing is taken by looking', (await taken()) === '');
+  r = await swim(5, { forward: 1 }, { at: [0, 4.5, -50], yaw: 0, pitch: 0 });
+  check('swimming into the doorway takes the link to the palace', (await taken()) === 'https://nerathis.test:8766/#arrive=quay&from=nerathis.test', r);
+  r = await swim(4, { forward: 1 }, { at: [3.6, 4.5, -50], yaw: 0, pitch: 0 });
+  check('the wall beside the doorway is only a wall', (await taken()) === '' && r.at[2] > -62.2, r);
+  r = await swim(3, { forward: 1 }, { at: [44, SURF - 0.6, -38], yaw: 0, pitch: 0 });
+  check('inside the Light, swimming out of the northern opening takes the link to the street', (await taken()) === 'https://nerathis.test:8765/#arrive=game-arcade&from=nerathis.test', r);
+  r = await swim(3, { forward: 1 }, { at: [44, SURF - 0.6, -47], yaw: 180, pitch: 0 });
+  check('and so does swimming into it from outside', (await taken()) === 'https://nerathis.test:8765/#arrive=game-arcade&from=nerathis.test', r);
+  r = await swim(3, { forward: 1 }, { at: [44, SURF - 0.6, -38], yaw: 180, pitch: 0 });
+  check('the southern opening is only an opening', (await taken()) === '' && r.at[2] > -34, r);
+  r = await swim(0.2, {}, { at: [-34, 1, 44], yaw: 0, pitch: -80 });
+  check('over the Well, looking down, the page says where it leads', (await sign()) === 'To Hainmoor · nerathis.test:8767', await sign());
+  r = await swim(9, { forward: 1 }, { at: [-34, 6, 44], yaw: 0, pitch: -80 });
+  check('swimming to the bottom of the Well takes the link to the moor', (await taken()) === 'https://nerathis.test:8767/#arrive=henge&from=nerathis.test', r);
+
   check('no errors or warnings', errs.length === 0, errs);
 
   const phone = await open(browser, { w: 390, h: 780, touch: true, live: true });

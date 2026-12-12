@@ -10,9 +10,11 @@
 // ===========================================================================
 
 const SWIM = { cruise: 3.4, hurry: 7.2, back: 1.8, turn: 1.9, radius: 0.5, float: 0.22, gravity: 9.8, step: 0.65 };       // metres a second, radians a second, metres
-// The city's places: name, x, y, z, heading in degrees (0 = north, 90 = west). The same list is in place.json, which the server reads;
+// The city's places: name, x, y, z, heading in degrees (0 = north, 90 = west), and optionally how far up one looks there. The last three are where a visitor
+// from each of the other sites arrives, by the portal that leads back. The same list is in place.json, which the server reads;
 // a test checks that the two agree.
-const PLACES = [['The Round', 0, 6, 30, 0], ['Temple', 0, 6, -22, 0], ['Theatre', -30, 8, 4, 90], ['Houses', 14, 8, 12, 232], ['Arches', -46, 6, -22, 0], ['The Light', 44, 5, -22, 0], ['The Well', -34, 6, 58, 0]];
+const PLACES = [['The Round', 0, 6, 30, 0], ['Temple', 0, 6, -22, 0], ['Theatre', -30, 8, 4, 90], ['Houses', 14, 8, 12, 232], ['Arches', -46, 6, -22, 0], ['The Light', 44, 5, -22, 0], ['The Well', -34, 6, 58, 0],
+  ['Palazzo door', 0, 5, -58.5, 180], ['Amagasa door', 44, 15.2, -39.6, 180], ['Hainmoor door', -34, -14.5, 44, 0, 70]];
 const P = { x: 0, y: 6, z: 30, yaw: 0, pitch: 0, vx: 0, vy: 0, vz: 0, afloat: false };                         // yaw and pitch in radians: yaw 0 looks north (-Z), positive turns left; pitch up is positive
 const input = { keys: new Set(), stick: { id: -1, ox: 0, oy: 0, x: 0, y: 0 }, look: { id: -1, x: 0, y: 0, mouse: false, travel: 0 }, drive: null };      // drive: a test's stand-in for the keys, { forward, turn, hurry }
 
@@ -145,6 +147,16 @@ function bindSwim() {
     : 'W and S (or the arrow keys) swim forward and back, A and D turn, drag to look (or click to hold the view), Shift to hurry. You swim where you look.';
   $('fsBtn').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) { const r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } });
   if (!document.documentElement.requestFullscreen) $('fsBtn').hidden = true;
+}
+// The Places menu: jump to any of the city's places. The server lets a jump land on one of them (place.json).
+function goTo(i) { const p = PLACES[i]; if (!p) return; placeAt(p[1], p[2], p[3], p[4], p[5] || 0); closePlaces(); canvas.focus({ preventScroll: true }); }
+function closePlaces() { $('places').hidden = true; $('placesBtn').setAttribute('aria-expanded', 'false'); }
+function bindPlaces() {
+  const menu = $('places'), btn = $('placesBtn');
+  PLACES.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = p[0]; b.addEventListener('click', () => goTo(i)); menu.appendChild(b); });
+  btn.addEventListener('click', () => { menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden)); });
+  canvas.addEventListener('pointerdown', closePlaces);
+  addEventListener('keydown', (e) => { if (e.code === 'Escape') closePlaces(); });
 }
 let hintGone = false;
 function hideHint() { if (hintGone) return; hintGone = true; setTimeout(() => $('hint').classList.add('gone'), 2500); }

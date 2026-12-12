@@ -42,6 +42,16 @@ button:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
 body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var(--mist); --wwwad-edge: var(--line); --wwwad-accent: var(--sand); }
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-weight: 600; font-size: 14px; }
 #tools { position: fixed; top: 10px; right: 12px; display: flex; gap: 8px; }
+#places { position: fixed; top: 54px; right: 12px; z-index: 2; display: grid; min-width: 13rem; max-height: calc(100% - 70px); overflow-y: auto; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+#places[hidden] { display: none; }
+#places button { text-align: left; border: 0; background: none; padding: 9px 12px; border-radius: 9px; }
+#places button:hover { background: rgba(242, 251, 248, 0.12); }
+/* Where a portal leads, shown as the visitor comes toward it. */
+#door { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 7px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--sand); font-size: 13px; font-weight: 600; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+#door.on { opacity: 1; }
+/* The page goes dark as a visitor leaves through a portal. */
+#fade { position: fixed; inset: 0; z-index: 5; background: #06222a; opacity: 0; pointer-events: none; transition: opacity 0.28s ease; }
+#fade.on { opacity: 1; }
 #labels { --wwwad-bubble: rgba(242, 251, 248, 0.94); --wwwad-bubble-text: #0b2e36; }
 #who { display: grid; gap: 8px; justify-items: start; }
 #who[hidden] { display: none; }
@@ -53,7 +63,12 @@ body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var
 #swatches button[aria-checked="true"] { border-color: var(--paper); box-shadow: 0 0 14px var(--c); }
 </style>
 <h1 id="title" class="ui">Nerathis</h1>
-<div id="tools" class="ui"><button id="fsBtn" class="chip" type="button">Full screen</button></div>
+<div id="tools" class="ui">
+  <button id="placesBtn" class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="places">Places</button>
+  <button id="fsBtn" class="chip" type="button">Full screen</button>
+</div>
+<nav id="places" class="ui" aria-label="Jump to a place" hidden></nav>
+<div id="door" class="ui" aria-live="polite"></div>
 <!-- The panel that asks for a name and a colour. wwwad-core's code moves it into the chat box and shows it when "Join in" is pressed. -->
 <div id="who" hidden>
   <label for="name">Your name, as others here will see it</label>
@@ -64,6 +79,7 @@ body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var
 <div id="joy" class="ui"><div id="knob"></div></div>
 <div id="labels" class="ui" aria-hidden="true"></div>
 <div id="chat" class="ui"></div>
+<div id="fade"></div>
 <style>
 /* While the scene is being made: a black screen with a log of the steps, as an old terminal would show it. It goes when the scene is ready. */
 #boot { position: fixed; inset: 0; z-index: 10; margin: 0; padding: 18px 20px; box-sizing: border-box; overflow: hidden; background: #000; color: #3dff6e;

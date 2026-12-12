@@ -100,6 +100,24 @@ has been checked in headless Chromium only.
   inside of the model is no view. Its name still shows.
 - The tail carries a ball at its joint, so that no gap opens between tail
   and body as it beats.
+- **A Places menu** lists the seven places and three more, where a
+  visitor from each of the other sites arrives: the Palazzo door, the
+  Amagasa door and the Hainmoor door.
+- **Three portals out** (`src/75-portals.js`), each a small picture of
+  the other place seen through moving water, with the page saying where
+  it leads as one comes toward it. The palace is in a doorway at the
+  back of the temple's room (the room's own doorway stays a doorway).
+  The street is in the northern opening of the Light at the waterline,
+  and can be swum into from inside or out. The moor is a disc at the
+  bottom of the Well. Until the other sites have portals here, they send
+  a visitor to places those sites already have: the palace's quay, the
+  street's game arcade, the moor's henge.
+- **The pictures in the portals are image files**, copied from the
+  pictures the three sites show of each other, because code here cannot
+  draw another site's scene. `build.mjs` says where each came from.
+- **Where the portals lead is written in at build time** from
+  `sites.json` (ports of this machine) or, with
+  `WWWAD_SITES=deploy/sites.json`, the deployed addresses.
 - **Signing in, joining in, names and chat** are core's shared code, as
   on the walking sites: a watcher sees dolphins named "Denizen 21" and
   the like; "Sign in with Google", then a name and a colour, makes a
@@ -171,9 +189,14 @@ are for Giles to decide.
    still to be written.
 10. **A site's tests can sign in through core's stand-in for Google**
     with no extra set-up (shown by `test/server.cjs` here).
+11. **The portal-links code worked unchanged for a site that swims**:
+    it asks the site only which portal the visitor is near and which
+    they are in. What each site wrote again was the reading of the
+    sites file in its build, and the Places menu, which on the walking
+    sites is part of the walking library.
 
 ## Still to do, in order
 
-1. A Places menu, portals out, and the three portals in from the other
-   sites.
+1. The three portals in from the other sites, with a test that goes
+   through every portal between four servers.
 2. Deploying it.

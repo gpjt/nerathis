@@ -12,7 +12,11 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - So far (11 December 2026): the water, a swimmer, the city, other
   visitors as dolphins (their colour is a flank stripe; they point where
   their visitor looks, by the protocol's `pitch`), and signing in, joining in and chat from core.
-  No Places menu and no portals yet. Giles tried the
+  A Places menu and three portals out (`src/75-portals.js`); the other
+  sites do not yet have portals here.
+- If the Places change, change `place.json` too: the server uses that
+  list to tell a menu jump from an impossible move. A test checks that
+  the two agree. Giles tried the
   water and the swimming on his desktop and phone before the city was
   built; the city is checked in headless Chromium only.
 - `src/00-core.js` helpers, renderer, the place's dimensions.

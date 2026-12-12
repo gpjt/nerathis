@@ -9,6 +9,9 @@
     {"name": "Houses", "p": [14, 8, 12], "yaw": 232},
     {"name": "Arches", "p": [-46, 6, -22], "yaw": 0},
     {"name": "The Light", "p": [44, 5, -22], "yaw": 0},
-    {"name": "The Well", "p": [-34, 6, 58], "yaw": 0}
+    {"name": "The Well", "p": [-34, 6, 58], "yaw": 0},
+    {"name": "Palazzo door", "p": [0, 5, -58.5], "yaw": 180},
+    {"name": "Amagasa door", "p": [44, 15.2, -39.6], "yaw": 180},
+    {"name": "Hainmoor door", "p": [-34, -14.5, 44], "yaw": 0}
   ]
 }
