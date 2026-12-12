@@ -31,6 +31,10 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - `build.mjs` joins `wwwad-core`'s client and `src/*.js` into
   `dist/index.html`. `place.json` is what the server is told about the
   place. `scripts/serve.cjs` runs the server from `wwwad-core`.
+- `docs/DEPLOY.md` and `deploy/nerathis.service`: how it is to be
+  deployed at `nerathis.gpjt.dev`, beside the other three sites. Written
+  and not yet carried out. The VM's nginx configuration is in
+  `world-wide-wad` (`deploy/nginx.conf`).
 - `test/browser.cjs` is what the tests share. `test/swim.cjs` checks the
   swimming with no server. `test/server.cjs` checks the page against
   core's real server, with another denizen there: watching, signing in,

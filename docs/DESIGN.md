@@ -198,7 +198,13 @@ are for Giles to decide.
 
 ## Still to do, in order
 
-1. Deploying it.
+1. Deploying it. The steps are in `docs/DEPLOY.md` and
+   `deploy/nerathis.service` (12 December 2026): a fourth site on the VM
+   that runs the other three, with a folder and a service of its own,
+   sharing their user, settings folder, Google client and nginx. Not yet
+   carried out. Found while writing them: a fresh `npm ci` fetches core
+   from GitHub with no key, although the lock file names an `ssh`
+   address (tried with ssh disabled).
 
 The three portals in from the other sites were built in `world-wide-wad`
 on 12 December 2026. Each repository tests its own side of a portal: no

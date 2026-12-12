@@ -17,7 +17,8 @@ other sites, and each of those has a portal here.
 `npm run build` writes the portals for sites on ports of this machine;
 `WWWAD_SITES=deploy/sites.json npm run build` writes the deployed
 addresses. After a `git pull` that changes `package.json`, run
-`npm install` before building. See `docs/DESIGN.md`.
+`npm install` before building. See `docs/DESIGN.md`; `docs/DEPLOY.md`
+is how it is to be deployed, at `nerathis.gpjt.dev`.
 
 ## Commands
 
