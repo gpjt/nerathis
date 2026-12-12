@@ -109,9 +109,10 @@ has been checked in headless Chromium only.
   back of the temple's room (the room's own doorway stays a doorway).
   The street is in the northern opening of the Light at the waterline,
   and can be swum into from inside or out. The moor is a disc at the
-  bottom of the Well. Until the other sites have portals here, they send
-  a visitor to places those sites already have: the palace's quay, the
-  street's game arcade, the moor's henge.
+  bottom of the Well. Each sends a visitor to the place by the
+  portal that leads back: the palace's Nerathis door on its water steps,
+  the street's Nerathis gate in the game arcade, the moor's Nerathis
+  gate in the henge.
 - **The pictures in the portals are image files**, copied from the
   pictures the three sites show of each other, because code here cannot
   draw another site's scene. `build.mjs` says where each came from.
@@ -197,6 +198,8 @@ are for Giles to decide.
 
 ## Still to do, in order
 
-1. The three portals in from the other sites, with a test that goes
-   through every portal between four servers.
-2. Deploying it.
+1. Deploying it.
+
+The three portals in from the other sites were built in `world-wide-wad`
+on 12 December 2026. Each repository tests its own side of a portal: no
+test yet runs all four servers and goes through one.

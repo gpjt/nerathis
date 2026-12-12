@@ -134,19 +134,19 @@ const { launch, open, checker } = require('./browser.cjs');
   check('and says nothing when one turns away', (await sign()) === '', await sign());
   check('nothing is taken by looking', (await taken()) === '');
   r = await swim(5, { forward: 1 }, { at: [0, 4.5, -50], yaw: 0, pitch: 0 });
-  check('swimming into the doorway takes the link to the palace', (await taken()) === 'https://nerathis.test:8766/#arrive=quay&from=nerathis.test', r);
+  check('swimming into the doorway takes the link to the palace', (await taken()) === 'https://nerathis.test:8766/#arrive=nerathis-door&from=nerathis.test', r);
   r = await swim(4, { forward: 1 }, { at: [3.6, 4.5, -50], yaw: 0, pitch: 0 });
   check('the wall beside the doorway is only a wall', (await taken()) === '' && r.at[2] > -62.2, r);
   r = await swim(3, { forward: 1 }, { at: [44, SURF - 0.6, -38], yaw: 0, pitch: 0 });
-  check('inside the Light, swimming out of the northern opening takes the link to the street', (await taken()) === 'https://nerathis.test:8765/#arrive=game-arcade&from=nerathis.test', r);
+  check('inside the Light, swimming out of the northern opening takes the link to the street', (await taken()) === 'https://nerathis.test:8765/#arrive=nerathis-gate&from=nerathis.test', r);
   r = await swim(3, { forward: 1 }, { at: [44, SURF - 0.6, -47], yaw: 180, pitch: 0 });
-  check('and so does swimming into it from outside', (await taken()) === 'https://nerathis.test:8765/#arrive=game-arcade&from=nerathis.test', r);
+  check('and so does swimming into it from outside', (await taken()) === 'https://nerathis.test:8765/#arrive=nerathis-gate&from=nerathis.test', r);
   r = await swim(3, { forward: 1 }, { at: [44, SURF - 0.6, -38], yaw: 180, pitch: 0 });
   check('the southern opening is only an opening', (await taken()) === '' && r.at[2] > -34, r);
   r = await swim(0.2, {}, { at: [-34, 1, 44], yaw: 0, pitch: -80 });
   check('over the Well, looking down, the page says where it leads', (await sign()) === 'To Hainmoor · nerathis.test:8767', await sign());
   r = await swim(9, { forward: 1 }, { at: [-34, 6, 44], yaw: 0, pitch: -80 });
-  check('swimming to the bottom of the Well takes the link to the moor', (await taken()) === 'https://nerathis.test:8767/#arrive=henge&from=nerathis.test', r);
+  check('swimming to the bottom of the Well takes the link to the moor', (await taken()) === 'https://nerathis.test:8767/#arrive=nerathis-gate&from=nerathis.test', r);
 
   check('no errors or warnings', errs.length === 0, errs);
 

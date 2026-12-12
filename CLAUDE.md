@@ -13,7 +13,8 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   visitors as dolphins (their colour is a flank stripe; they point where
   their visitor looks, by the protocol's `pitch`), and signing in, joining in and chat from core.
   A Places menu and three portals out (`src/75-portals.js`); the other
-  sites do not yet have portals here.
+  three sites (in `world-wide-wad`) each have a portal here. Not yet
+  deployed.
 - If the Places change, change `place.json` too: the server uses that
   list to tell a menu jump from an impossible move. A test checks that
   the two agree. Giles tried the

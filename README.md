@@ -11,8 +11,8 @@ first site to be.
 11 December 2026: the water, a swimmer that can be steered, and the city
 (a temple, a theatre, houses, an aqueduct, a tower and a well round a
 paved circle). Other visitors are dolphins; signing in, joining in and chat
-work as on the other sites. There is a Places menu, and three portals lead out to the
-other sites. Not yet: portals from those sites to here.
+work as on the other sites. There is a Places menu, three portals lead out to the
+other sites, and each of those has a portal here.
 
 `npm run build` writes the portals for sites on ports of this machine;
 `WWWAD_SITES=deploy/sites.json npm run build` writes the deployed
