@@ -162,7 +162,9 @@ are for Giles to decide.
    on 12 December 2026: a place file may say `"height_counts": true`,
    and then the server measures a move in all three directions. This
    site's `place.json` says so, and `test/server.cjs` checks that a leap
-   of twenty metres is refused. The walking sites leave it out.
+   of twenty metres is refused. The walking sites leave it out. Giles
+   reported on 13 December 2026 that the deployed site was updated
+   (taken here to mean this commit, by "Updating" in `docs/DEPLOY.md`).
 4. **The conventions speak of feet.** `docs/PROTOCOL.md` says a position
    is "of the feet" and gives an eye height; the client's comments say
    the same. Here a position is the middle of the body. Nothing breaks,
@@ -204,7 +206,8 @@ are for Giles to decide.
 ## Still to do, in order
 
 Nothing is waiting here. What comes next for the project (bringing the
-three walking sites over to core) is in `world-wide-wad`'s design note.
+walking sites over to core: Hainmoor is done, the palace and the street
+are to follow) is in `world-wide-wad`'s design note.
 
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
