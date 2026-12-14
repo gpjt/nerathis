@@ -87,7 +87,7 @@ to an address that does not answer.
    No trailing slash on the address. The Google keys are the same as in
    the other three files. The session secret is a new one of this site's
    own, made as the others were (`docs/SIGN-IN-SETUP.md` in
-   `world-wide-wad`). Copying one of the other files and changing three
+   `wwwad-core`). Copying one of the other files and changing three
    lines is the quickest way. Then:
 
    ```
@@ -104,7 +104,7 @@ to an address that does not answer.
    sudo cp /opt/nerathis/deploy/nerathis.service /etc/systemd/system/
    sudo systemctl daemon-reload
    sudo systemctl enable --now nerathis
-   journalctl -u nerathis -n 20
+   sudo journalctl -u nerathis -n 20
    ```
 
    The log should say `Nerathis: listening on http://127.0.0.1:8768/` and
@@ -129,7 +129,7 @@ to an address that does not answer.
    ```
 
 6. **Google.** Add to the deployed client, beside the other three (Part 2
-   of `docs/SIGN-IN-SETUP.md` in `world-wide-wad`), one more redirect
+   of `docs/SIGN-IN-SETUP.md` in `wwwad-core`), one more redirect
    address:
 
    ```
