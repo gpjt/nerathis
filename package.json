@@ -6,15 +6,16 @@
   "scripts": {
     "build": "node build.mjs",
     "check": "npm run build && node --check dist/app.mjs",
-    "serve": "npm run build && node scripts/serve.cjs",
+    "serve": "npm run build && node node_modules/wwwad-core/scripts/serve.cjs --port 8768",
     "shots": "npm run build && node test/shot.cjs",
+    "test:page": "node node_modules/wwwad-core/test/tools/prod.cjs desktop && node node_modules/wwwad-core/test/tools/prod.cjs touch && node node_modules/wwwad-core/test/tools/fail.cjs",
     "test:swim": "node test/swim.cjs",
     "test:server": "node test/server.cjs",
-    "test": "npm run check && npm run test:swim && npm run test:server"
+    "test": "npm run check && npm run test:page && npm run test:swim && npm run test:server"
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#3dd3309296779e15c471a26493e17bb96db7697a818a7896501d79c837d56338"
+    "wwwad-core": "github:gpjt/wwwad-core#06314d81dc2760d42a56dcd5eb8384ccc7818ae532bbfb7eaba23cadca86bc7e"
   },
   "devDependencies": {
     "playwright": "1.65.2"

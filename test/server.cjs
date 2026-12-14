@@ -4,11 +4,13 @@
 const path = require('path');
 const { startServer, asUser } = require('wwwad-core/test/server.cjs');
 const { wwwadConnect } = require('wwwad-core/client/wwwad.js');
-const { REPO, SHOTS, FLAG, launch, serveLibrary, watch, checker } = require('./browser.cjs');
+const { site, launch, serveLibrary, watch, checker } = require('wwwad-core/test/tools/browser.cjs');
+
+const SITE = site(), SHOTS = SITE.shots, FLAG = SITE.flag;
 
 (async () => {
   const { check, finish } = checker();
-  const server = await startServer({ place: path.join(REPO, 'place.json'), page: path.join(REPO, 'dist', 'index.html'), quiet: true });
+  const server = await startServer({ place: SITE.place, page: SITE.page, quiet: true });
   const browser = await launch();
   const context = await browser.newContext({ viewport: { width: 1000, height: 640 } });
   await asUser(context, 'ada@example.com');

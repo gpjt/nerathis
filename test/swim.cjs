@@ -1,11 +1,13 @@
 // Swimming, with no server: the page loads alone, and the body does what the keys ask. Each check drives the real physics in
 // fixed steps through __dbg.swim, so the results do not depend on how fast this machine draws.
-const { launch, open, checker } = require('./browser.cjs');
+const { site, launch, open, checker } = require('wwwad-core/test/tools/browser.cjs');
+
+const SITE = site();
 
 (async () => {
   const { check, finish } = checker();
   const browser = await launch();
-  const { page, errs } = await open(browser);
+  const { page, errs } = await open(browser, SITE);
   const swim = (seconds, drive, from) => page.evaluate(([s, d, f]) => window.__dbg.swim(s, d, f), [seconds, drive, from]);
   const SURF = await page.evaluate(() => window.__dbg.SURF), EDGE = await page.evaluate(() => window.__dbg.EDGE);
   let r;
@@ -150,7 +152,7 @@ const { launch, open, checker } = require('./browser.cjs');
 
   check('no errors or warnings', errs.length === 0, errs);
 
-  const phone = await open(browser, { w: 390, h: 780, touch: true, live: true });
+  const phone = await open(browser, SITE, { w: 390, h: 780, touch: true, cfg: { manual: false } });       // this one runs its own frame loop
   check('on a phone the hint is for thumbs', /thumb/.test(await phone.page.textContent('#hint')));
   check('phone: a drag on the view is refused to the browser', await phone.page.evaluate(() => ['touchstart', 'touchmove'].every((type) => {
     const e = new TouchEvent(type, { cancelable: true, bubbles: true }); document.getElementById('view').dispatchEvent(e); return e.defaultPrevented;

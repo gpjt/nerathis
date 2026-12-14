@@ -30,12 +30,18 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   loop and the tests' hooks. `src/page.html` the page.
 - `build.mjs` joins `wwwad-core`'s client and `src/*.js` into
   `dist/index.html`. `place.json` is what the server is told about the
-  place. `scripts/serve.cjs` runs the server from `wwwad-core`.
+  place. `npm run serve` runs `wwwad-core`'s server (its `scripts/serve.cjs`).
 - `docs/DEPLOY.md` and `deploy/nerathis.service`: how it is
   deployed at `nerathis.gpjt.dev`, beside the other three sites, and how
   to update it there. The VM's nginx configuration is in
   `world-wide-wad` (`deploy/nginx.conf`).
-- `test/browser.cjs` is what the tests share. `test/swim.cjs` checks the
+- `test/site.cjs` says what wwwad-core's shared test tools need to know
+  about this site. From core (`test/tools/` there, with `docs/TESTING.md`
+  for what they need of the page): the browser helper this site's own
+  tests use, `prod.cjs` (the page as published) and `fail.cjs` (what it
+  says when it cannot start); the last two were added here on 14
+  December 2026, when the tools were made shared. Nerathis swims, so it
+  uses none of `wwwad-walk`'s. This site's own: `test/swim.cjs` checks the
   swimming with no server. `test/server.cjs` checks the page against
   core's real server, with another denizen there: watching, signing in,
   joining in, seeing, moving and talking. `test/shot.cjs` takes pictures.
@@ -46,7 +52,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ```
 npm run check       # build + syntax check
-npm test            # check, then test:swim and test:server
+npm test            # check, then test:page, test:swim and test:server
 npm run shots       # pictures into shots/
 npm run serve       # http://127.0.0.1:8768/
 ```

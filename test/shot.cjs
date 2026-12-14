@@ -2,7 +2,9 @@
 //   node test/shot.cjs                 every view listed below, into shots/
 //   node test/shot.cjs '<json>'        one view: { out, w, h, touch, ...what __dbg.view takes }
 const path = require('path');
-const { SHOTS, launch, open } = require('./browser.cjs');
+const { site, launch, open } = require('wwwad-core/test/tools/browser.cjs');
+
+const SITE = site(), SHOTS = SITE.shots;
 
 const VIEWS = [
   { out: 'start.jpg', at: [0, 6, 30], yaw: 0, pitch: 0, t: 3 },
@@ -37,7 +39,7 @@ const VIEWS = [
   const browser = await launch();
   let failed = false;
   for (const v of one) {
-    const { page, errs, ctx } = await open(browser, { w: v.w, h: v.h, touch: v.touch });
+    const { page, errs, ctx } = await open(browser, SITE, { w: v.w, h: v.h, touch: v.touch });
     await page.addStyleTag({ content: '#boot { display: none !important; } #view { opacity: 1 !important; transition: none !important; }' });      // the picture is of the scene, not of it fading in
     let info = await page.evaluate((s) => window.__dbg.view(Object.assign({ ui: 0 }, s)), v);
     if (v.wait) { await page.waitForTimeout(v.wait); info = await page.evaluate((s) => window.__dbg.view(Object.assign({ ui: 0 }, s)), v); }      // time for a portal's picture to load
