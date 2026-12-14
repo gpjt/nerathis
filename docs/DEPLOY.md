@@ -122,8 +122,9 @@ Then in a browser:
    not getting through.
 2. Sign in, join in, and see yourself as a dolphin from a second browser.
    Look up and down: the dolphin should tilt.
-3. Swim through each of the three portals (Places has a "door" entry by
-   each). The sign should name the real host, and you should arrive by
+3. Swim through each of the three portals. They are not in the Places
+   menu, and are at different depths; `PORTALS` in `src/75-portals.js`
+   says where each is. The sign should name the real host, and you should arrive by
    the other site's portal back.
 4. On a phone: sign in, swim, and check that it is smooth enough with the
    city in view. Whether this has been tried on a phone since the city

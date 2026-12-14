@@ -100,9 +100,14 @@ has been checked in headless Chromium only.
   inside of the model is no view. Its name still shows.
 - The tail carries a ball at its joint, so that no gap opens between tail
   and body as it beats.
-- **A Places menu** lists the seven places and three more, where a
-  visitor from each of the other sites arrives: the Palazzo door, the
-  Amagasa door and the Hainmoor door.
+- **A Places menu** lists the seven places. There are three places
+  more, where a visitor from each of the other sites arrives: the
+  Palazzo door, the Amagasa door and the Hainmoor door. Since 14
+  December 2026 those are left out of the menu (`OFF_MENU` in
+  `src/60-swim.js`), so that the portals are found by swimming:
+  decision 25 in `world-wide-wad`'s design note. This was the doubtful
+  case, the portals being at different depths in open water; they are
+  to go back in the menu if people cannot find them.
 - **Three portals out** (`src/75-portals.js`), each a small picture of
   the other place seen through moving water, with the page saying where
   it leads as one comes toward it. The palace is in a doorway at the
