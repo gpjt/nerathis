@@ -8,16 +8,17 @@
 // would (wwwad-core's wwwad-links.js). The links are written once, here.
 // ===========================================================================
 
-// Where each portal leads comes from WWWAD_SITES, written into the page when it is built: the other sites' ports on this
-// machine by default (sites.json), their real addresses for the deployed build (deploy/sites.json).
+// Where each portal leads is written here, as a link's address is written in a page: the other sites' real addresses. A page built
+// on a developer's machine leads to them too. (Until 14 December 2026 a file of addresses, sites.json, was written into the page by
+// the build, with ports on this machine by default; decision 26 in world-wide-wad's DESIGN.md.) A test can name others (portalHref).
 // arrive is the place to ask for there; back is the Place here that the browser's Back button returns a visitor to.
 const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
-  { key: 'palazzo', label: 'the Palazzo Lariano', href: PORTAL_HREF.palazzo || WWWAD_SITES.palazzo, arrive: 'nerathis-door', back: 'Palazzo door',
+  { key: 'palazzo', label: 'the Palazzo Lariano', href: PORTAL_HREF.palazzo || 'https://palazzo.gpjt.dev/', arrive: 'nerathis-door', back: 'Palazzo door',
     at: [0, 4.5, -62.55], w: 3.2, h: 5, range: 17, tint: [1.0, 0.86, 0.6], picture: PICTURE_PALAZZO, aspect: 216 / 450 },
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || WWWAD_SITES.amagasa, arrive: 'nerathis-gate', back: 'Amagasa door',
+  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'nerathis-gate', back: 'Amagasa door',
     at: [LIGHT.x, SURF + 0.4, LIGHT.z - LIGHT.half + LIGHT.thick / 2], w: 2.8, h: 4, range: 11, tint: [1.0, 0.25, 0.7], picture: PICTURE_AMAGASA, aspect: 328 / 400, twoSided: true },
-  { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || WWWAD_SITES.hainmoor, arrive: 'nerathis-gate', back: 'Hainmoor door',
+  { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || 'https://hainmoor.gpjt.dev/', arrive: 'nerathis-gate', back: 'Hainmoor door',
     at: [WELL.x, WELL.bottom + 0.2, WELL.z], w: WELL.r * 2, h: WELL.r * 2, range: 22, tint: [0.78, 0.84, 0.8], picture: PICTURE_HAINMOOR, aspect: 328 / 400, flat: true },
 ];
 

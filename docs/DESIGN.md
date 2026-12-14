@@ -121,9 +121,11 @@ has been checked in headless Chromium only.
 - **The pictures in the portals are image files**, copied from the
   pictures the three sites show of each other, because code here cannot
   draw another site's scene. `build.mjs` says where each came from.
-- **Where the portals lead is written in at build time** from
-  `sites.json` (ports of this machine) or, with
-  `WWWAD_SITES=deploy/sites.json`, the deployed addresses.
+- **Where the portals lead is written in the source**
+  (`src/75-portals.js`): the other sites' real addresses, as a link's
+  address is written in a page. Until 14 December 2026 the build wrote
+  them in from a file, with ports of this machine by default (decision
+  26 in `world-wide-wad`'s design note).
 - **Signing in, joining in, names and chat** are core's shared code, as
   on the walking sites: a watcher sees dolphins named "Denizen 21" and
   the like; "Sign in with Google", then a name and a colour, makes a

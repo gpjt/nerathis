@@ -14,9 +14,9 @@ paved circle). Other visitors are dolphins; signing in, joining in and chat
 work as on the other sites. There is a Places menu, three portals lead out to the
 other sites, and each of those has a portal here.
 
-`npm run build` writes the portals for sites on ports of this machine;
-`WWWAD_SITES=deploy/sites.json npm run build` writes the deployed
-addresses. After a `git pull` that changes `package.json`, run
+The portals lead to the other sites' real addresses, which are written
+in the source as a link's is in a page; so do those of a page built on
+a developer's machine. After a `git pull` that changes `package.json`, run
 `npm install` before building. See `docs/DESIGN.md`; `docs/DEPLOY.md`
 is how it is deployed, at `nerathis.gpjt.dev` (by Giles, on 12 December
 2026).
