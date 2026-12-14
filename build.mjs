@@ -10,7 +10,7 @@ const sitesFile = path.resolve(root, process.env.WWWAD_SITES || 'sites.json'), s
 for (const name of ['amagasa', 'palazzo', 'hainmoor']) if (typeof sites[name] !== 'string' || !/^(:\d{1,5}\/|https:\/\/[a-z0-9.-]+(:\d{1,5})?\/)$/.test(sites[name])) throw new Error(`${sitesFile}: "${name}" must be like ":8765/" or "https://example.org/"`);
 // The views through the portals: small pictures of the other places, carried in the page, because code here cannot draw another
 // site's scene. They are copies of the pictures those sites show of each other (world-wide-wad: scenes/hainmoor/src/portal-palazzo.jpg
-// and portal-amagasa.jpg, scenes/palazzo/src/portal-hainmoor.jpg); docs/SCENES.md there says how each is rendered from its scene.
+// and portal-amagasa.jpg, scenes/palazzo/src/portal-hainmoor.jpg); each of those sites' build.mjs says how its pictures are rendered.
 const data = (f) => `'data:image/jpeg;base64,${fs.readFileSync(path.join(root, 'src', f)).toString('base64')}'`;
 const built = `const WWWAD_SITES = ${JSON.stringify(sites)};\n` + ['palazzo', 'amagasa', 'hainmoor'].map((n) => `const PICTURE_${n.toUpperCase()} = ${data('portal-' + n + '.jpg')};`).join('\n');
 const code = [...['wwwad.js', 'wwwad-chat.js', 'wwwad-visitors.js', 'wwwad-links.js'].map((f) => core('client', f)), built, ...parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8'))].join('\n');

@@ -2,7 +2,7 @@
 
 What this place is, what has been decided about it, and what building it
 has shown about `wwwad-core`. Decisions about the whole project are in the
-`world-wide-wad` repository's `docs/DESIGN.md`; numbers such as "decision
+`world-wide-wad` repository's `DESIGN.md`; numbers such as "decision
 23" refer to that note.
 
 ## The idea

@@ -1,6 +1,6 @@
-# Nerathis, as a service beside the three World-wide WAD sites on the same VM.
-# Install as /etc/systemd/system/nerathis.service, then:
+# Nerathis as a systemd service. Install as /etc/systemd/system/nerathis.service, then:
 #
+#   systemctl daemon-reload
 #   systemctl enable --now nerathis
 #
 # It reads its settings from /etc/wwwad/nerathis.env. See docs/DEPLOY.md.

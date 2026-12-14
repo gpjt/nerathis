@@ -3,7 +3,7 @@
 A drowned city one swims through: a World-wide WAD site, built on
 `wwwad-core`. Read `docs/DESIGN.md` before changing anything: it says what
 the place is, what has been decided, and what building it has shown about
-core. The project's wider decisions are in `docs/DESIGN.md` of the
+core. The project's wider decisions are in `DESIGN.md` of the
 `world-wide-wad` repository (decisions 23 and 24 are why this repository
 exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
@@ -31,10 +31,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - `build.mjs` joins `wwwad-core`'s client and `src/*.js` into
   `dist/index.html`. `place.json` is what the server is told about the
   place. `npm run serve` runs `wwwad-core`'s server (its `scripts/serve.cjs`).
-- `docs/DEPLOY.md` and `deploy/nerathis.service`: how it is
-  deployed at `nerathis.gpjt.dev`, beside the other three sites, and how
-  to update it there. The VM's nginx configuration is in
-  `world-wide-wad` (`deploy/nginx.conf`).
+- `docs/DEPLOY.md`, `deploy/nerathis.service` and `deploy/nginx.conf`
+  (this site's part of the web server's configuration): how it is
+  deployed at `nerathis.gpjt.dev`, and how to update it there.
 - `test/site.cjs` says what wwwad-core's shared test tools need to know
   about this site. From core (`test/tools/` there, with `docs/TESTING.md`
   for what they need of the page): the browser helper this site's own
