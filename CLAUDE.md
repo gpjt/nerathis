@@ -94,4 +94,4 @@ They check behaviour, not appearance. Run browser tests one at a time.
   documented, or only plausible.
 - Commit or push only when asked. Commit directly to `main`.
 
-- **To move to a newer core**, run `npm install "git+ssh://git@github.com/gpjt/wwwad-core.git#<commit>"`. Editing the commit in `package.json` and running `npm install` keeps the old one, because the lock file still names it.
+- **To move to a newer core**, run `npm install "git+https://github.com/gpjt/wwwad-core.git#<commit>"`. Editing the commit in `package.json` and running `npm install` keeps the old one, because the lock file still names it.
