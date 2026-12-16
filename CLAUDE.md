@@ -80,8 +80,9 @@ They check behaviour, not appearance. Run browser tests one at a time.
   to paste a secret into a conversation.
 - **A change to the protocol is a design decision**, made in core and
   raised with Giles first.
-- No real brands, people or copied artwork. Paint textures in code by
-  default.
+- No real brands, people or copied artwork. At present, textures
+  are painted in code; a picture of our own (a photograph Giles took,
+  say) may be used where it is the better way (decision 17).
 - One required runtime dependency: three.js 0.185.1 from jsDelivr.
 - Phones matter as much as desktops. Test touch as well as keyboard and
   mouse.
