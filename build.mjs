@@ -1,15 +1,18 @@
 // Assemble the single-file page: wwwad-core's client code (the protocol client, the chat box, visitors, portal links), then src/*.js in name order, inlined into src/page.html.
+//
+// The views through the portals are not in the page. They are files in static/pictures, served beside it: place.json lists
+// that folder, and wwwad-core's docs/STATIC.md says how such files are served. What goes into the page is the folder's name
+// and its address, so that the code can ask for a picture by name (wwwadStatic); the page cannot ask a server for them, since
+// it must work with no server at all. Until 17 December 2026 the pictures were written into the page as text, more than two
+// fifths of its size. docs/DESIGN.md says where each comes from.
 import fs from 'node:fs';
 import path from 'node:path';
+import staticFiles from 'wwwad-core/scripts/static.cjs';
 const root = path.dirname(new URL(import.meta.url).pathname);
 const core = (...f) => fs.readFileSync(path.join(root, 'node_modules', 'wwwad-core', ...f), 'utf8');
 const parts = fs.readdirSync(path.join(root, 'src')).filter((f) => f.endsWith('.js')).sort();
-// The views through the portals: small pictures of the other places, carried in the page, because code here cannot draw another
-// site's scene. They are copies of the pictures those sites show of each other (world-wide-wad: scenes/hainmoor/src/portal-palazzo.jpg
-// and portal-amagasa.jpg, scenes/palazzo/src/portal-hainmoor.jpg); each of those sites' build.mjs says how its pictures are rendered.
-const data = (f) => `'data:image/jpeg;base64,${fs.readFileSync(path.join(root, 'src', f)).toString('base64')}'`;
-const built = ['palazzo', 'amagasa', 'hainmoor'].map((n) => `const PICTURE_${n.toUpperCase()} = ${data('portal-' + n + '.jpg')};`).join('\n');
-const code = [...['wwwad.js', 'wwwad-chat.js', 'wwwad-visitors.js', 'wwwad-links.js'].map((f) => core('client', f)), built, ...parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8'))].join('\n');
+const names = staticFiles.source(path.join(root, 'place.json'));       // wwwadStatic, and the names place.json gives this site's folders of files
+const code = [...['wwwad.js', 'wwwad-chat.js', 'wwwad-visitors.js', 'wwwad-links.js'].map((f) => core('client', f)), names, ...parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8'))].join('\n');
 const page = fs.readFileSync(path.join(root, 'src', 'page.html'), 'utf8');
 if (!page.includes('/*__CODE__*/')) throw new Error('placeholder missing');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });

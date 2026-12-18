@@ -120,7 +120,46 @@ has been checked in headless Chromium only.
   gate in the henge.
 - **The pictures in the portals are image files**, copied from the
   pictures the three sites show of each other, because code here cannot
-  draw another site's scene. `build.mjs` says where each came from.
+  draw another site's scene: `portal-palazzo.jpg` (30 kB),
+  `portal-amagasa.jpg` (46 kB) and `portal-hainmoor.jpg` (9 kB). When
+  one of those places changes its look, the picture is remade in that
+  site's repository (the design notes of `gpjt/amagasa` and
+  `gpjt/palazzo` say how) and copied here again.
+- **They are files beside the page, since 17 December 2026**
+  (decision 30 in `world-wide-wad`'s design note; `wwwad-core`'s
+  `docs/STATIC.md` is the account of such files), in
+  `static/pictures/`. Until then the build wrote them into the page as
+  text, and the page was 260 kB; it is now 150 kB. `place.json` lists
+  the folder under `static`, the build writes its name and address
+  into the page (`build.mjs`), and `75-portals.js` asks for each
+  picture by name (`wwwadStatic('pictures', ...)`) as it makes the
+  portal. The portals are drawn exactly as before. Amagasa Street made
+  the same move first, the same day; its design note has the fuller
+  account.
+  - A portal does not wait for its picture. The place starts without
+    them; until one has come, and for good if it never does, the
+    portal shows only its own colour (`uHas` in its shader) and leads
+    there all the same.
+  - Everything in `static/pictures/` is public, sent to anyone who
+    asks.
+  - A picture's name is in two places: the file's own, and `PORTALS`
+    in `75-portals.js`. A name that matches no file fails `npm test`.
+  - Opened from disk, with no server, the portals have no pictures: a
+    browser will not give a page opened that way a picture to draw a
+    3D scene with. Giles, 17 December 2026: that need not be
+    supported.
+  - The tests' hooks: `__dbg.loaded()` settles when every picture has
+    come or been given up, and says which came; `__dbg.portals()` says
+    which portals are showing theirs. `test/portals.json` requires all
+    three and pictures each portal; `test/portals-without.json` has
+    the tools withhold the files, requires none, and takes the same
+    pictures (`npm run test:pictures`, which uses `wwwad-core`'s
+    picture tool). Both specs begin by waiting two seconds, so that no
+    picture is taken while the page is still fading in at start-up.
+    `test/shot.cjs` waits for `loaded()` where it used to wait a fixed
+    time for the portals' pictures.
+  - Who sends them is a matter for whoever deploys: the site's own
+    server by default, and nginx as `docs/DEPLOY.md` has it.
 - **Where the portals lead is written in the source**
   (`src/75-portals.js`): the other sites' real addresses, as a link's
   address is written in a page. Until 14 December 2026 the build wrote
@@ -228,3 +267,16 @@ although the lock file names an `ssh` address.
 The three portals in from the other sites were built in `world-wide-wad`
 on 12 December 2026. Each repository tests its own side of a portal: no
 test yet runs all four servers and goes through one.
+
+**The portals' pictures as files** (17 December 2026), built and
+tested, not yet deployed; with it the site moved to `wwwad-core`
+`d974173`. Checked in headless Chromium only. The whole suite passes,
+with two new specs for the portals. Pictures of the three portals from
+the source as it was and as it is are the same in every pixel (1280 by
+720). The street's portal was looked at with its picture and without:
+without, it is a plain sheet of its own colour, and nothing in the
+page fails. `wwwad-core`'s real server, run here, sent each picture as
+the file is. Not checked: any of it on a real phone or desktop; nginx
+sending this site's pictures, which is how `docs/DEPLOY.md` has them
+deployed (nginx doing so was tried on Amagasa Street the same day);
+the page opened from disk.

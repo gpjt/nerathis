@@ -74,6 +74,8 @@ function installDebug() {                                  // hooks for the head
   const at = () => ({ at: [+P.x.toFixed(2), +P.y.toFixed(2), +P.z.toFixed(2)], yaw: +(P.yaw / RAD).toFixed(1), pitch: +(P.pitch / RAD).toFixed(1), vy: +P.vy.toFixed(2), afloat: P.afloat, where: P.y < SURF ? 'under' : 'over' });
   window.__dbg = {
     P, PLACES, PORTALS, portalWays, goTo, SURF, EDGE, THREE, scene, camera, renderer, net, input, seabedHeight, groundAt, boxes, posts, at,
+    loaded: () => Promise.all(arriving),                                             // settles when every picture has come or been given up, and says which came
+    portals: () => Object.fromEntries(PORTALS.map((p) => [p.key, p.field.uniforms.uHas.value === 1])),       // which portals are showing their pictures
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, tilt: +(v.tilt || 0).toFixed(2), hidden: !!v.hidden, shown: v.el.style.display !== 'none' })),
     // Put the eye somewhere and draw one frame. { at: [x, y, z], yaw, pitch } swims there; { pos, look } is a free camera. t sets the clock.
     view(s) {

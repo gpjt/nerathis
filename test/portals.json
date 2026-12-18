@@ -1,0 +1,9 @@
+{"w":900,"h":600,"eval":[
+"new Promise((done) => setTimeout(done, 2000))",
+{"js":"window.__dbg.loaded()","expect":[true,true,true]},
+{"js":"window.__dbg.portals()","expect":{"palazzo":true,"amagasa":true,"hainmoor":true}}
+],"shots":[
+{"out":"shots/portal_palace_with.png","ui":0,"at":[0,4.8,-52],"yaw":0,"pitch":0,"t":3},
+{"out":"shots/portal_street_with.png","ui":0,"at":[44,15.6,-37],"yaw":0,"pitch":4,"t":3},
+{"out":"shots/portal_moor_with.png","ui":0,"at":[-34,-8,44],"yaw":0,"pitch":-85,"t":3}
+]}

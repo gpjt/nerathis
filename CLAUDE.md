@@ -31,6 +31,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - `build.mjs` joins `wwwad-core`'s client and `src/*.js` into
   `dist/index.html`. `place.json` is what the server is told about the
   place. `npm run serve` runs `wwwad-core`'s server (its `scripts/serve.cjs`).
+- `static/pictures/`: the views through the three portals. They are
+  files served beside the page, not part of it (since 17 December 2026;
+  `wwwad-core`'s `docs/STATIC.md`). `place.json` lists the folder under
+  `static`, and `docs/DESIGN.md` says how the portals use them. A
+  portal whose picture has not come shows only its own colour: the
+  place must start and work without them.
 - `docs/DEPLOY.md`, `deploy/nerathis.service` and `deploy/nginx.conf`
   (this site's part of the web server's configuration): how it is
   deployed at `nerathis.gpjt.dev`, and how to update it there.
@@ -44,6 +50,9 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   swimming with no server. `test/server.cjs` checks the page against
   core's real server, with another denizen there: watching, signing in,
   joining in, seeing, moving and talking. `test/shot.cjs` takes pictures.
+  `test/portals.json` and `test/portals-without.json` are specs for
+  core's picture tool: the portals with their pictures, and with the
+  files withheld (`npm run test:pictures`).
 - `wwwad-core` is a git dependency pinned to a commit in `package.json`.
   To take a newer core, change the commit there and run `npm install`.
 
@@ -51,7 +60,7 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 
 ```
 npm run check       # build + syntax check
-npm test            # check, then test:page, test:swim and test:server
+npm test            # check, then test:page, test:pictures, test:swim and test:server
 npm run shots       # pictures into shots/
 npm run serve       # http://127.0.0.1:8768/
 ```
@@ -82,7 +91,9 @@ They check behaviour, not appearance. Run browser tests one at a time.
   raised with Giles first.
 - No real brands, people or copied artwork. At present, textures
   are painted in code; a picture of our own (a photograph Giles took,
-  say) may be used where it is the better way (decision 17).
+  say) may be used where it is the better way (decision 17). The three
+  pictures in `static/pictures/` are the views through the portals,
+  copies of the pictures the other sites show of each other.
 - One required runtime dependency: three.js 0.185.1 from jsDelivr.
 - Phones matter as much as desktops. Test touch as well as keyboard and
   mouse.

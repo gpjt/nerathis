@@ -34,8 +34,11 @@ npm run serve                       # build, then serve it on http://127.0.0.1:8
 
 `npm install` fetches wwwad-core from GitHub. The server in it needs `uv`
 (https://docs.astral.sh/uv/). The page is built to `dist/index.html`, one
-file that works alone: opened with no server it is the same place, empty
-of other people.
+file. Beside it go three pictures, the views through the portals
+(`static/pictures/`, which `place.json` lists): the page asks for them
+once it has started, and a portal whose picture does not come shows
+only its own colour. With the server unreachable it is the same place,
+empty of other people.
 
 ## Licence
 

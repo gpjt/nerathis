@@ -9,13 +9,14 @@
     "serve": "npm run build && node node_modules/wwwad-core/scripts/serve.cjs --port 8768",
     "shots": "npm run build && node test/shot.cjs",
     "test:page": "node node_modules/wwwad-core/test/tools/prod.cjs desktop && node node_modules/wwwad-core/test/tools/prod.cjs touch && node node_modules/wwwad-core/test/tools/fail.cjs",
+    "test:pictures": "node node_modules/wwwad-core/test/tools/shot.cjs portals.json && node node_modules/wwwad-core/test/tools/shot.cjs portals-without.json",
     "test:swim": "node test/swim.cjs",
     "test:server": "node test/server.cjs",
-    "test": "npm run check && npm run test:page && npm run test:swim && npm run test:server"
+    "test": "npm run check && npm run test:page && npm run test:pictures && npm run test:swim && npm run test:server"
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#8420e98df9d17effc5aea8bdd0936458f3148faa9dd1902d9e4035bded7058ff"
+    "wwwad-core": "github:gpjt/wwwad-core#d97417328abc508bea553b422aa5859b343858dd84682fb66c0e7917f14e9a77"
   },
   "devDependencies": {
     "playwright": "1.65.2"
