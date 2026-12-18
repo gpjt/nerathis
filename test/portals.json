@@ -1,5 +1,4 @@
 {"w":900,"h":600,"eval":[
-"new Promise((done) => setTimeout(done, 2000))",
 {"js":"window.__dbg.loaded()","expect":[true,true,true]},
 {"js":"window.__dbg.portals()","expect":{"palazzo":true,"amagasa":true,"hainmoor":true}}
 ],"shots":[

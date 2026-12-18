@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#d97417328abc508bea553b422aa5859b343858dd84682fb66c0e7917f14e9a77"
+    "wwwad-core": "github:gpjt/wwwad-core#73d34c3a3ba8d05d17cc3ca27e7d5928d632ab7e2bb1567dc386cd5b21a6871f"
   },
   "devDependencies": {
     "playwright": "1.65.2"

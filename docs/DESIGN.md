@@ -154,8 +154,12 @@ has been checked in headless Chromium only.
     three and pictures each portal; `test/portals-without.json` has
     the tools withhold the files, requires none, and takes the same
     pictures (`npm run test:pictures`, which uses `wwwad-core`'s
-    picture tool). Both specs begin by waiting two seconds, so that no
-    picture is taken while the page is still fading in at start-up.
+    picture tool). The page fades in at start-up, and its boot log
+    fades out. Until 18 December 2026 both specs began by waiting two
+    seconds for that. The picture tool now runs every CSS transition
+    to its end before a picture (`wwwad-core` `73d34c3`), and the
+    waits are gone: the six pictures taken with them and without are
+    the same in every pixel.
     `test/shot.cjs` waits for `loaded()` where it used to wait a fixed
     time for the portals' pictures.
   - Who sends them is a matter for whoever deploys: the site's own
@@ -282,3 +286,12 @@ Deployed on 18 December 2026 with nginx sending the pictures
 right on a desktop and on a phone. From another machine, the public
 page is the one built from this repository and each picture comes as
 the file here, sent by nginx.
+
+Moved to `wwwad-core` `73d34c3` (18 December 2026), which changes the
+test tools and nothing a visitor meets: a picture is taken with every
+fade run to its end. It was a picture of this place, taken for another
+site's portal with the boot log still fading across it, that showed
+the need. The whole suite passes. The two-second waits at the head of
+the portals' specs are gone, and the six portal pictures taken with
+them and without are the same in every pixel. Not deployed: the page built
+now differs from the one on the web only in comments.
