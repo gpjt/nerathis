@@ -269,14 +269,16 @@ on 12 December 2026. Each repository tests its own side of a portal: no
 test yet runs all four servers and goes through one.
 
 **The portals' pictures as files** (17 December 2026), built and
-tested, not yet deployed; with it the site moved to `wwwad-core`
-`d974173`. Checked in headless Chromium only. The whole suite passes,
+tested; with it the site moved to `wwwad-core` `d974173`. Checked in headless Chromium only. The whole suite passes,
 with two new specs for the portals. Pictures of the three portals from
 the source as it was and as it is are the same in every pixel (1280 by
 720). The street's portal was looked at with its picture and without:
 without, it is a plain sheet of its own colour, and nothing in the
 page fails. `wwwad-core`'s real server, run here, sent each picture as
-the file is. Not checked: any of it on a real phone or desktop; nginx
-sending this site's pictures, which is how `docs/DEPLOY.md` has them
-deployed (nginx doing so was tried on Amagasa Street the same day);
-the page opened from disk.
+the file is. Not checked: the page opened from disk.
+
+Deployed on 18 December 2026 with nginx sending the pictures
+(`docs/DEPLOY.md` has the record): Giles reports that the site is
+right on a desktop and on a phone. From another machine, the public
+page is the one built from this repository and each picture comes as
+the file here, sent by nginx.

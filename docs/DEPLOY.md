@@ -19,14 +19,10 @@ that day the machine's nginx had every site in one file, kept in
 `world-wide-wad`. Giles installed this site's file and switched nginx to
 include it the same day, and reports that it went smoothly.
 
-**Not yet deployed: the portals' pictures as files** (built and tested
-here on 17 December 2026). On the machine they are still written into
-the page. "The first time: bringing the pictures out of the page", at
-the end, is the order to deploy that in; until it has been followed,
-"Installing" as it stands (with nginx serving the pictures) has not
-been carried out for this site. The same move was made for Amagasa
-Street that day, and each step did there what this note says it
-should: that site's `docs/DEPLOY.md` has the record.
+**The portals' pictures are files beside the page, and nginx sends
+them**, since 18 December 2026 (commit `a40df82`). "How the
+pictures were brought out of the page", at the end, is the record.
+"Installing" as it stands has still not been followed from nothing.
 
 ## What it is
 
@@ -272,118 +268,43 @@ To go back to an earlier build, do the same with
 If `deploy/nginx.conf` or `deploy/nerathis.service` has changed, copy it
 again as in steps 3 and 4.
 
-## The first time: bringing the pictures out of the page
+## How the pictures were brought out of the page
 
-Not yet done for this site. The machine runs Nerathis with its pictures in
-the page. These steps bring them out with the site working after each
-one, and are the ones that were followed for Amagasa Street on 17
-December 2026. Nothing about nginx as a whole changes: only this
-site's file.
+A record, 18 December 2026. The machine ran this site with its
+pictures in the page (commit `31187b8`). Giles ran the commands,
+for this site and the other two that moved with it, in the order that
+had been followed for Amagasa Street the day before:
 
-**1. The update, with the site's own server sending the pictures.**
-What is there now, to come back to if need be:
+1. **The update, with the site's own server sending the pictures**:
+   "Updating", and the server's log saying it was serving
+   `/static/pictures/`.
+2. **nginx reads the pictures itself**: the file nginx had for the
+   site kept as `/etc/nginx/nerathis.conf.before-pictures`, and
+   `deploy/nginx.conf` put in its place.
+3. **The site's server told to leave them alone**:
+   `WWWAD_SERVE_STATIC=no` added to the settings, and the server
+   restarted.
+4. **Looked at.**
 
-```
-sudo -u wwwad git -C /opt/nerathis log --oneline -1
-```
+Giles reports all three sites confirmed, on a desktop and on a phone.
+What each command printed was not passed on and is not recorded.
 
-The update:
+Asked from another machine afterwards, by Claude:
 
-```
-sudo -u wwwad -H bash -c "cd /opt/nerathis && git pull && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
-```
+- The public page is the one built from `a40df82`, byte for
+  byte.
+- Each of the three pictures comes as the file in this repository.
+- wwwad-core's `check` says `ok`, 304 when asked again, and "part of
+  it can be asked for": nginx is sending them. (Step 3 cannot be seen
+  from outside; that the site's server no longer sends them rests on
+  Giles's report.)
+- A picture comes with `Content-Type: image/jpeg`,
+  `Cache-Control: no-cache`, `X-Content-Type-Options: nosniff` and
+  `Accept-Ranges: bytes`.
+- The folder's own address gets 403, a name starting with a dot 404,
+  and a name with no file 404.
 
-```
-sudo systemctl restart nerathis
-```
-
-A few seconds later:
-
-```
-sudo journalctl -u nerathis -n 40 --no-pager | grep '/static/pictures/'
-```
-
-which should print a line ending
-`Nerathis: serving /static/pictures/ from /opt/nerathis/static/pictures`.
-The server now sends the pictures, and nginx passes them on like
-everything else:
-
-```
-curl -s -o /dev/null -D - -H 'Host: nerathis.gpjt.dev' http://127.0.0.1/static/pictures/portal-amagasa.jpg
-```
-
-`200`, `image/jpeg`, `Content-Length: 46169` and `Accept-Ranges: none`.
-The site is whole at this point, and could be left so.
-
-**2. nginx reads the pictures itself.** Keep the file nginx has,
-outside the folder it includes, and put in the new one:
-
-```
-sudo cp /etc/nginx/wwwad/nerathis.conf /etc/nginx/nerathis.conf.before-pictures
-sudo cp /opt/nerathis/deploy/nginx.conf /etc/nginx/wwwad/nerathis.conf
-sudo nginx -t && sudo systemctl reload nginx
-```
-
-If `nginx -t` complains, nginx has not reloaded; put the old file back
-before anything else, since a file that does not pass stops the next
-reload for every site:
-
-```
-sudo cp /etc/nginx/nerathis.conf.before-pictures /etc/nginx/wwwad/nerathis.conf
-sudo nginx -t && sudo systemctl reload nginx
-```
-
-Then the same request as before:
-
-```
-curl -s -o /dev/null -D - -H 'Host: nerathis.gpjt.dev' http://127.0.0.1/static/pictures/portal-amagasa.jpg
-```
-
-Now `Accept-Ranges: bytes`, which says nginx read the file itself,
-with `200`, `image/jpeg`, `Content-Length: 46169`,
-`Cache-Control: no-cache` and `X-Content-Type-Options: nosniff`.
-`Accept-Ranges: none` would mean the block is not in use; a 403, that
-the user nginx runs as may not read the folder.
-
-**3. The site's server is told to leave them alone.**
-
-```
-printf '\nWWWAD_SERVE_STATIC=no\n' | sudo tee -a /etc/wwwad/nerathis.env > /dev/null
-sudo systemctl restart nerathis
-```
-
-A few seconds later:
-
-```
-sudo journalctl -u nerathis -n 40 --no-pager | grep '/static/pictures/'
-```
-
-whose last line should say `is not served from here`. The server on
-its own port now refuses:
-
-```
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8768/static/pictures/portal-amagasa.jpg
-```
-
-`404`. And the pictures still reach a visitor, which can now only be
-nginx's doing:
-
-```
-sudo -u wwwad -H bash -c "cd /opt/nerathis && node node_modules/wwwad-core/scripts/static.cjs check https://nerathis.gpjt.dev"
-```
-
-`ok`, and a last line ending `part of it can be asked for`.
-
-**4. Look.** In a browser, on a desktop and on a phone, with the page
-loaded afresh: each of the three portals shows the place beyond it (the
-palace in the temple's doorway, the street in the opening of the Light,
-the moor at the bottom of the Well). Go through one and come back.
-
-**To go back.** To the site's own server sending the pictures: "The
-portals' pictures", above. To the site as it was before step 1:
-"Updating", with `git checkout` and the commit that step 1 printed in
-place of `git pull`, and the old file for nginx put back as in step 2;
-take `WWWAD_SERVE_STATIC=no` out of the settings too, though a server
-of that age does not read it.
-
-When this has been done, this section becomes a record of it.
+To go back to the site's own server sending the pictures: "The
+portals' pictures", above. The kept file
+`/etc/nginx/nerathis.conf.before-pictures` is of no further use and may
+be removed.
