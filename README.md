@@ -11,8 +11,9 @@ first site to be.
 11 December 2026: the water, a swimmer that can be steered, and the city
 (a temple, a theatre, houses, an aqueduct, a tower and a well round a
 paved circle). Other visitors are dolphins; signing in, joining in and chat
-work as on the other sites. There is a Places menu, three portals lead out to the
-other sites, and each of those has a portal here.
+work as on the other sites. There is a Places menu, three portals lead out, to the
+Interstice (the tower with a door to every site), the Palazzo Lariano
+and Hainmoor, and each of those has a portal here.
 
 The portals lead to the other sites' real addresses, which are written
 in the source as a link's is in a page; so do those of a page built on

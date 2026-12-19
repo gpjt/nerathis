@@ -12,8 +12,12 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
 - So far (11 December 2026): the water, a swimmer, the city, other
   visitors as dolphins (their colour is a flank stripe; they point where
   their visitor looks, by the protocol's `pitch`), and signing in, joining in and chat from core.
-  A Places menu and three portals out (`src/75-portals.js`); the other
-  three sites (in `world-wide-wad`) each have a portal here. Deployed
+  A Places menu and three portals out (`src/75-portals.js`): to the
+  Interstice (the hub: decision 31 in `world-wide-wad`'s design note),
+  the palace and the moor, each of which has a portal here. Until 18
+  December 2026 they led to the palace, Amagasa Street and the moor;
+  `docs/DESIGN.md`, "The portals, changed on 18 December 2026", has
+  what moved. Deployed
   at `nerathis.gpjt.dev` by Giles on 12 December 2026.
 - If the Places change, change `place.json` too: the server uses that
   list to tell a menu jump from an impossible move. A test checks that

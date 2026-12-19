@@ -150,13 +150,13 @@ the server would quietly cover for nginx.
 asked on its own port, should refuse:
 
 ```
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8768/static/pictures/portal-amagasa.jpg
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8768/static/pictures/portal-hainmoor.jpg
 ```
 
 which prints `404`. nginx, asked itself, should send the picture:
 
 ```
-curl -s -o /dev/null -D - -H 'Host: nerathis.gpjt.dev' http://127.0.0.1/static/pictures/portal-amagasa.jpg
+curl -s -o /dev/null -D - -H 'Host: nerathis.gpjt.dev' http://127.0.0.1/static/pictures/portal-hainmoor.jpg
 ```
 
 which begins `HTTP/1.1 200 OK` and has `Content-Type: image/jpeg` and

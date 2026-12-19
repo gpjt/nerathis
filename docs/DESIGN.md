@@ -101,8 +101,11 @@ has been checked in headless Chromium only.
 - The tail carries a ball at its joint, so that no gap opens between tail
   and body as it beats.
 - **A Places menu** lists the seven places. There are three places
-  more, where a visitor from each of the other sites arrives: the
-  Palazzo door, the Amagasa door and the Hainmoor door. Since 14
+  more, one by each portal, where a visitor from that site arrives:
+  the Interstice door, the Palazzo door and the Hainmoor door (until
+  18 December 2026: the Palazzo door, the Amagasa door and the
+  Hainmoor door; see "The portals, changed on 18 December 2026").
+ Since 14
   December 2026 those are left out of the menu (`OFF_MENU` in
   `src/60-swim.js`), so that the portals are found by swimming:
   decision 25 in `world-wide-wad`'s design note. This was the doubtful
@@ -110,21 +113,23 @@ has been checked in headless Chromium only.
   to go back in the menu if people cannot find them.
 - **Three portals out** (`src/75-portals.js`), each a small picture of
   the other place seen through moving water, with the page saying where
-  it leads as one comes toward it. The palace is in a doorway at the
-  back of the temple's room (the room's own doorway stays a doorway).
-  The street is in the northern opening of the Light at the waterline,
-  and can be swum into from inside or out. The moor is a disc at the
-  bottom of the Well. Each sends a visitor to the place by the
-  portal that leads back: the palace's Nerathis door on its water steps,
-  the street's Nerathis gate in the game arcade, the moor's Nerathis
-  gate in the henge.
-- **The pictures in the portals are image files**, copied from the
-  pictures the three sites show of each other, because code here cannot
-  draw another site's scene: `portal-palazzo.jpg` (30 kB),
-  `portal-amagasa.jpg` (46 kB) and `portal-hainmoor.jpg` (9 kB). When
-  one of those places changes its look, the picture is remade in that
-  site's repository (the design notes of `gpjt/amagasa` and
-  `gpjt/palazzo` say how) and copied here again.
+  it leads as one comes toward it. The Interstice is in a doorway at
+  the back of the temple's room (the room's own doorway stays a
+  doorway). The palace is in the northern opening of the Light at the
+  waterline, and can be swum into from inside or out. The moor is a
+  disc at the bottom of the Well. Each sends a visitor to the place by
+  the portal that leads back: the Interstice's Nerathis door, the
+  palace's Nerathis door on its water steps, the moor's Nerathis gate
+  in the henge. (As first built, the temple's doorway led to the
+  palace and the Light's opening to the street.)
+- **The pictures in the portals are image files**, rendered from the
+  other sites' scenes, because code here cannot draw another site's
+  scene: `portal-interstice.jpg` (51 kB), `portal-palazzo.jpg` (39 kB)
+  and `portal-hainmoor.jpg` (9 kB). When one of those places changes
+  its look, the picture is remade in that site's repository and
+  copied here again; "The portals, changed on 18 December 2026" has
+  the commands for the first two, and the moor's is the picture the
+  palace used to show of it.
 - **They are files beside the page, since 17 December 2026**
   (decision 30 in `world-wide-wad`'s design note; `wwwad-core`'s
   `docs/STATIC.md` is the account of such files), in
@@ -189,6 +194,62 @@ Giles tried the deployed site on his phone on 12 December 2026, with
 the city, and reports that it works well (the city is one mesh of stone
 and one of sea-grass, about 10,000 blades on a desktop and 5,000 on a
 phone). Nothing was measured.
+
+## The portals, changed on 18 December 2026
+
+The Interstice (`gpjt/interstice`; decision 31 in `world-wide-wad`'s
+design note) is the project's hub: a tower with a door to every site,
+so that a site with one portal, to it, is joined to all the rest. It
+had a door to Nerathis already. Giles decided how Nerathis's three
+portals should stand with it there:
+
+- **The temple's doorway leads to the Interstice**, where it led to
+  the palace. The place by it is "Interstice door" (it was "Palazzo
+  door"). It asks the Interstice for `nerathis-door`, the place there
+  just inside its door to Nerathis. Its picture was made in a copy of
+  `gpjt/interstice` at its commit `207d87f` (a copy, so as to leave
+  nothing behind in a repository another session keeps):
+
+  ```
+  npm run shot -- '{"w":216,"h":450,"shots":[{"out":"shots/portal_view.jpg","ui":0,"place":7,"pitch":7,"fov":44,"t":3}]}'
+  ```
+
+  Place 7 there is "Nerathis door". The doorway shows the upper part
+  of it: the floor of the room hides the rest of the sheet.
+- **The Light's northern opening leads to the palace**, where it led
+  to Amagasa Street. Giles: the palace's own door to Nerathis stands
+  in its lake, so that way now meets water at both ends. The place by
+  it took the name "Palazzo door" (it was "Amagasa door"), which is
+  the name the palace's door asks for: a visitor from the palace now
+  arrives inside the Light, where before they arrived in the temple.
+  It asks the palace for `nerathis-door`, as the temple's doorway
+  did.
+- **Its picture of the palace is a new one**, wider than the one the
+  other sites show, made in `gpjt/palazzo` with the same overview
+  camera:
+
+  ```
+  npm run shot -- '{"w":328,"h":400,"shots":[{"out":"shots/portal_view_wide.jpg","ui":0,"intro":0,"fov":40}]}'
+  ```
+
+  The opening stands half in the sea and half out of it. In this
+  picture the lake's edge comes about 1.7 m up the sheet (measured on
+  the picture by eye), and the sea's surface is 1.6 m up it: so from under water the opening shows the
+  lake, and afloat it shows the palace standing over the sea. That
+  was luck, seen when the pictures were looked at, and worth keeping
+  if the picture is remade.
+- **The way to Amagasa Street is gone from here**, and the street's
+  gate to Nerathis was taken out of `gpjt/amagasa` with it. The two
+  are joined through the Interstice.
+- **The Well is as it was**: the moor, with the moor's gate leading
+  back to "Hainmoor door".
+- **Nothing was built or moved**: the same three sheets in the same
+  three openings, with two of them given new links, colours and
+  pictures. The swimming test's checks of the portals name the new
+  places and links; what they measure is unchanged.
+- **The other end.** The Interstice's door to Nerathis asks for "The
+  Round" as built: changing it to ask for `interstice-door` is for
+  that site's repository.
 
 ## What this has shown about core
 
@@ -295,3 +356,13 @@ the need. The whole suite passes. The two-second waits at the head of
 the portals' specs are gone, and the six portal pictures taken with
 them and without are the same in every pixel. Not deployed: the page built
 now differs from the one on the web only in comments.
+
+**The portals changed** (18 December 2026; "The portals, changed on 18
+December 2026", above), at `wwwad-core` `73d34c3`, in headless
+Chromium only. The whole suite passes, with the swimming test's
+checks of the portals naming the new places and links, and the
+portals' two specs the new keys. Looked at: the temple's doorway from the room and
+from further back; the Light's opening from inside under water, from
+inside afloat, from outside under water and from outside afloat; and
+both without their pictures. Not checked: the real ways through, which
+need this deployed; a phone in the hand.

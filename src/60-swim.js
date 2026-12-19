@@ -14,10 +14,10 @@ const SWIM = { cruise: 3.4, hurry: 7.2, back: 1.8, turn: 1.9, radius: 0.5, float
 // from each of the other sites arrives, by the portal that leads back. The same list is in place.json, which the server reads;
 // a test checks that the two agree.
 const PLACES = [['The Round', 0, 6, 30, 0], ['Temple', 0, 6, -22, 0], ['Theatre', -30, 8, 4, 90], ['Houses', 14, 8, 12, 232], ['Arches', -46, 6, -22, 0], ['The Light', 44, 5, -22, 0], ['The Well', -34, 6, 58, 0],
-  ['Palazzo door', 0, 5, -58.5, 180], ['Amagasa door', 44, 15.2, -39.6, 180], ['Hainmoor door', -34, -14.5, 44, 0, 70]];
+  ['Interstice door', 0, 5, -58.5, 180], ['Palazzo door', 44, 15.2, -39.6, 180], ['Hainmoor door', -34, -14.5, 44, 0, 70]];
 // Places by portals are left out of the Places menu, so that portals are found by swimming. They are still places: the site at
 // the other end of each portal asks for its one by name.
-const OFF_MENU = ['Palazzo door', 'Amagasa door', 'Hainmoor door'];
+const OFF_MENU = ['Interstice door', 'Palazzo door', 'Hainmoor door'];
 const P = { x: 0, y: 6, z: 30, yaw: 0, pitch: 0, vx: 0, vy: 0, vz: 0, afloat: false };                         // yaw and pitch in radians: yaw 0 looks north (-Z), positive turns left; pitch up is positive
 const input = { keys: new Set(), stick: { id: -1, ox: 0, oy: 0, x: 0, y: 0 }, look: { id: -1, x: 0, y: 0, mouse: false, travel: 0 }, drive: null };      // drive: a test's stand-in for the keys, { forward, turn, hurry }
 

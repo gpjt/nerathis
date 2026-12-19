@@ -1,7 +1,10 @@
 // ===========================================================================
 // The three ways out. In a doorway at the back of the temple's room, the
-// palace. In the northern opening of the Light, at the waterline, the street.
-// At the bottom of the Well, the moor. Each is a small picture of the other
+// Interstice, the tower with a door to every place. In the northern opening of
+// the Light, at the waterline, the palace: its own door here stands in its
+// lake, so both ends of that way are where land meets water. At the bottom of
+// the Well, the moor. (Until 18 December 2026 the temple's doorway led to the
+// palace and the Light's opening to Amagasa Street.) Each is a small picture of the other
 // place, seen through moving water. The pictures are files beside the page, in
 // static/pictures (docs/DESIGN.md says where each comes from): each is asked
 // for as its portal is made, and until it has come the portal shows only its
@@ -17,10 +20,10 @@
 // arrive is the place to ask for there; back is the Place here that the browser's Back button returns a visitor to.
 const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
+  { key: 'interstice', label: 'the Interstice', href: PORTAL_HREF.interstice || 'https://interstice.gpjt.dev/', arrive: 'nerathis-door', back: 'Interstice door',
+    at: [0, 4.5, -62.55], w: 3.2, h: 5, range: 17, tint: [0.95, 0.9, 0.76], picture: 'portal-interstice.jpg', aspect: 216 / 450 },
   { key: 'palazzo', label: 'the Palazzo Lariano', href: PORTAL_HREF.palazzo || 'https://palazzo.gpjt.dev/', arrive: 'nerathis-door', back: 'Palazzo door',
-    at: [0, 4.5, -62.55], w: 3.2, h: 5, range: 17, tint: [1.0, 0.86, 0.6], picture: 'portal-palazzo.jpg', aspect: 216 / 450 },
-  { key: 'amagasa', label: 'Amagasa Street', href: PORTAL_HREF.amagasa || 'https://amagasa.gpjt.dev/', arrive: 'nerathis-gate', back: 'Amagasa door',
-    at: [LIGHT.x, SURF + 0.4, LIGHT.z - LIGHT.half + LIGHT.thick / 2], w: 2.8, h: 4, range: 11, tint: [1.0, 0.25, 0.7], picture: 'portal-amagasa.jpg', aspect: 328 / 400, twoSided: true },
+    at: [LIGHT.x, SURF + 0.4, LIGHT.z - LIGHT.half + LIGHT.thick / 2], w: 2.8, h: 4, range: 11, tint: [1.0, 0.86, 0.6], picture: 'portal-palazzo.jpg', aspect: 328 / 400, twoSided: true },
   { key: 'hainmoor', label: 'Hainmoor', href: PORTAL_HREF.hainmoor || 'https://hainmoor.gpjt.dev/', arrive: 'nerathis-gate', back: 'Hainmoor door',
     at: [WELL.x, WELL.bottom + 0.2, WELL.z], w: WELL.r * 2, h: WELL.r * 2, range: 22, tint: [0.78, 0.84, 0.8], picture: 'portal-hainmoor.jpg', aspect: 328 / 400, flat: true },
 ];
@@ -79,9 +82,9 @@ function portalFrame() {
     const dx = p.at[0] - P.x, dy = p.at[1] - P.y, dz = p.at[2] - P.z, d = Math.hypot(dx, dy, dz);
     if (d < p.range && (dx * fx + dy * fy + dz * fz) / Math.max(d, 0.01) > 0.5) near = p;       // coming toward it and looking at it, not with their back to it having just arrived
   }
-  const [palace, street, moor] = PORTALS;
-  if (P.z < -61.95 && Math.abs(P.x) < 1.5 && P.y > TEMPLE.top && P.y < 7 && P.z > -63) through = palace;      // up against the picture in the temple's doorway
-  if (Math.abs(P.z - street.at[2]) < 0.4 && Math.abs(P.x - street.at[0]) < 1.3 && Math.abs(P.y - street.at[1]) < 2) through = street;      // in the Light's northern opening, from inside or out
+  const [tower, palace, moor] = PORTALS;
+  if (P.z < -61.95 && Math.abs(P.x) < 1.5 && P.y > TEMPLE.top && P.y < 7 && P.z > -63) through = tower;      // up against the picture in the temple's doorway
+  if (Math.abs(P.z - palace.at[2]) < 0.4 && Math.abs(P.x - palace.at[0]) < 1.3 && Math.abs(P.y - palace.at[1]) < 2) through = palace;      // in the Light's northern opening, from inside or out
   if (Math.hypot(P.x - WELL.x, P.z - WELL.z) < WELL.r && P.y < WELL.bottom + 1.3) through = moor;      // at the bottom of the Well
   portalWays.frame(near, through);
 }
