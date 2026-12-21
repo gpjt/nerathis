@@ -24,6 +24,15 @@ them**, since 18 December 2026 (commit `a40df82`). "How the
 pictures were brought out of the page", at the end, is the record.
 "Installing" as it stands has still not been followed from nothing.
 
+**Voice chat goes out by "Updating"** (built 21 December 2026;
+`docs/DESIGN.md`, "Voice, brought from Amagasa Street"). It needs the
+whole update with the restart, since `package.json` and `place.json`
+both change. Nothing in nginx's file or the settings changes: Amagasa
+Street's voice has run behind this machine's nginx since 19 December
+2026 with nothing changed for it, and this site's nginx file is the
+same as the street's but for its names. "Voice", below, says what to
+look for. Not yet deployed.
+
 ## What it is
 
 | | |
@@ -231,6 +240,46 @@ Then in a browser:
 4. On a phone: sign in, swim, and check that it is smooth enough with the
    city in view. Whether this has been tried on a phone since the city
    was built is not recorded.
+
+## Voice
+
+`place.json` turns it on (`"voice": {"radius": 20}`); wwwad-core's
+`docs/VOICE.md` is the owner's guide, with what it costs in bandwidth
+and what each setting does. To turn it off, take that line out of
+`place.json` in the repository and update as below: the loudspeaker
+and the microphone go, and the server hands out no voice connections.
+
+A page that listens or speaks opens a second WebSocket, at `/voice`,
+beside the ordinary one at `/ws`. `location /` in this site's nginx
+file covers both.
+
+After the restart the service's log should have a line saying that
+voice is on:
+
+```
+sudo journalctl -u nerathis -n 30 --no-pager | grep -i voice
+```
+
+It should read `voice is on: heard within 20 m, at most 4 voices to a
+listener`. Then, in two browsers signed in as two people, both joined
+in, a few metres apart:
+
+1. Each has a loudspeaker and a microphone at the top, each with a
+   line through it. (Someone who has not joined in has neither.)
+2. In both, press the loudspeaker. In one, press the microphone and
+   say yes when the browser asks. Speak: the other should hear it.
+   Use headphones on at least one if they are in the same room.
+3. Swim one of them away: the voice should fade, and be gone by
+   twenty metres. Swim one straight up from beside the other: it
+   should fade the same way.
+
+**If the sound and a microphone are on and nothing is heard**, open the
+browser's developer tools on the listening page, on its Network tab,
+filtered to WebSockets (`WS`), and press the loudspeaker off and on.
+There should be a second connection, to `/voice?ticket=...`, that
+stays open. If it fails or closes at once, the trouble is between the
+browser and the site's server. If it stays open, the trouble is in
+the page.
 
 ## Updating
 

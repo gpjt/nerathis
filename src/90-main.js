@@ -3,6 +3,9 @@
 // ===========================================================================
 
 let lastT = 0, clock = 0, fpsEMA = 16.7, mode = 'swim';       // mode 'free' is a camera placed by a test, with nobody swimming
+let voice = null;                                          // voice chat (62-voice.js), once the page has a connection to ask
+let sound = null;                                          // the buttons and the menu for what is heard, and the microphone (64-sound.js)
+const voiceRight = new THREE.Vector3();
 const tune = { on: true, t: -4, ceil: Infinity, ceilT: 0, lastDrop: 0, noGain: 0 };
 function resize() {
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
@@ -54,6 +57,26 @@ async function main() {
   await stage('waiting for the silt to settle', () => { buildRays(); buildSpecks(); buildVisitors(); buildPortals(); });
   scene.updateMatrixWorld(true);
   bindSwim(); bindPlaces(); net.bind();
+  // Voice, where there is a server to ask (62-voice.js). With none there is no voice, and so no loudspeaker and no microphone:
+  // this place makes no sound of its own.
+  if (net.client) voice = voiceChat({ client: net.client,
+    me: () => [P.x, P.y, P.z],
+    where: (id) => { const v = net.visitors.get(id); return v ? [v.x, v.y, v.z] : null; },
+    // Here one swims, so someone overhead is as far off as someone the same way along: the server measures earshot with height
+    // too (place.json, "height_counts"), and so must the fading.
+    height: true,
+    // The right-hand side of the view: what is on the right of the screen is heard on the right. Someone straight above or
+    // below is on neither side.
+    right: () => { voiceRight.set(1, 0, 0).applyQuaternion(camera.quaternion); return [voiceRight.x, voiceRight.y, voiceRight.z]; },
+    // A dolphin is 2.6 m long, and two of them talking keep further apart than two people on a street do: full volume out to
+    // three metres, where the street has one and a half. place.json's radius is larger to match.
+    fullWithin: 3,
+    // How the water answers a voice: a long, dull wash. Claude's guesses, 21 December 2026, heard by nobody: for Giles to
+    // tune by ear with the sound menu's Advanced part, which gives the numbers back as JSON.
+    tune: { reverb: 0.3, reverbSeconds: 1.6, reverbBright: 1200, reverbDelayMs: 30, reverbFar: 0.35 },
+    changed: (what) => { if (sound) sound.voiceChanged(what); }, notice: (text) => { if (sound) sound.note(text); } });
+  sound = soundControls({ elements: { soundBtn: $('soundBtn'), moreBtn: $('soundMoreBtn'), micBtn: $('micBtn'), menu: $('soundMenu'), note: $('soundNote') },
+    voice, wake: () => { if (voice) voice.wake(); }, closeOthers: closePlaces, refocus: () => canvas.focus({ preventScroll: true }) });
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are?
@@ -74,6 +97,8 @@ function installDebug() {                                  // hooks for the head
   const at = () => ({ at: [+P.x.toFixed(2), +P.y.toFixed(2), +P.z.toFixed(2)], yaw: +(P.yaw / RAD).toFixed(1), pitch: +(P.pitch / RAD).toFixed(1), vy: +P.vy.toFixed(2), afloat: P.afloat, where: P.y < SURF ? 'under' : 'over' });
   window.__dbg = {
     P, PLACES, PORTALS, portalWays, goTo, SURF, EDGE, THREE, scene, camera, renderer, net, input, seabedHeight, groundAt, boxes, posts, at,
+    get voice() { return voice; }, get sound() { return sound; },
+    right: () => { voiceRight.set(1, 0, 0).applyQuaternion(camera.quaternion); return [voiceRight.x, voiceRight.y, voiceRight.z]; },       // the view's right-hand side, for the voice test
     loaded: () => Promise.all(arriving),                                             // settles when every picture has come or been given up, and says which came
     portals: () => Object.fromEntries(PORTALS.map((p) => [p.key, p.field.uniforms.uHas.value === 1])),       // which portals are showing their pictures
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, tilt: +(v.tilt || 0).toFixed(2), hidden: !!v.hidden, shown: v.el.style.display !== 'none' })),

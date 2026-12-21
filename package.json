@@ -12,11 +12,12 @@
     "test:pictures": "node node_modules/wwwad-core/test/tools/shot.cjs portals.json && node node_modules/wwwad-core/test/tools/shot.cjs portals-without.json",
     "test:swim": "node test/swim.cjs",
     "test:server": "node test/server.cjs",
-    "test": "npm run check && npm run test:page && npm run test:pictures && npm run test:swim && npm run test:server"
+    "test:voice": "node test/voice.cjs",
+    "test": "npm run check && npm run test:page && npm run test:pictures && npm run test:swim && npm run test:server && npm run test:voice"
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#73d34c3a3ba8d05d17cc3ca27e7d5928d632ab7e2bb1567dc386cd5b21a6871f"
+    "wwwad-core": "github:gpjt/wwwad-core#8dd53bf5e06f00ddbe19034d4ac554defd62fc88fd57cee92e511a57f01f03a4"
   },
   "devDependencies": {
     "playwright": "1.65.2"

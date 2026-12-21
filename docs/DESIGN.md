@@ -251,6 +251,101 @@ portals should stand with it there:
   Round" as built: changing it to ask for `interstice-door` is for
   that site's repository.
 
+## Voice, brought from Amagasa Street (21 December 2026)
+
+Voice chat is milestone 8 in `world-wide-wad`'s design note: the
+server's side in core (decision 32 there), the page's side in Amagasa
+Street first, then a second site, then made something sites share.
+Nerathis is the second site (Giles, 20 December 2026), again because
+it is unlike the rest. The street's `docs/DESIGN.md` has how it works
+and why ("Voice: a first cut", "The sound controls"); this is what is
+the same here and what is not.
+
+**The same.** `src/62-voice.js` (the microphone, packing and
+unpacking, playing each voice at a volume for its distance, from its
+side, with reverb) and `src/64-sound.js` (the buttons and the menu)
+are the street's two files, at its commit `42c1b50`. A visitor meets
+what they meet there: a loudspeaker switch with an arrow beside it
+that opens a menu, and a microphone switch for a denizen, off on
+every arrival and never turned on from memory. The privacy rules are
+the street's: nothing leaves the microphone before a press in this
+visit, and it is let go the moment someone stops being a denizen.
+
+**What Nerathis needed, each added as an option that the street's own
+calls do without**, so that the two files can become one:
+
+- **Distance counts height** (`height: true`). `place.json` says
+  `"height_counts": true`, so the server measures earshot in all
+  three directions (read in core's `voice.py` and `place.py`: "as a
+  move is"). The street's code measured along the ground, as its
+  server does. Left so, a swimmer six metres under another would be
+  played at full volume, and one twenty metres under would be cut off
+  by the server from full.
+- **Which side a voice is on comes from the view's right-hand side in
+  three dimensions** (`right`). The street's code took the way the
+  visitor looks along the ground and turned it a quarter. Here that
+  has no length when someone looks straight up or down. Someone
+  straight above or below is on neither side.
+- **Full volume out to three metres** (`fullWithin: 3`), where the
+  street has one and a half. A dolphin is 2.6 m long, and the eye is
+  at its middle.
+- **A site with no sound of its own.** The street has its rain, and
+  its loudspeaker is "the site's mix": rain and voices. Nerathis is
+  silent. So here the loudspeaker is voices alone, and it and its
+  arrow are shown only to someone who can hear voices, a denizen.
+  The menu has one slider, Voices, and its button reads "Reset the
+  volume". A watcher has neither button.
+- The functions are `voiceChat` and `soundControls`, where the street
+  has `streetVoice` and `streetSound`.
+
+**This place's own numbers**, all starting points that nobody has
+heard:
+
+- `place.json`: `"voice": {"radius": 20}`, where the street has 12.
+  A swimmer cruises at 3.4 m/s and things are further apart.
+- The reverb (`90-main.js`): amount 0.3, length 1.6 s, brightness
+  1200 Hz, starting after 30 ms, fading with distance by 0.35. Meant
+  as a long, dull wash, as of water. Claude's guesses. The menu's
+  Advanced part is how Giles tuned the street's by ear, and gives
+  the numbers back as JSON.
+
+**The buttons at the top are pictures now**, in the street's order
+and drawing: loudspeaker with its arrow, microphone, Places (a pin),
+full screen. Until this change Places and Full screen were words;
+four buttons in words do not fit beside the title on a phone. The
+hint, which sits under them, fades out of the way while a notice or
+the menu is showing.
+
+**This is a copy, against the rule that nothing shared is kept as a
+private copy** (`CLAUDE.md`). It is the order Giles set for voice:
+one site, a second, then shared. Until that third step, a fix to
+either file belongs in both sites.
+
+**Checked** (headless Chromium only, 21 December 2026):
+`test/voice.cjs`, the street's test brought over, with two browsers
+and core's real server. One hears the other; the level falls with
+distance, and what comes out of the page at seventeen metres is
+measurably quieter than at six; side-on, the voice is louder in the
+ear on its side, and still is when the listener looks almost
+straight up; from six metres straight above, the level is what it is
+from six metres along, and the voice is in the middle; a watcher has
+no loudspeaker; the menu, the notices and what the browser remembers
+behave as on the street. The pictures it takes were looked at, on a
+desktop's shape and a phone's.
+The whole suite passes with it, at `wwwad-core` `8dd53bf`, to which
+the site moved for this (the street is at `1b399b4`; the newer one
+adds notes only).
+
+**Not checked**: any of it by a person, on any device. How the
+reverb sounds. Whether twenty metres and three are right. The street's voice
+has been used on a desktop, an Android phone and an iPhone; the same
+code is here with the additions above, which only a headless browser
+has run.
+
+**Put to Giles, not decided**: whether Nerathis should have a sound of
+its own (the sea), which would make the loudspeaker useful to a
+watcher as it is on the street; and the numbers above.
+
 ## What this has shown about core
 
 Each of these is a finding, not a decision. Those that would change core
@@ -314,11 +409,19 @@ are for Giles to decide.
     sites file in its build, and the Places menu, which on the walking
     sites is part of the walking library.
 
+12. **The street's voice code assumed walking in two places**, both
+    found by reading it against this site and neither a fault there:
+    distance along the ground, and a facing that is a compass
+    direction. The sound controls assumed that a site makes a sound.
+    "Voice, brought from Amagasa Street" has what was added. Nothing
+    in core changed: the server already measured earshot as it
+    measures a move, so `height_counts` covered voice from the start.
+
 ## Still to do, in order
 
-Nothing is waiting here. What comes next for the project (bringing the
-walking sites over to core: Hainmoor is done, the palace and the street
-are to follow) is in `world-wide-wad`'s design note.
+Voice is built and waits to be deployed and tried by people (21
+December 2026); then the two voice files are to be made something
+sites share, which is `world-wide-wad`'s milestone 8.
 
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM

@@ -3,6 +3,7 @@
   "bounds": {"min": [-130, -30, -130], "max": [130, 40, 130]},
   "max_speed": 8,
   "height_counts": true,
+  "voice": {"radius": 20},
   "arrivals": [
     {"name": "The Round", "p": [0, 6, 30], "yaw": 0},
     {"name": "Temple", "p": [0, 6, -22], "yaw": 0},
