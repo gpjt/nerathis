@@ -19,18 +19,15 @@
 // src/62-voice.js, at its commit 42c1b50), as the second site to have voice,
 // before the code is made something sites share. What was added for a place
 // that is swum through, each as an option the street's own calls do without:
-// `height` (distance measured up and down as well as along), `right` (which
-// side a voice is on, from the visitor's right-hand side in three
-// dimensions) and `fullWithin`. The names lost the word "street". Nothing
-// else differs: the two files are meant to become one.
+// `right` (which side a voice is on, from the visitor's right-hand side in
+// three dimensions) and `fullWithin`. The names lost the word "street".
+// Nothing else differs: the two files are meant to become one. (Distance
+// counts height in both, as on the server, since later the same day.)
 //
 //   const voice = voiceChat({
 //     client,                               // from wwwadConnect: tells us of voice in 'welcome', and asks for a voice connection
-//     me: () => [x, y, z],                  // where the visitor is
+//     me: () => [x, y, z],                  // where the visitor is. Height counts: a voice fades with distance in a straight line
 //     where: (id) => [x, y, z] or null,     // where someone else is
-//     height: true,                         // optional: how far off someone is counts height too. For a place whose file says
-//                                           // "height_counts", where the server measures earshot that way. Without it, along
-//                                           // the ground only
 //     right: () => [x, y, z],               // optional: the way the visitor's right-hand side points (any length). With it, a
 //                                           // voice comes from the side its speaker is on; without it, from the middle
 //     facing: () => [x, z],                 // or, in place of `right`, for a place that is walked: the way the visitor is
@@ -258,13 +255,13 @@ function voiceChat(o) {
     s.next += frames / rate; s.played++; count.played++;
   }
   // How loud someone is: full when close, falling away evenly to nothing at the place's radius, which is where the server stops
-  // sending them. Measured as the server measures it: along the ground, or with height too where the site says so (`height`).
+  // sending them. Measured in a straight line, height included, as the server measures it in every place.
   // And which side they are on: -1 is straight to the visitor's left, 1 straight to the right, 0 ahead, behind, above or below.
   function volume(s, now) {
     const a = o.me(), b = o.where(s.id);
     let level = 0, side = 0, d = null;
     if (a && b) {
-      const dx = b[0] - a[0], dy = o.height ? b[1] - a[1] : 0, dz = b[2] - a[2];
+      const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
       d = Math.hypot(dx, dy, dz);
       if (settings) level = Math.max(0, Math.min(1, (settings.radius - d) / Math.max(0.1, settings.radius - FULL_WITHIN)));
       if (settings && d > SIDE_FROM) {

@@ -274,13 +274,17 @@ visit, and it is let go the moment someone stops being a denizen.
 **What Nerathis needed, each added as an option that the street's own
 calls do without**, so that the two files can become one:
 
-- **Distance counts height** (`height: true`). `place.json` says
-  `"height_counts": true`, so the server measures earshot in all
-  three directions (read in core's `voice.py` and `place.py`: "as a
-  move is"). The street's code measured along the ground, as its
-  server does. Left so, a swimmer six metres under another would be
-  played at full volume, and one twenty metres under would be cut off
-  by the server from full.
+- **Distance counts height.** The street's code measured along the
+  ground, as its server did. Left so here, a swimmer six metres
+  under another would have been played at full volume. It was first
+  added as an option (`height: true`), to match a server that
+  measured earshot with height only where the place file said
+  `height_counts`. Later the same day Giles decided that earshot is
+  a straight line in every place (`world-wide-wad`'s design note,
+  decision 32's addendum), the street's fade was changed to match,
+  and the option went: both sites' code now counts height, always.
+  The setting in `place.json` is about the speed check alone and is
+  called `max_speed_counts_height`.
 - **Which side a voice is on comes from the view's right-hand side in
   three dimensions** (`right`). The street's code took the way the
   visitor looks along the ground and turned it a quarter. Here that
@@ -365,7 +369,8 @@ are for Giles to decide.
    visitor's client could claim to jump from the seabed to the surface in
    one message and not be refused; only the place's bounding box limits
    height. Changing it is a change to the protocol's behaviour. Settled
-   on 12 December 2026: a place file may say `"height_counts": true`,
+   on 12 December 2026: a place file may say `"height_counts": true`
+   (`"max_speed_counts_height"` since 21 December 2026),
    and then the server measures a move in all three directions. This
    site's `place.json` says so, and `test/server.cjs` checks that a leap
    of twenty metres is refused. The walking sites leave it out. Giles
@@ -416,6 +421,10 @@ are for Giles to decide.
     "Voice, brought from Amagasa Street" has what was added. Nothing
     in core changed: the server already measured earshot as it
     measures a move, so `height_counts` covered voice from the start.
+    What did change in core, the same day, came of a question this
+    raised: one setting was doing two jobs. Earshot is now a
+    straight line everywhere, and the setting is the speed check's,
+    renamed `max_speed_counts_height`.
 
 ## Still to do, in order
 

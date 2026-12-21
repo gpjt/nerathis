@@ -62,9 +62,6 @@ async function main() {
   if (net.client) voice = voiceChat({ client: net.client,
     me: () => [P.x, P.y, P.z],
     where: (id) => { const v = net.visitors.get(id); return v ? [v.x, v.y, v.z] : null; },
-    // Here one swims, so someone overhead is as far off as someone the same way along: the server measures earshot with height
-    // too (place.json, "height_counts"), and so must the fading.
-    height: true,
     // The right-hand side of the view: what is on the right of the screen is heard on the right. Someone straight above or
     // below is on neither side.
     right: () => { voiceRight.set(1, 0, 0).applyQuaternion(camera.quaternion); return [voiceRight.x, voiceRight.y, voiceRight.z]; },

@@ -31,7 +31,13 @@ both change. Nothing in nginx's file or the settings changes: Amagasa
 Street's voice has run behind this machine's nginx since 19 December
 2026 with nothing changed for it, and this site's nginx file is the
 same as the street's but for its names. "Voice", below, says what to
-look for. Not yet deployed.
+look for.
+
+The same day the site moved to `wwwad-core` `1040bec`, in which the
+place file's `"height_counts"` is called `"max_speed_counts_height"`
+(`place.json` here has the new name). The two go together in one
+commit: a server at that core refuses a place file with the old
+name, and says so in the service's log.
 
 ## What it is
 
