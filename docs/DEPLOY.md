@@ -37,7 +37,8 @@ The same day the site moved to `wwwad-core` `1040bec`, in which the
 place file's `"height_counts"` is called `"max_speed_counts_height"`
 (`place.json` here has the new name). The two go together in one
 commit: a server at that core refuses a place file with the old
-name, and says so in the service's log.
+name, and says so in the service's log. Giles deployed it that day
+by "Updating" and reports that voice works well.
 
 ## What it is
 

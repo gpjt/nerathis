@@ -340,15 +340,17 @@ The whole suite passes with it, at `wwwad-core` `8dd53bf`, to which
 the site moved for this (the street is at `1b399b4`; the newer one
 adds notes only).
 
-**Not checked**: any of it by a person, on any device. How the
-reverb sounds. Whether twenty metres and three are right. The street's voice
-has been used on a desktop, an Android phone and an iPhone; the same
-code is here with the additions above, which only a headless browser
-has run.
+**Deployed and tried by Giles** the same day (21 December 2026),
+with the change to height in it (`f7ad3e0`): "That works well, and I
+think the reverb is solid as a first cut." He called the port done.
+Which devices, and how many people, he did not say. So the reverb's
+numbers and the twenty metres stand as they are for now.
 
-**Put to Giles, not decided**: whether Nerathis should have a sound of
-its own (the sea), which would make the loudspeaker useful to a
-watcher as it is on the street; and the numbers above.
+**For later (Giles, the same day): Nerathis needs a background sound
+of its own.** Nothing is built. When it is, it is passed to the
+sound controls as `background`, the menu gains its slider, and the
+loudspeaker becomes useful to a watcher, as on the street. "We may
+need to revisit reverb once that is added."
 
 ## What this has shown about core
 
@@ -428,9 +430,10 @@ are for Giles to decide.
 
 ## Still to do, in order
 
-Voice is built and waits to be deployed and tried by people (21
-December 2026); then the two voice files are to be made something
-sites share, which is `world-wide-wad`'s milestone 8.
+Voice is built, deployed and tried (21 December 2026). Waiting: a
+background sound for the place, and the reverb looked at again once
+it is there (Giles, that day). The two voice files are to be made
+something sites share, which is `world-wide-wad`'s milestone 8.
 
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
