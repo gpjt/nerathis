@@ -19,18 +19,18 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   `docs/DESIGN.md`, "The portals, changed on 18 December 2026", has
   what moved. Deployed
   at `nerathis.gpjt.dev` by Giles on 12 December 2026.
-- **Voice chat** (21 December 2026): `src/62-voice.js` and
-  `src/64-sound.js`, brought from Amagasa Street as the second site
-  to have it, with distance and side in three dimensions and a
-  loudspeaker that is voices alone, since this place makes no sound.
-  `place.json` turns it on (`"voice": {"radius": 20}`).
-  `docs/DESIGN.md`, "Voice, brought from Amagasa Street", has what
-  differs and what nobody has heard yet. The two files are copies,
-  by Giles's order of work for voice (one site, a second, then
-  shared): until they are shared, a fix to either belongs in the
-  street's too. How the controls behave was designed with Giles for
-  the street: change it only at his word. The microphone is never
-  turned on without a press in this visit.
+- **Voice chat** (21 December 2026): wwwad-core's
+  `client/wwwad-voice.js` and `client/wwwad-sound.js`, which came
+  through this site on their way from Amagasa Street to core.
+  `place.json` turns it on (`"voice": {"radius": 20}`);
+  `src/90-main.js` tells the code of this place (where people are,
+  the view's right-hand side, the reverb), and `src/page.html` gives
+  the controls two empty elements. The loudspeaker is voices alone,
+  since this place makes no sound, and is shown only to a denizen.
+  `docs/DESIGN.md`, "Voice, brought from Amagasa Street", has the
+  account. How the controls behave was designed with Giles: change
+  it only at his word, and in core. The microphone is never turned
+  on without a press in this visit.
 - If the Places change, change `place.json` too: the server uses that
   list to tell a menu jump from an impossible move. A test checks that
   the two agree. Giles tried the
@@ -41,7 +41,6 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   sky, light shafts, specks. `src/30-city.js` the seven places of the
   city, and what is solid in them. `src/60-swim.js` the swimmer: movement, floating and leaping at
   the surface, collisions, keyboard, mouse and touch.
-  `src/62-voice.js` voice chat, and `src/64-sound.js` its buttons and menu.
   `src/70-dolphins.js` how other visitors look. `src/80-net.js` tells
   core's visitors code about this place. `src/90-main.js` start-up, the frame
   loop and the tests' hooks. `src/page.html` the page.

@@ -156,9 +156,9 @@ function bindSwim() {
   // The button's picture is of what pressing it does: arrows outward, or inward once the page fills the screen.
   const showFs = () => { const full = !!document.fullscreenElement; $('fsBtn').setAttribute('aria-pressed', String(full)); $('fsBtn').setAttribute('aria-label', full ? 'Leave full screen' : 'Full screen'); $('fsBtn').title = full ? 'Leave full screen' : 'Full screen'; };
   document.addEventListener('fullscreenchange', showFs); showFs();
-  // A press on one of the switches at the top hands the keyboard back to the view, or the keys would stop swimming until the
-  // view was pressed. (Not when the button was worked from the keyboard: then the keyboard is where it was put.)
-  for (const id of ['soundBtn', 'soundMoreBtn', 'micBtn', 'fsBtn']) $(id).addEventListener('click', (e) => { if (e.detail > 0) view.focus({ preventScroll: true }); });
+  // A press on it hands the keyboard back to the view, or the keys would stop swimming until the view was pressed. (Not when
+  // it was worked from the keyboard: then the keyboard is where it was put.) The sound controls do the same for theirs.
+  $('fsBtn').addEventListener('click', (e) => { if (e.detail > 0) view.focus({ preventScroll: true }); });
 }
 // The Places menu: jump to any of the city's places. The server lets a jump land on one of them (place.json).
 function goTo(i) { const p = PLACES[i]; if (!p) return; placeAt(p[1], p[2], p[3], p[4], p[5] || 0); closePlaces(); canvas.focus({ preventScroll: true }); }

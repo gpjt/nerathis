@@ -320,10 +320,23 @@ four buttons in words do not fit beside the title on a phone. The
 hint, which sits under them, fades out of the way while a notice or
 the menu is showing.
 
-**This is a copy, against the rule that nothing shared is kept as a
-private copy** (`CLAUDE.md`). It is the order Giles set for voice:
-one site, a second, then shared. Until that third step, a fix to
-either file belongs in both sites.
+**They are wwwad-core's now, and no copy is kept here** (later on 21
+December 2026): `client/wwwad-voice.js` and `client/wwwad-sound.js`
+there, with its `docs/VOICE.md` as the guide. What this site had
+added went with them: a right-hand side in three dimensions is now
+the only way to say which side a voice is on, `fullWithin` is an
+option, and a site with no sound of its own is one that passes no
+`background`. The controls make their own buttons and bring their
+own styles; this page gives them two empty elements, `#sound` and
+`#soundBox`, and keeps the hint out of their way. Where this
+section names `src/62-voice.js` and `src/64-sound.js`, or
+`voiceChat` and `soundControls`, read core's files and `wwwadVoice`
+and `wwwadSound`. What is still this site's: the radius, the reverb's
+numbers and `fullWithin` (`src/90-main.js`).
+
+**For the few hours between, it was a copy, against the rule that
+nothing shared is kept as a private copy** (`CLAUDE.md`). That was
+the order Giles set for voice: one site, a second, then shared.
 
 **Checked** (headless Chromium only, 21 December 2026):
 `test/voice.cjs`, the street's test brought over, with two browsers

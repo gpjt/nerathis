@@ -3,8 +3,8 @@
 // ===========================================================================
 
 let lastT = 0, clock = 0, fpsEMA = 16.7, mode = 'swim';       // mode 'free' is a camera placed by a test, with nobody swimming
-let voice = null;                                          // voice chat (62-voice.js), once the page has a connection to ask
-let sound = null;                                          // the buttons and the menu for what is heard, and the microphone (64-sound.js)
+let voice = null;                                          // voice chat (wwwad-core's wwwad-voice.js), once the page has a connection to ask
+let sound = null;                                          // the buttons and the menu for what is heard, and the microphone (wwwad-core's wwwad-sound.js)
 const voiceRight = new THREE.Vector3();
 const tune = { on: true, t: -4, ceil: Infinity, ceilT: 0, lastDrop: 0, noGain: 0 };
 function resize() {
@@ -57,9 +57,9 @@ async function main() {
   await stage('waiting for the silt to settle', () => { buildRays(); buildSpecks(); buildVisitors(); buildPortals(); });
   scene.updateMatrixWorld(true);
   bindSwim(); bindPlaces(); net.bind();
-  // Voice, where there is a server to ask (62-voice.js). With none there is no voice, and so no loudspeaker and no microphone:
+  // Voice, where there is a server to ask (wwwad-core's wwwad-voice.js). With none there is no voice, and so no loudspeaker and no microphone:
   // this place makes no sound of its own.
-  if (net.client) voice = voiceChat({ client: net.client,
+  if (net.client) voice = wwwadVoice({ client: net.client,
     me: () => [P.x, P.y, P.z],
     where: (id) => { const v = net.visitors.get(id); return v ? [v.x, v.y, v.z] : null; },
     // The right-hand side of the view: what is on the right of the screen is heard on the right. Someone straight above or
@@ -72,7 +72,7 @@ async function main() {
     // tune by ear with the sound menu's Advanced part, which gives the numbers back as JSON.
     tune: { reverb: 0.3, reverbSeconds: 1.6, reverbBright: 1200, reverbDelayMs: 30, reverbFar: 0.35 },
     changed: (what) => { if (sound) sound.voiceChanged(what); }, notice: (text) => { if (sound) sound.note(text); } });
-  sound = soundControls({ elements: { soundBtn: $('soundBtn'), moreBtn: $('soundMoreBtn'), micBtn: $('micBtn'), menu: $('soundMenu'), note: $('soundNote') },
+  sound = wwwadSound({ buttons: $('sound'), box: $('soundBox'), buttonClass: 'chip',
     voice, wake: () => { if (voice) voice.wake(); }, closeOthers: closePlaces, refocus: () => canvas.focus({ preventScroll: true }) });
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);

@@ -42,43 +42,16 @@ button:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
 body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var(--mist); --wwwad-edge: var(--line); --wwwad-accent: var(--sand); }
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-weight: 600; font-size: 14px; }
 #tools { position: fixed; top: 10px; right: 12px; display: flex; gap: 8px; }
-/* The buttons at the top are pictures: a loudspeaker with an arrow beside it, a microphone, a pin and full screen, in the
-   order and the drawing of Amagasa Street's (its docs/DESIGN.md, "The sound controls"). Each says what it is to a screen
-   reader and on hover. A picture has parts for "on" and for "off", shown by aria-pressed. */
+/* The buttons at the top are pictures: a loudspeaker with an arrow beside it, a microphone, a pin and full screen. The first
+   three, with their notice and menu, are made and styled by wwwad-core's wwwad-sound.js, in #sound and #soundBox. The pin
+   and full screen are this page's own, drawn to match: a picture has parts for "on" and for "off", shown by aria-pressed. */
 .icon { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; }
 .icon[hidden] { display: none; }
 .icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .icon .on, .icon[aria-pressed="true"] .off { display: none; }
 .icon[aria-pressed="true"] .on { display: inline; }
-.icon:disabled { cursor: default; }
-.icon:disabled svg { opacity: 0.35; }
-/* The loudspeaker and the arrow that opens its menu are one button in two halves. */
-.pair { display: inline-flex; }
-.pair .icon:first-child { border-radius: 999px 0 0 999px; border-right: 0; width: 42px; }
-.pair .icon:last-child { border-radius: 0 999px 999px 0; width: 36px; }
-#soundBtn[aria-pressed="true"], #micBtn[aria-pressed="true"] { border-color: var(--sand); color: var(--sand); }
-#soundBtn[aria-pressed="true"] + .icon { border-color: var(--sand); }
-/* The microphone glows while the visitor's voice is going out. */
-#micBtn.live { box-shadow: 0 0 0 3px rgba(255, 226, 163, 0.55), 0 0 14px rgba(255, 226, 163, 0.6); }
-/* Under the buttons: a notice, when there is something to say, and the sound menu (src/64-sound.js). */
-#soundBox { position: fixed; top: 56px; right: 12px; z-index: 2; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; width: min(300px, calc(100% - 24px)); pointer-events: none; }
-#soundNote, #soundMenu { pointer-events: auto; box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 14px; line-height: 1.35; }
-#soundNote[hidden], #soundMenu[hidden] { display: none; }
-#soundNote { border-color: var(--sand); }
-#soundNote button { display: block; margin-top: 8px; }
-#soundMenu { max-height: calc(100vh - 150px); overflow-y: auto; }
-#soundMenu .sound-row { display: block; margin-bottom: 8px; }
-#soundMenu .sound-row[hidden], #soundMenu details[hidden] { display: none; }
-#soundMenu .sound-row b { color: var(--sand); }
-#soundMenu input[type="range"] { display: block; width: 100%; height: 28px; margin: 0; accent-color: var(--sand); }
-#soundMenu input[type="checkbox"] { width: 20px; height: 20px; vertical-align: middle; accent-color: var(--sand); }
-#soundMenu .chip { margin: 2px 6px 6px 0; padding: 6px 11px; font-size: 13px; }
-#soundMenu .sound-heard { margin: 8px 0 0; color: var(--mist); font-size: 12px; }
-#soundMenu details { border-top: 1px solid var(--line); padding-top: 8px; }
-#soundMenu summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
-#soundMenu .sound-json { display: block; width: 100%; box-sizing: border-box; font: 11px/1.3 ui-monospace, monospace; color: var(--paper); background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line); border-radius: 8px; -webkit-user-select: text; user-select: text; }
-/* The hint is in the same part of the page, and gives way to a notice or the menu. */
-body:has(#soundNote:not([hidden])) #hint, body:has(#soundMenu:not([hidden])) #hint { opacity: 0; }
+/* The hint is in the part of the page where the sound controls' notice and menu open, and gives way to them. */
+body:has(.wwwad-sound-note:not([hidden])) #hint, body:has(.wwwad-sound-menu:not([hidden])) #hint { opacity: 0; }
 #places { position: fixed; top: 54px; right: 12px; z-index: 2; display: grid; min-width: 13rem; max-height: calc(100% - 70px); overflow-y: auto; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 #places[hidden] { display: none; }
 #places button { text-align: left; border: 0; background: none; padding: 9px 12px; border-radius: 9px; }
@@ -101,12 +74,11 @@ body:has(#soundNote:not([hidden])) #hint, body:has(#soundMenu:not([hidden])) #hi
 </style>
 <h1 id="title" class="ui">Nerathis</h1>
 <div id="tools" class="ui">
-  <span class="pair"><button id="soundBtn" class="chip icon" type="button" aria-pressed="false" aria-label="Sound: off" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="off" d="M4 3.5l16 17"/></svg></button><button id="soundMoreBtn" class="chip icon" type="button" aria-label="Sound mix" title="The sound mix" aria-haspopup="true" aria-expanded="false" aria-controls="soundMenu" disabled hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></span>
-  <button id="micBtn" class="chip icon" type="button" aria-pressed="false" aria-label="Microphone: off" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.8" width="6" height="11.2" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/><path class="off" d="M4 3.5l16 17"/></svg></button>
+  <span id="sound"></span>
   <button id="placesBtn" class="chip icon" type="button" aria-label="Places" title="Places: jump to another part of the city" aria-haspopup="true" aria-expanded="false" aria-controls="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-6.5-6.4-6.5-11.3a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11.3-6.5 11.3z"/><circle cx="12" cy="10" r="2.4"/></svg></button>
   <button id="fsBtn" class="chip icon" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="on" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
 </div>
-<div id="soundBox" class="ui"><div id="soundNote" role="status" aria-live="polite" hidden></div><div id="soundMenu" hidden></div></div>
+<div id="soundBox" class="ui"></div>
 <nav id="places" class="ui" aria-label="Jump to a place" hidden></nav>
 <div id="door" class="ui" aria-live="polite"></div>
 <!-- The panel that asks for a name and a colour. wwwad-core's code moves it into the chat box and shows it when "Join in" is pressed. -->
