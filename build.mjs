@@ -12,7 +12,7 @@ const root = path.dirname(new URL(import.meta.url).pathname);
 const core = (...f) => fs.readFileSync(path.join(root, 'node_modules', 'wwwad-core', ...f), 'utf8');
 const parts = fs.readdirSync(path.join(root, 'src')).filter((f) => f.endsWith('.js')).sort();
 const names = staticFiles.source(path.join(root, 'place.json'));       // wwwadStatic, and the names place.json gives this site's folders of files
-const code = [...['wwwad.js', 'wwwad-chat.js', 'wwwad-visitors.js', 'wwwad-links.js', 'wwwad-voice.js', 'wwwad-sound.js'].map((f) => core('client', f)), names, ...parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8'))].join('\n');
+const code = [...['wwwad.js', 'wwwad-chat.js', 'wwwad-visitors.js', 'wwwad-links.js', 'wwwad-icons.js', 'wwwad-voice.js', 'wwwad-sound.js'].map((f) => core('client', f)), names, ...parts.map((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8'))].join('\n');
 const page = fs.readFileSync(path.join(root, 'src', 'page.html'), 'utf8');
 if (!page.includes('/*__CODE__*/')) throw new Error('placeholder missing');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });

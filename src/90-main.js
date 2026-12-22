@@ -56,6 +56,7 @@ async function main() {
   await stage('sinking the city', () => { buildCity(); });
   await stage('waiting for the silt to settle', () => { buildRays(); buildSpecks(); buildVisitors(); buildPortals(); });
   scene.updateMatrixWorld(true);
+  wwwadIcon($('placesBtn'), 'places'); wwwadIcon($('fsBtn'), 'fullscreen');       // their pictures, from wwwad-core's wwwad-icons.js; what they do is in 60-swim.js
   bindSwim(); bindPlaces(); net.bind();
   // Voice, where there is a server to ask (wwwad-core's wwwad-voice.js). With none there is no voice, and so no loudspeaker and no microphone:
   // this place makes no sound of its own.

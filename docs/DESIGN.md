@@ -332,7 +332,11 @@ own styles; this page gives them two empty elements, `#sound` and
 section names `src/62-voice.js` and `src/64-sound.js`, or
 `voiceChat` and `soundControls`, read core's files and `wwwadVoice`
 and `wwwadSound`. What is still this site's: the radius, the reverb's
-numbers and `fullWithin` (`src/90-main.js`).
+numbers and `fullWithin` (`src/90-main.js`). The pictures on all five
+buttons at the top, and their round look, are core's
+`client/wwwad-icons.js` since 22 December: the pin and full-screen
+buttons are still this page's, worked by `src/60-swim.js`, and are
+given their pictures by `wwwadIcon` in `src/90-main.js`.
 
 **For the few hours between, it was a copy, against the rule that
 nothing shared is kept as a private copy** (`CLAUDE.md`). That was

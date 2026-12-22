@@ -25,7 +25,8 @@ exists); the protocol is `node_modules/wwwad-core/docs/PROTOCOL.md`.
   `place.json` turns it on (`"voice": {"radius": 20}`);
   `src/90-main.js` tells the code of this place (where people are,
   the view's right-hand side, the reverb), and `src/page.html` gives
-  the controls two empty elements. The loudspeaker is voices alone,
+  the controls two empty elements. The pictures on all five buttons
+  at the top are core's `client/wwwad-icons.js`. The loudspeaker is voices alone,
   since this place makes no sound, and is shown only to a denizen.
   `docs/DESIGN.md`, "Voice, brought from Amagasa Street", has the
   account. How the controls behave was designed with Giles: change
