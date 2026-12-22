@@ -55,7 +55,7 @@ December 2026.
 "Updating", the whole of it, since `package.json` changes. Only the
 page's shared code is different, and nothing a visitor meets is
 meant to change: voices are as loud as they were, the slider reads
-as it did, and what a browser remembered is kept. Not yet deployed.
+as it did, and what a browser remembered is kept. Deployed by Giles on 22 December 2026.
 
 ## What it is
 
