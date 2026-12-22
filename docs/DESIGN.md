@@ -470,6 +470,21 @@ menu copies. The phone's menu was looked at
 clear of the name, and lies over the swimming hint while it is
 open, as it did.
 
+**A click on the view no longer takes hold of the mouse** (22
+December 2026, at Giles's word: "It's never helpful, I've only ever
+engaged it accidentally"). A plain click asked the browser for
+pointer lock, and the mouse then looked around with no button held
+until Escape. That was this site's own code, in `src/60-swim.js`,
+written after the walking library's, which lost it the same day.
+Now the mouse looks around only while a button is held. The hint
+loses "(or click to hold the view)", and the two calls that let the
+mouse go, on leaving by a portal and on opening the chat, came out.
+`test/swim.cjs` gained two checks: a drag with the mouse looks
+around, and neither a drag nor a click takes the mouse. (The page
+never asked for it under test, so the second would have passed
+before: what shows the change is that the code is gone.) The whole
+suite passes. No pin moved. Not yet deployed.
+
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
 that runs the other three, with a folder and a service of its own,

@@ -106,6 +106,14 @@ const SITE = site();
 
   console.log('--- the page');
   check('the hint is for a keyboard here', /W and S/.test(await page.textContent('#hint')));
+  // The mouse: a drag looks around, and the view never takes hold of the pointer (the browser's pointer lock). Until 22 December 2026 a
+  // plain click did, outside tests. The view is put back as it was for the checks below.
+  const looking = await page.evaluate(() => ({ yaw: window.__dbg.P.yaw, pitch: window.__dbg.P.pitch }));
+  await page.mouse.move(400, 300); await page.mouse.down(); await page.mouse.move(480, 310, { steps: 5 }); await page.mouse.up();
+  check('a drag with the mouse looks around', await page.evaluate((b) => Math.abs(window.__dbg.P.yaw - b.yaw) > 0.1, looking));
+  await page.mouse.click(450, 300); await page.waitForTimeout(500);
+  check('and neither a drag nor a plain click takes hold of the mouse (pointer lock)', await page.evaluate(() => document.pointerLockElement === null));
+  await page.evaluate((b) => { window.__dbg.P.yaw = b.yaw; window.__dbg.P.pitch = b.pitch; }, looking);
   console.log('--- coming back to the page');
   await page.evaluate(() => { window.__dbg.input.keys.add('KeyW'); window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
   check('a key held when the page was left is let go when the browser brings the page back', await page.evaluate(() => window.__dbg.input.keys.size === 0));

@@ -13,7 +13,7 @@ const net = wwwadVisitors({
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),
   chatOptions: {
     buttonClass: 'chip',
-    onOpen() { input.keys.clear(); if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); },      // typing is not swimming
+    onOpen() { input.keys.clear(); },      // typing is not swimming
     onClose(byUser) { if (byUser) canvas.focus({ preventScroll: true }); },
   },
 });

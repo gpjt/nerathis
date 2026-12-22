@@ -19,7 +19,7 @@ const PLACES = [['The Round', 0, 6, 30, 0], ['Temple', 0, 6, -22, 0], ['Theatre'
 // the other end of each portal asks for its one by name.
 const OFF_MENU = ['Interstice door', 'Palazzo door', 'Hainmoor door'];
 const P = { x: 0, y: 6, z: 30, yaw: 0, pitch: 0, vx: 0, vy: 0, vz: 0, afloat: false };                         // yaw and pitch in radians: yaw 0 looks north (-Z), positive turns left; pitch up is positive
-const input = { keys: new Set(), stick: { id: -1, ox: 0, oy: 0, x: 0, y: 0 }, look: { id: -1, x: 0, y: 0, mouse: false, travel: 0 }, drive: null };      // drive: a test's stand-in for the keys, { forward, turn, hurry }
+const input = { keys: new Set(), stick: { id: -1, ox: 0, oy: 0, x: 0, y: 0 }, look: { id: -1, x: 0, y: 0 }, drive: null };      // drive: a test's stand-in for the keys, { forward, turn, hurry }
 
 function placeAt(x, y, z, yawDeg = 0, pitchDeg = 0) { Object.assign(P, { x, y, z, yaw: yawDeg * RAD, pitch: pitchDeg * RAD, vx: 0, vy: 0, vz: 0, afloat: false }); eyeFollows(); }
 function eyeFollows() { camera.position.set(P.x, P.y, P.z); camera.rotation.set(P.pitch, P.yaw, 0); }
@@ -121,21 +121,19 @@ function bindSwim() {
   for (const type of ['touchstart', 'touchmove']) view.addEventListener(type, (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
   view.addEventListener('pointerdown', (e) => {
     view.focus({ preventScroll: true }); hideHint();
-    if (e.pointerType === 'mouse') { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; look.mouse = true; look.travel = 0; }
+    if (e.pointerType === 'mouse') { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; }
     else if (e.clientX < innerWidth * 0.45 && stick.id < 0) {            // a thumb on the left half: the stick appears under it
       stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.x = stick.y = 0;
       joy.style.left = e.clientX + 'px'; joy.style.top = e.clientY + 'px'; joy.classList.add('on'); knob.style.transform = 'translate(-50%,-50%)';
-    } else if (look.id < 0) { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; look.mouse = false; }
+    } else if (look.id < 0) { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; }
     try { view.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
     e.preventDefault();
   });
   view.addEventListener('pointermove', (e) => {
-    if (document.pointerLockElement === view) { turn(e.movementX, e.movementY, 0.0021); return; }
     if (e.pointerId === stick.id) {
       let dx = (e.clientX - stick.ox) / 50, dy = (e.clientY - stick.oy) / 50; const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
       stick.x = dx; stick.y = dy; knob.style.transform = `translate(calc(-50% + ${dx * 34}px), calc(-50% + ${dy * 34}px))`;
     } else if (e.pointerId === look.id) {
-      look.travel += Math.abs(e.clientX - look.x) + Math.abs(e.clientY - look.y);
       turn(e.clientX - look.x, e.clientY - look.y, e.pointerType === 'mouse' ? 0.0032 : 0.0046); look.x = e.clientX; look.y = e.clientY;
     }
   });
@@ -144,13 +142,11 @@ function bindSwim() {
     if (e.pointerId === look.id) look.id = -1;
   };
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
-  view.addEventListener('click', () => {                 // a plain mouse click (not the end of a drag) holds the pointer for free looking; Esc lets go
-    if (!look.mouse || look.travel > 6 || TEST || !view.requestPointerLock || document.pointerLockElement === view) return;
-    const held = view.requestPointerLock(); if (held && held.catch) held.catch(() => {});
-  });
+  // The mouse looks around while a button is held, and never otherwise: the view does not take hold of the pointer on a click
+  // (the browser's pointer lock). It did until 22 December 2026, and was only ever set off by accident.
   view.addEventListener('contextmenu', (e) => e.preventDefault());
   $('hint').textContent = TOUCH ? 'Left thumb: push up to swim, sideways to turn. Right thumb: look. You swim where you look.'
-    : 'W and S (or the arrow keys) swim forward and back, A and D turn, drag to look (or click to hold the view), Shift to hurry. You swim where you look.';
+    : 'W and S (or the arrow keys) swim forward and back, A and D turn, drag to look, Shift to hurry. You swim where you look.';
   $('fsBtn').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) { const r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } });
   if (!document.documentElement.requestFullscreen) $('fsBtn').hidden = true;
   // The button's picture is of what pressing it does: arrows outward, or inward once the page fills the screen.
