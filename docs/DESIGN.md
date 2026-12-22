@@ -125,11 +125,28 @@ has been checked in headless Chromium only.
 - **The pictures in the portals are image files**, rendered from the
   other sites' scenes, because code here cannot draw another site's
   scene: `portal-interstice.jpg` (51 kB), `portal-palazzo.jpg` (39 kB)
-  and `portal-hainmoor.jpg` (9 kB). When one of those places changes
+  and `portal-hainmoor.jpg` (18 kB). When one of those places changes
   its look, the picture is remade in that site's repository and
   copied here again; "The portals, changed on 18 December 2026" has
-  the commands for the first two, and the moor's is the picture the
-  palace used to show of it.
+  the commands for the first two. **The moor's was remade on 22
+  December 2026**, the moor having been made again from 20 December
+  (a ring of stones in fog that parts and shuts, drawn as a
+  watercolour; its own notes say that each site showing it through
+  a door needs its picture remade). Rendered in a copy of
+  `gpjt/hainmoor` at its commit `ed5df1a` (a copy, so as to leave
+  nothing behind in a repository another session keeps):
+
+  ```
+  npm run shot -- '{"w":328,"h":400,"shots":[{"out":"shots/portal_view.jpg","ui":0,"walk":[0.4,11.5],"yaw":352,"pitch":6,"part":0,"clock":1205,"t":4}]}'
+  ```
+
+  and its `shots/portal_view.jpg` copied over
+  `static/pictures/portal-hainmoor.jpg` here. It is from "The ring"
+  there, looking at the two tall stones with the fog shut, which is
+  how the moor mostly is. Looked at in the Well
+  (`shots/portal_moor_with.png`): two stones in fog over green, at
+  the bottom. Until then it was the picture the palace used to show
+  of the first moor, a henge with lintels.
 - **They are files beside the page, since 17 December 2026**
   (decision 30 in `world-wide-wad`'s design note; `wwwad-core`'s
   `docs/STATIC.md` is the account of such files), in
