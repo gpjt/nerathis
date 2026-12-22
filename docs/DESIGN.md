@@ -483,7 +483,8 @@ mouse go, on leaving by a portal and on opening the chat, came out.
 around, and neither a drag nor a click takes the mouse. (The page
 never asked for it under test, so the second would have passed
 before: what shows the change is that the code is gone.) The whole
-suite passes. No pin moved. Not yet deployed.
+suite passes. No pin moved. Deployed by Giles on 22 December 2026,
+who looked at it there and found it right.
 
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
