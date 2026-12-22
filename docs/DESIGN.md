@@ -146,7 +146,8 @@ has been checked in headless Chromium only.
   how the moor mostly is. Looked at in the Well
   (`shots/portal_moor_with.png`): two stones in fog over green, at
   the bottom. Until then it was the picture the palace used to show
-  of the first moor, a henge with lintels.
+  of the first moor, a henge with lintels. Deployed by Giles on 22
+  December 2026, who looked at the Well there: "they look great".
 - **They are files beside the page, since 17 December 2026**
   (decision 30 in `world-wide-wad`'s design note; `wwwad-core`'s
   `docs/STATIC.md` is the account of such files), in
