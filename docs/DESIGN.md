@@ -452,6 +452,24 @@ background sound for the place, and the reverb looked at again once
 it is there (Giles, that day). The two voice files are to be made
 something sites share, which is `world-wide-wad`'s milestone 8.
 
+**Moved to wwwad-core `2d7a06a`** (22 December 2026), by the site
+template's entry for a copy that already has voice ("22 December
+2026, later: the owner's mix" in its `CHANGES.md`). In that core a
+site can say how loud its own sound and people's voices are for a
+visitor who has touched nothing (`mix`, given to `wwwadSound`;
+core's `docs/VOICE.md`, "How loud to make it: the mix"). Nerathis
+gives none: it has no sound of its own yet, and its `tune` in
+`src/90-main.js` stays as written. **When the background sound
+comes**, that is where its loudness beside voices is to be said:
+Giles sets the two sliders by ear, and what "Copy settings as JSON"
+copies goes in whole, as `mix` and as `tune`. Nothing in `src/`
+changed. The whole suite passes on the new pin with no test
+changed, the place's own voice test included, which checks what the
+menu copies. The phone's menu was looked at
+(`shots/sound_phone_menu.jpg`): it opens under the buttons and
+clear of the name, and lies over the swimming hint while it is
+open, as it did.
+
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
 that runs the other three, with a folder and a service of its own,

@@ -50,6 +50,13 @@ were. Worth a look after: the five buttons at the top right, the
 sound menu, and a voice from one side. Giles deployed it on 22
 December 2026.
 
+**Moved to `wwwad-core` `2d7a06a`** (22 December 2026, later;
+`docs/DESIGN.md`, "Still to do, in order"). It goes out by
+"Updating", the whole of it, since `package.json` changes. Only the
+page's shared code is different, and nothing a visitor meets is
+meant to change: voices are as loud as they were, the slider reads
+as it did, and what a browser remembered is kept. Not yet deployed.
+
 ## What it is
 
 | | |
