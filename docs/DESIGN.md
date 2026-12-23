@@ -504,6 +504,18 @@ before: what shows the change is that the code is gone.) The whole
 suite passes. No pin moved. Deployed by Giles on 22 December 2026,
 who looked at it there and found it right.
 
+**Moved to wwwad-core `39b4d7e` for a fault in voice** (23 December
+2026): someone who turned their microphone off and on again was not
+heard again by anyone who had heard them before, until some
+twenty-two minutes after they first turned it on. Found on 23
+December 2026 by a new test in core, of four people speaking at
+once, and cured there in one line of the shared voice code
+(core's `client/wwwad-voice.js`, `play()`). Nothing in `src/`
+changed, and nothing but that is different for a visitor. The whole
+suite passes on the new pin with no test changed. No test here has
+a microphone turned off and on with a listener by: that is core's,
+where the fault was seen and then seen gone. Not yet deployed.
+
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
 that runs the other three, with a folder and a service of its own,
