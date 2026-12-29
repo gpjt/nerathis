@@ -114,6 +114,16 @@ const SITE = site();
   await page.mouse.click(450, 300); await page.waitForTimeout(500);
   check('and neither a drag nor a plain click takes hold of the mouse (pointer lock)', await page.evaluate(() => document.pointerLockElement === null));
   await page.evaluate((b) => { window.__dbg.P.yaw = b.yaw; window.__dbg.P.pitch = b.pitch; }, looking);
+  // The arrow keys look, all four; W and S swim. (Up and down swam until 29 December 2026.)
+  const asked = (code) => page.evaluate((c) => { const d = window.__dbg; d.input.keys.clear(); d.input.keys.add(c); const w = d.wanted(); d.input.keys.clear(); return [w.forward, w.turn, w.tilt]; }, code);
+  const arrows = { up: await asked('ArrowUp'), down: await asked('ArrowDown'), left: await asked('ArrowLeft'), right: await asked('ArrowRight'), w: await asked('KeyW') };
+  check('the arrow keys look, up and down and round, and do not swim; W swims', JSON.stringify(arrows) === JSON.stringify({ up: [0, 0, 1], down: [0, 0, -1], left: [0, 1, 0], right: [0, -1, 0], w: [1, 0, 0] }), arrows);
+  r = await swim(0.5, { tilt: 1 }, { at: [-40, 6, 40], yaw: 0, pitch: 0 });
+  const up = await page.evaluate(() => window.__dbg.P.pitch);
+  await swim(10, { tilt: 1 }); const most = await page.evaluate(() => window.__dbg.P.pitch);
+  await swim(10, { tilt: -1 }); const least = await page.evaluate(() => window.__dbg.P.pitch);
+  check('held, the up arrow tips the view up, no further than a drag may, and the down arrow down', up > 0.4 && up < 0.8 && Math.abs(most - 1.45) < 0.01 && Math.abs(least + 1.45) < 0.01, [up, most, least]);
+  await page.evaluate((b) => { window.__dbg.P.yaw = b.yaw; window.__dbg.P.pitch = b.pitch; }, looking);
   console.log('--- coming back to the page');
   await page.evaluate(() => { window.__dbg.input.keys.add('KeyW'); window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
   check('a key held when the page was left is let go when the browser brings the page back', await page.evaluate(() => window.__dbg.input.keys.size === 0));

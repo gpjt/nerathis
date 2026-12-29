@@ -504,6 +504,19 @@ before: what shows the change is that the code is gone.) The whole
 suite passes. No pin moved. Deployed by Giles on 22 December 2026,
 who looked at it there and found it right.
 
+**The arrow keys look, all four** (29 December 2026, agreed by Giles
+when a visitor to a walking site asked for it there). W and S swim
+forward and back, A and D turn, and the arrows look: left and right
+turn as A and D do, up and down tip the view, no further than a
+drag may. Until then up and down swam, as W and S do. Since a
+swimmer goes where they look, this is also the first way to rise
+and sink by the keyboard alone. The walking library changed the
+same day; this is the site's own code again, in `src/60-swim.js`.
+The hint says "arrows or drag to look". `test/swim.cjs` gained two
+checks: what each arrow asks for, and that up and down tip the view
+and stop where a drag stops. The pin of core moved the same day,
+for other reasons (below).
+
 **Moved to wwwad-core `39b4d7e` for a fault in voice** (23 December
 2026): someone who turned their microphone off and on again was not
 heard again by anyone who had heard them before, until some
@@ -516,6 +529,17 @@ suite passes on the new pin with no test changed. No test here has
 a microphone turned off and on with a listener by: that is core's,
 where the fault was seen and then seen gone. Deployed by Giles on 23
 December 2026, who checked it there and found it working.
+
+**Moved to wwwad-core `081245f`, the newest** (29 December 2026,
+with the arrow keys above): all that core gained since the 23rd,
+which is what a wall may do to a voice and avatars of a visitor's
+own. **Nerathis uses neither**: its place file does not say
+`"avatars": true`, so nobody is offered one and the server takes
+none, and it gives the voice code no walls. Giles: only the palace
+has avatars for now. For a visitor, besides the keys: in the box
+for joining in, a tick for showing their position and "Cancel"
+where it said "Not now". The whole suite passes on the new pin.
+Not yet deployed.
 
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM

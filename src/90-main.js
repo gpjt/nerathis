@@ -94,7 +94,7 @@ async function main() {
 function installDebug() {                                  // hooks for the headless tests; never set on the published page
   const at = () => ({ at: [+P.x.toFixed(2), +P.y.toFixed(2), +P.z.toFixed(2)], yaw: +(P.yaw / RAD).toFixed(1), pitch: +(P.pitch / RAD).toFixed(1), vy: +P.vy.toFixed(2), afloat: P.afloat, where: P.y < SURF ? 'under' : 'over' });
   window.__dbg = {
-    P, PLACES, PORTALS, portalWays, goTo, SURF, EDGE, THREE, scene, camera, renderer, net, input, seabedHeight, groundAt, boxes, posts, at,
+    P, PLACES, PORTALS, portalWays, goTo, SURF, EDGE, THREE, scene, camera, renderer, net, input, wanted, seabedHeight, groundAt, boxes, posts, at,
     get voice() { return voice; }, get sound() { return sound; },
     right: () => { voiceRight.set(1, 0, 0).applyQuaternion(camera.quaternion); return [voiceRight.x, voiceRight.y, voiceRight.z]; },       // the view's right-hand side, for the voice test
     loaded: () => Promise.all(arriving),                                             // settles when every picture has come or been given up, and says which came
@@ -112,10 +112,10 @@ function installDebug() {                                  // hooks for the head
       renderer.render(scene, camera);
       const r = renderer.info.render; return { calls: r.calls, tris: r.triangles };
     },
-    // Swim for some seconds as if the keys were held, in fixed steps, and say where that ends: { forward, turn, hurry }.
+    // Swim for some seconds as if the keys were held, in fixed steps, and say where that ends: { forward, turn, hurry, tilt }.
     swim(seconds, drive, from) {
       mode = 'swim'; if (from) placeAt(from.at[0], from.at[1], from.at[2], from.yaw || 0, from.pitch || 0);
-      input.drive = Object.assign({ forward: 0, turn: 0, hurry: false }, drive);
+      input.drive = Object.assign({ forward: 0, turn: 0, hurry: false, tilt: 0 }, drive);
       let top = P.y; for (let t = 0; t < seconds; t += 1 / 60) { swimStep(1 / 60); portalFrame(); top = Math.max(top, P.y); }
       input.drive = null;
       return Object.assign(at(), { top: +top.toFixed(2) });

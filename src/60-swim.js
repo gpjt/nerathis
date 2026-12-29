@@ -9,7 +9,7 @@
 // the other sites share. Positions are the middle of the body.
 // ===========================================================================
 
-const SWIM = { cruise: 3.4, hurry: 7.2, back: 1.8, turn: 1.9, radius: 0.5, float: 0.22, gravity: 9.8, step: 0.65 };       // metres a second, radians a second, metres
+const SWIM = { cruise: 3.4, hurry: 7.2, back: 1.8, turn: 1.9, tilt: 1.2, radius: 0.5, float: 0.22, gravity: 9.8, step: 0.65 };       // metres a second, radians a second, metres
 // The city's places: name, x, y, z, heading in degrees (0 = north, 90 = west), and optionally how far up one looks there. The last three are where a visitor
 // from each of the other sites arrives, by the portal that leads back. The same list is in place.json, which the server reads;
 // a test checks that the two agree.
@@ -25,15 +25,18 @@ function placeAt(x, y, z, yawDeg = 0, pitchDeg = 0) { Object.assign(P, { x, y, z
 function eyeFollows() { camera.position.set(P.x, P.y, P.z); camera.rotation.set(P.pitch, P.yaw, 0); }
 function turn(dx, dy, k) { P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k, -1.45, 1.45); }
 
-// What the keys, the stick or a test are asking for: forward in -1..1, turn in -1..1 (left is positive), and whether to hurry.
+// What the keys, the stick or a test are asking for: forward in -1..1, turn in -1..1 (left is positive), tilt in -1..1 (looking
+// up is positive), and whether to hurry. The arrow keys look, all four, and W and S swim: up and down swam until 29 December
+// 2026, when a visitor to a walking site asked that the arrows look and Giles agreed, for this place too.
 function wanted() {
   if (input.drive) return input.drive;
   const k = input.keys, s = input.stick;
-  let forward = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0);
+  let forward = (k.has('KeyW') ? 1 : 0) - (k.has('KeyS') ? 1 : 0);
+  const tilt = (k.has('ArrowUp') ? 1 : 0) - (k.has('ArrowDown') ? 1 : 0);
   let turnBy = (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0) - (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0);
   let hurry = k.has('ShiftLeft') || k.has('ShiftRight');
   if (s.id >= 0) { forward = -s.y; turnBy = -s.x * Math.abs(s.x); hurry = Math.hypot(s.x, s.y) > 0.92; }      // pushing the stick to its rim hurries
-  return { forward, turn: turnBy, hurry };
+  return { forward, turn: turnBy, hurry, tilt };
 }
 
 const GIRTH = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [Math.sin(i * PI / 4), Math.cos(i * PI / 4)]);
@@ -77,6 +80,7 @@ function resolve(fromX, fromZ) {
 function swimStep(dt) {
   const w = wanted();
   P.yaw += w.turn * SWIM.turn * dt;
+  if (w.tilt) P.pitch = clamp(P.pitch + w.tilt * SWIM.tilt * dt, -1.45, 1.45);       // no further than a drag may look
   const inWater = P.y < SURF;
   const speed = w.forward > 0 ? (w.hurry ? SWIM.hurry : SWIM.cruise) * w.forward : SWIM.back * w.forward;
   const cp = Math.cos(P.pitch), fx = -Math.sin(P.yaw) * cp, fy = Math.sin(P.pitch), fz = -Math.cos(P.yaw) * cp;
@@ -146,7 +150,7 @@ function bindSwim() {
   // (the browser's pointer lock). It did until 22 December 2026, and was only ever set off by accident.
   view.addEventListener('contextmenu', (e) => e.preventDefault());
   $('hint').textContent = TOUCH ? 'Left thumb: push up to swim, sideways to turn. Right thumb: look. You swim where you look.'
-    : 'W and S (or the arrow keys) swim forward and back, A and D turn, drag to look, Shift to hurry. You swim where you look.';
+    : 'W and S swim forward and back, A and D turn, arrows or drag to look, Shift to hurry. You swim where you look.';
   $('fsBtn').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) { const r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } });
   if (!document.documentElement.requestFullscreen) $('fsBtn').hidden = true;
   // The button's picture is of what pressing it does: arrows outward, or inward once the page fills the screen.

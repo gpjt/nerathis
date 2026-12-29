@@ -73,6 +73,15 @@ Worth trying after, with a second person: turn the microphone off
 and on, and be heard again. Deployed by Giles on 23 December 2026,
 who checked it and found it working.
 
+**The arrow keys look; moved to `wwwad-core` `081245f`** (29
+December 2026; `docs/DESIGN.md`, "The arrow keys look, all four").
+It goes out by "Updating", the whole of it, with the restart: the
+server's code is newer too, and the server and the page go
+together. No avatars here: the place file does not ask for them.
+Worth a look after, on a desktop: W and S swim, A and D turn, the
+arrows look (up and down tip the view), and the hint says so; and
+voice with a second person, as before. Not yet deployed.
+
 ## What it is
 
 | | |
