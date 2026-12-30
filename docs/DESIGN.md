@@ -539,7 +539,8 @@ none, and it gives the voice code no walls. Giles: only the palace
 has avatars for now. For a visitor, besides the keys: in the box
 for joining in, a tick for showing their position and "Cancel"
 where it said "Not now". The whole suite passes on the new pin.
-Not yet deployed.
+Deployed by Giles, who reported on 30 December 2026 that he had
+tried it there, the arrow keys with it, and found all of it right.
 
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
