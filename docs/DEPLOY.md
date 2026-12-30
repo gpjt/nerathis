@@ -93,6 +93,44 @@ colour, press Change, and go on talking; the other should hear you
 again within a second or two, with nothing pressed. Deployed by
 Giles on 30 December 2026 and tried: right.
 
+**Moved to `wwwad-core` `55b4e5f`: the site may be opened to everyone**
+(30 December 2026; `docs/DESIGN.md`, "Moved to wwwad-core
+`55b4e5f`"). It goes out by "Updating", the whole of it, with the
+restart, and comes up as it was: friends only. Opening it is a
+change to the settings, made
+**after** the update and not before, since the older server does not
+start with the new line. Once for the machine, an empty list of those
+kept out:
+
+```
+sudo touch /etc/wwwad/blocked.txt && sudo chown root:wwwad /etc/wwwad/blocked.txt && sudo chmod 640 /etc/wwwad/blocked.txt
+```
+
+Then for this site, the one line of its settings changed, and a
+restart:
+
+```
+sudo sed -i 's|^WWWAD_ALLOWED_EMAILS=.*|WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt|' /etc/wwwad/nerathis.env && sudo systemctl restart nerathis
+```
+
+To see that it took (this prints the name of a file and nobody's
+address):
+
+```
+sudo journalctl -u nerathis -n 30 --no-pager | grep "may join in"
+```
+
+It should say that anyone with a Google account may join in, but for
+those listed in `/etc/wwwad/blocked.txt`. To go back to friends only:
+
+```
+sudo sed -i 's|^WWWAD_BLOCKED_EMAILS=.*|WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt|' /etc/wwwad/nerathis.env && sudo systemctl restart nerathis
+```
+
+Keeping someone out, and finding the address behind a name, is in
+core's `docs/SIGN-IN-SETUP.md`, "Keeping someone out of an open
+site". Not yet deployed.
+
 ## What it is
 
 | | |
@@ -150,6 +188,12 @@ once").
    core's `docs/SIGN-IN-SETUP.md`. The last tells the site's server to
    leave the portals' pictures to nginx (step 4, and "The portals'
    pictures" below). The file is never put in a repository.
+
+   **Once the site is open to everyone** (30 December 2026, the entry
+   near the top of this file), the sixth line is
+   `WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt` instead: a list of
+   the addresses kept out, where the other was a list of those let
+   in. A site has one or the other.
 
    ```
    sudo chown root:wwwad /etc/wwwad/nerathis.env

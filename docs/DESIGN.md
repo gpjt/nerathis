@@ -556,6 +556,20 @@ in `src/` changed, and the whole suite passes on the new pin.
 Deployed by Giles on 30 December 2026, who tried it and found it
 right.
 
+**Moved to wwwad-core `55b4e5f`: the site may be opened to
+everyone** (30 December 2026). Giles means to write about the
+project in public, so a list of friends will no longer do: core
+lets a site keep a list of those kept out in its place, with
+anyone else who signs in with Google let in (decision 21's
+addendum in `world-wide-wad`'s design note). Which list a site
+has is a line of its settings on the machine, so nothing here
+says: `docs/DEPLOY.md` has the two commands, to be run after the
+update. For a visitor the one difference before then is the
+wording when an account is turned away. The server's log now has
+the address beside the name on each arrival. Nothing in `src/`
+changed, and the whole suite passes on the new pin with no test
+changed. Not yet deployed.
+
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
 that runs the other three, with a folder and a service of its own,
