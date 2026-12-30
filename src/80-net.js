@@ -11,6 +11,7 @@ const net = wwwadVisitors({
   draw: (list) => drawVisitors(list),
   headHeight: DOLPHIN.name,
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),
+  privacy: 'https://wwwad.gpjt.dev/privacy.html',          // what these sites keep, log and send: a "Privacy" link beside the button that signs in
   chatOptions: {
     buttonClass: 'chip',
     onOpen() { input.keys.clear(); },      // typing is not swimming
