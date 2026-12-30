@@ -90,8 +90,8 @@ to `wwwad-core` `6f94661`** (30 December 2026; `docs/DESIGN.md`,
 whole of it, with the restart. Worth trying after, with a second
 person: with the microphone on, open You, change the name or the
 colour, press Change, and go on talking; the other should hear you
-again within a second or two, with nothing pressed. Not yet
-deployed.
+again within a second or two, with nothing pressed. Deployed by
+Giles on 30 December 2026 and tried: right.
 
 ## What it is
 

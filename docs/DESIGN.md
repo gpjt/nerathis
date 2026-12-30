@@ -552,8 +552,9 @@ figure its visitor wears, so that their view can be put at its
 eyes; **Nerathis does not use that**, taking no avatars. Where a
 swimmer sees from (the middle of a dolphin, a metre behind its
 eyes) is a question of its own, still to be put to Giles. Nothing
-in `src/` changed, and the whole suite passes on the new pin. Not
-yet deployed.
+in `src/` changed, and the whole suite passes on the new pin.
+Deployed by Giles on 30 December 2026, who tried it and found it
+right.
 
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
