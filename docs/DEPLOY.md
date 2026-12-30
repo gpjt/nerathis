@@ -84,6 +84,15 @@ voice with a second person, as before. Deployed by Giles, who
 reported on 30 December 2026 that he had tried it and found all of
 it right.
 
+**The microphone stays on across a change of name or colour; moved
+to `wwwad-core` `6f94661`** (30 December 2026; `docs/DESIGN.md`,
+"Moved to wwwad-core `6f94661`"). It goes out by "Updating", the
+whole of it, with the restart. Worth trying after, with a second
+person: with the microphone on, open You, change the name or the
+colour, press Change, and go on talking; the other should hear you
+again within a second or two, with nothing pressed. Not yet
+deployed.
+
 ## What it is
 
 | | |

@@ -542,6 +542,19 @@ where it said "Not now". The whole suite passes on the new pin.
 Deployed by Giles, who reported on 30 December 2026 that he had
 tried it there, the arrow keys with it, and found all of it right.
 
+**Moved to wwwad-core `6f94661`: the microphone stays on across a
+change of name or colour** (30 December 2026). Found by Giles in a
+long talk by voice on the 29th: changing what he was seen as turned
+his microphone off, and it had to be turned on again. Core now
+keeps it open across a change the visitor has just made themselves,
+for eight seconds at the most. The same core can tell a site what
+figure its visitor wears, so that their view can be put at its
+eyes; **Nerathis does not use that**, taking no avatars. Where a
+swimmer sees from (the middle of a dolphin, a metre behind its
+eyes) is a question of its own, still to be put to Giles. Nothing
+in `src/` changed, and the whole suite passes on the new pin. Not
+yet deployed.
+
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
 that runs the other three, with a folder and a service of its own,
