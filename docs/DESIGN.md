@@ -599,6 +599,34 @@ nothing else from anywhere. Deployed by
 Giles on 31 December 2026 and tried on a desktop and a phone:
 right.
 
+**On an iPhone the stick showed and nobody swam** (31 December
+2026). Two friends of Giles's, each on an iPhone, could look
+around with the right thumb and could not swim with the left;
+he saw it on one of the phones himself: the stick came up under
+the thumb and moving it did nothing. **The cause, read in the
+source**: `src/60-swim.js` kept the browser's number for the
+touch that holds the stick, with -1 for none, and asked "is
+anyone holding it?" by whether that number was at least zero. A
+browser may number a touch as it likes. **Not checked on an
+iPhone, and only plausible until one tries the cure**: that an
+iPhone's numbers are large and some below zero, which is what
+people who have met this elsewhere report, and no statement by
+its makers was found. It fits everything seen: the stick is
+drawn on the press, whatever the number; looking never asked
+that question; and the walking sites, whose library moves by
+the stick's position without asking it, work on the same
+phones. **Shown by a test**: a touch numbered below zero, made
+up in headless Chromium, shows the stick and does not swim in
+the page as it was, and swims in the page as it is. The cure:
+no touch is `null`, and a number is only ever compared with
+another. `test/swim.cjs` gained two checks, of that and of a
+second thumb on the left not taking the stick from the first
+(it did, for the same reason). The whole suite passes. These
+notes record no earlier trial of this place on an iPhone.
+The walking library has the same two comparisons where a thumb
+comes down, and there they cost less: a second thumb on one
+side takes over from the first. To be put right there too.
+
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
 that runs the other three, with a folder and a service of its own,

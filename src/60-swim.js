@@ -19,7 +19,7 @@ const PLACES = [['The Round', 0, 6, 30, 0], ['Temple', 0, 6, -22, 0], ['Theatre'
 // the other end of each portal asks for its one by name.
 const OFF_MENU = ['Interstice door', 'Palazzo door', 'Hainmoor door'];
 const P = { x: 0, y: 6, z: 30, yaw: 0, pitch: 0, vx: 0, vy: 0, vz: 0, afloat: false };                         // yaw and pitch in radians: yaw 0 looks north (-Z), positive turns left; pitch up is positive
-const input = { keys: new Set(), stick: { id: -1, ox: 0, oy: 0, x: 0, y: 0 }, look: { id: -1, x: 0, y: 0 }, drive: null };      // drive: a test's stand-in for the keys, { forward, turn, hurry }
+const input = { keys: new Set(), stick: { id: null, ox: 0, oy: 0, x: 0, y: 0 }, look: { id: null, x: 0, y: 0 }, drive: null };      // drive: a test's stand-in for the keys, { forward, turn, hurry }
 
 function placeAt(x, y, z, yawDeg = 0, pitchDeg = 0) { Object.assign(P, { x, y, z, yaw: yawDeg * RAD, pitch: pitchDeg * RAD, vx: 0, vy: 0, vz: 0, afloat: false }); eyeFollows(); }
 function eyeFollows() { camera.position.set(P.x, P.y, P.z); camera.rotation.set(P.pitch, P.yaw, 0); }
@@ -35,7 +35,7 @@ function wanted() {
   const tilt = (k.has('ArrowUp') ? 1 : 0) - (k.has('ArrowDown') ? 1 : 0);
   let turnBy = (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0) - (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0);
   let hurry = k.has('ShiftLeft') || k.has('ShiftRight');
-  if (s.id >= 0) { forward = -s.y; turnBy = -s.x * Math.abs(s.x); hurry = Math.hypot(s.x, s.y) > 0.92; }      // pushing the stick to its rim hurries
+  if (s.id !== null) { forward = -s.y; turnBy = -s.x * Math.abs(s.x); hurry = Math.hypot(s.x, s.y) > 0.92; }      // pushing the stick to its rim hurries
   return { forward, turn: turnBy, hurry, tilt };
 }
 
@@ -118,18 +118,21 @@ function bindSwim() {
   addEventListener('keyup', (e) => k.delete(e.code));
   // Let go of everything held when the page is left, and again when the browser brings it back. Going through a portal with W down,
   // the key is let up on another page; the Back button can then restore this one as it was, still swimming forward.
-  const letGo = () => { k.clear(); stick.id = -1; stick.x = stick.y = 0; look.id = -1; joy.classList.remove('on'); };
+  const letGo = () => { k.clear(); stick.id = null; stick.x = stick.y = 0; look.id = null; joy.classList.remove('on'); };
   for (const type of ['blur', 'pagehide', 'pageshow']) addEventListener(type, letGo);
   // A drag on the view is ours, never the browser's: on an iPhone a downward drag is otherwise taken as a gesture of its own
   // (learnt on the walking sites). touch-action and preventDefault on pointerdown do not stop that there; refusing the touch events does.
   for (const type of ['touchstart', 'touchmove']) view.addEventListener(type, (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+  // Which touch holds the stick and which looks: each `id` is the browser's number for that touch, or null for none. The number
+  // says nothing but which touch it is. An iPhone's are large and some are below zero, and until 31 December 2026 a number
+  // below zero was read here as no touch at all: the stick showed under the thumb and nobody swam.
   view.addEventListener('pointerdown', (e) => {
     view.focus({ preventScroll: true }); hideHint();
     if (e.pointerType === 'mouse') { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; }
-    else if (e.clientX < innerWidth * 0.45 && stick.id < 0) {            // a thumb on the left half: the stick appears under it
+    else if (e.clientX < innerWidth * 0.45 && stick.id === null) {            // a thumb on the left half: the stick appears under it
       stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.x = stick.y = 0;
       joy.style.left = e.clientX + 'px'; joy.style.top = e.clientY + 'px'; joy.classList.add('on'); knob.style.transform = 'translate(-50%,-50%)';
-    } else if (look.id < 0) { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; }
+    } else if (look.id === null) { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; }
     try { view.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
     e.preventDefault();
   });
@@ -142,8 +145,8 @@ function bindSwim() {
     }
   });
   const up = (e) => {
-    if (e.pointerId === stick.id) { stick.id = -1; stick.x = stick.y = 0; joy.classList.remove('on'); }
-    if (e.pointerId === look.id) look.id = -1;
+    if (e.pointerId === stick.id) { stick.id = null; stick.x = stick.y = 0; joy.classList.remove('on'); }
+    if (e.pointerId === look.id) look.id = null;
   };
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
   // The mouse looks around while a button is held, and never otherwise: the view does not take hold of the pointer on a click

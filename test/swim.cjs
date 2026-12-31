@@ -184,6 +184,23 @@ const SITE = site();
   await phone.page.waitForFunction((z) => window.__dbg.P.z < z - 1.5, before.at[2], { timeout: 60000 });
   check('phone: pushing the stick up swims forward', true);
   check('phone: and the stick shows under the thumb', await phone.page.evaluate(() => document.getElementById('joy').classList.contains('on')));
+  // A touch may be numbered below zero: an iPhone's are large numbers, some of them negative. Two visitors' iPhones showed the
+  // stick and did not swim (31 December 2026), since a number below zero was read as no thumb at all.
+  const rest = await phone.page.evaluate(async () => {
+    const view = document.getElementById('view'), ev = (type, id, x, y) => view.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, cancelable: true }));
+    ev('pointerup', 7, 80, 560);
+    await new Promise((done) => setTimeout(done, 4000));                // the glide dies away
+    const z = window.__dbg.P.z;
+    ev('pointerdown', -1073741822, 80, 600); ev('pointermove', -1073741822, 80, 560);
+    return z;
+  });
+  const swam = await phone.page.waitForFunction((z) => window.__dbg.P.z < z - 1.5, rest, { timeout: 15000 }).then(() => true, () => false);
+  check('phone: a thumb whose number is below zero swims too', swam, await phone.page.evaluate(() => window.__dbg.P.z));
+  check('phone: and a second thumb on the left does not take the stick from it', await phone.page.evaluate(() => {
+    const view = document.getElementById('view'), joy = document.getElementById('joy'), was = joy.style.left;
+    view.dispatchEvent(new PointerEvent('pointerdown', { pointerId: -5, pointerType: 'touch', clientX: 120, clientY: 500, bubbles: true, cancelable: true }));
+    return joy.style.left === was;
+  }));
   check('phone: no errors or warnings', phone.errs.length === 0, phone.errs);
 
   await browser.close();
