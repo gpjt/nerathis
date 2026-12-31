@@ -595,7 +595,9 @@ suite passes with no test changed. **That page says what this site
 keeps, logs and sends: a change here to any of it is a change
 there** (core's `docs/PRIVACY.md` has the shared part). This
 site's own share of it: it fetches three.js from jsDelivr, and
-nothing else from anywhere. Not yet deployed.
+nothing else from anywhere. Deployed by
+Giles on 31 December 2026 and tried on a desktop and a phone:
+right.
 
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
