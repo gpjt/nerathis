@@ -147,6 +147,15 @@ and You, and on a phone the four should fit one row. It goes while
 the You panel or the box for typing chat is open. Deployed by Giles
 on 31 December 2026 and tried on a desktop and a phone: right.
 
+**The stick on an iPhone** (31 December 2026; `docs/DESIGN.md`, "On
+an iPhone the stick showed and nobody swam"; `1613b82`). The page
+alone changed, so `git pull` and the build line are enough, with no
+restart ("Updating"). To check it, on an iPhone: load the page
+afresh, push up with the left thumb, and you should swim; drag with
+the right thumb meanwhile and the view should turn without the
+stick letting go. Deployed by Giles that evening and tried by a
+friend of his on her iPhone: fixed.
+
 ## What it is
 
 | | |

@@ -623,6 +623,10 @@ another. `test/swim.cjs` gained two checks, of that and of a
 second thumb on the left not taking the stick from the first
 (it did, for the same reason). The whole suite passes. These
 notes record no earlier trial of this place on an iPhone.
+**Deployed by Giles the same evening, and tried by one of the
+two on her iPhone**: "She confirms that it's fixed." So the
+cure is right on an iPhone; what numbers her phone gives its
+touches was not looked at.
 The walking library has the same two comparisons where a thumb
 comes down, and there they cost less: a second thumb on one
 side takes over from the first. To be put right there too.
