@@ -82,6 +82,7 @@ async function main() {
   placeAt(start[1], start[2], start[3], start[4], start[5] || 0);
   net.arrive(arrival);
   if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, y, z, yaw / RAD, 0); }       // back from signing in: put them where they were
+  if (tour) tourBegin();                                    // the address asked for a tour: its bar, and its first view (78-tour.js)
   window.__boot('ready'); document.body.dataset.ready = '1';
   canvas.focus({ preventScroll: true });
   net.enter();                                              // does nothing unless they have joined in here before, or came through a portal as someone
@@ -96,14 +97,20 @@ function installDebug() {                                  // hooks for the head
   window.__dbg = {
     P, PLACES, PORTALS, portalWays, goTo, SURF, EDGE, THREE, scene, camera, renderer, net, input, wanted, seabedHeight, groundAt, boxes, posts, at,
     get voice() { return voice; }, get sound() { return sound; },
+    get clock() { return clock; }, get zoom() { return camera.zoom; },       // the page's clock, and how near the view is brought: what a stop of a tour sets
     right: () => { voiceRight.set(1, 0, 0).applyQuaternion(camera.quaternion); return [voiceRight.x, voiceRight.y, voiceRight.z]; },       // the view's right-hand side, for the voice test
     loaded: () => Promise.all(arriving),                                             // settles when every picture has come or been given up, and says which came
     portals: () => Object.fromEntries(PORTALS.map((p) => [p.key, p.field.uniforms.uHas.value === 1])),       // which portals are showing their pictures
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, tilt: +(v.tilt || 0).toFixed(2), hidden: !!v.hidden, shown: v.el.style.display !== 'none' })),
     // Put the eye somewhere and draw one frame. { at: [x, y, z], yaw, pitch } swims there; { pos, look } is a free camera. t sets the clock.
+    // { tour: 'city.temple' } is a stop of a tour (78-tour.js), the view the owner is shown by that name; `after` is seconds
+    // later than its time, and `zoom` brings any view nearer.
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
+      if (s.tour) { const stop = tourShot(s.tour); if (!stop) throw new Error('no such stop of a tour: ' + s.tour); s = Object.assign(stop, s); }
+      if (s.after) s.t = (s.t || 0) + s.after;
       if (s.t !== undefined) clock = s.t;
+      camera.zoom = s.zoom || 1; camera.updateProjectionMatrix();       // a view that asks for none is at 1, whatever the one before was
       drained = !!s.drained;
       if (s.at) { mode = 'swim'; placeAt(s.at[0], s.at[1], s.at[2], s.yaw || 0, s.pitch || 0); }
       else if (s.pos) { mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); }

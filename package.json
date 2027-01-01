@@ -8,16 +8,18 @@
     "check": "npm run build && node --check dist/app.mjs",
     "serve": "npm run build && node node_modules/wwwad-core/scripts/serve.cjs --port 8768",
     "shots": "npm run build && node test/shot.cjs",
+    "shot": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs",
     "test:page": "node node_modules/wwwad-core/test/tools/prod.cjs desktop && node node_modules/wwwad-core/test/tools/prod.cjs touch && node node_modules/wwwad-core/test/tools/fail.cjs",
     "test:pictures": "node node_modules/wwwad-core/test/tools/shot.cjs portals.json && node node_modules/wwwad-core/test/tools/shot.cjs portals-without.json",
     "test:swim": "node test/swim.cjs",
     "test:server": "node test/server.cjs",
     "test:voice": "node test/voice.cjs",
-    "test": "npm run check && npm run test:page && npm run test:pictures && npm run test:swim && npm run test:server && npm run test:voice"
+    "test:tour": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs tour.json && node node_modules/wwwad-core/test/tools/shot.cjs tour-phone.json",
+    "test": "npm run check && npm run test:page && npm run test:pictures && npm run test:swim && npm run test:server && npm run test:voice && npm run test:tour"
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#0ff39b763c2de7403f9530f433edf911d8a43fbce4be74aa46270398b0e0d345"
+    "wwwad-core": "github:gpjt/wwwad-core#e7389ac0a51b2d56f4735ac76c57a6a1e9fdc10fd94ee83c8afeef9a88ac5d86"
   },
   "devDependencies": {
     "playwright": "1.65.2"

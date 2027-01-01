@@ -627,6 +627,47 @@ notes record no earlier trial of this place on an iPhone.
 two on her iPhone**: "She confirms that it's fixed." So the
 cure is right on an iPhone; what numbers her phone gives its
 touches was not looked at.
+
+**Tours for Giles to look at** (1 January 2027). Giles would have
+every site's agent answer "give it a go" with links to views of
+the thing, and build it in for good only once he has looked
+(`world-wide-wad`'s design note, "Tours for the owner to look
+at"). Taken from the site template's entries of 31 December 2026
+and 1 January 2027 in its `CHANGES.md`, which are written for a
+place that is walked. `?tour=city` after the page's address opens
+the page alone, with no connection for presence, chat or voice,
+at the first of eight views, with a bar at the foot to step
+through them: where a visitor arrives (`?tour=city.round`), the
+temple square on (`.temple`), the Interstice's door inside it
+(`.interstice`), the theatre (`.theatre`), the Light (`.light`),
+the palace's door inside the Light at the waterline (`.palace`),
+the Well (`.well`) and the moor's door down it (`.moor`).
+**What a swum place changed in the steps**: a stop has a height,
+and always says how far up or down to look, so a row is a name,
+the bar's words, three numbers for where and two for the look;
+nothing is said of floors; the file is `src/78-tour.js`, before
+`80-net.js`, which reads `tour` as the page loads; the bar
+places and shows itself, this page having no class that does it;
+and `npm run shot`, which this site lacked, is added for a
+picture of one's own. Nothing here is sized from the camera's
+field of view, so a stop that brings the view nearer needs
+nothing more (`shots/tour_theatre_near.jpg`). **Found by looking
+at the pictures**: three of a first six stops were wrong, each
+taken from the Places list. The theatre's place is nose to its
+wall, the Light's is at the foot of the tower and was labelled
+as inside it, and a look down from the Well's place shows sand.
+The stops are now the views this site's own picture script has
+long taken, and the temple's is square on so that the door at
+its far end is in the view. `npm run test:tour` passes (16 and 2
+checks): the bar, the stops, the address following the stop with
+the rest of it kept, the page loaded again at a stop and opening
+there, a named shot moving the bar, a nearer view, and at a
+phone's shape a bar that fits. It opens the page at a real
+address, as a link does. All seventeen pictures were looked at.
+Headless Chromium; nobody has opened this tour on a device.
+Moved with it to `wwwad-core` `e7389ac`, whose shot tool the
+tests use. The whole suite passes (exit 0) on that pin with the
+tour in.
 The walking library has the same two comparisons where a thumb
 comes down, and there they cost less: a second thumb on one
 side takes over from the first. To be put right there too.

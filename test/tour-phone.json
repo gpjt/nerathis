@@ -1,0 +1,13 @@
+{"w":390,"h":780,"touch":true,"mobile":true,"address":"?tour=city.temple","tol":0.02,"eval":[
+{"js":"['a link to one stop opens there', [...document.getElementById('tourHere').children].map((e) => e.textContent).join(', '), __dbg.P.x, __dbg.P.y, __dbg.P.z]","expect":["a link to one stop opens there","The temple, 2 of 8",0,6,-22]},
+{"js":"['the bar fits the screen', (() => { const bar = document.getElementById('tour').getBoundingClientRect(); return bar.left >= 0 && bar.right <= innerWidth && bar.bottom <= innerHeight; })(), [...document.querySelectorAll('#tour button, #tour a')].every((b) => b.getBoundingClientRect().height >= 40)]","expect":["the bar fits the screen",true,true]}
+],"shots":[
+{"out":"shots/tour_round_phone.jpg","tour":"city.round","ui":1,"t":3},
+{"out":"shots/tour_temple_phone.jpg","tour":"city.temple","ui":1,"t":3},
+{"out":"shots/tour_interstice_phone.jpg","tour":"city.interstice","ui":1,"t":3},
+{"out":"shots/tour_theatre_phone.jpg","tour":"city.theatre","ui":1,"t":3},
+{"out":"shots/tour_light_phone.jpg","tour":"city.light","ui":1,"t":3},
+{"out":"shots/tour_palace_phone.jpg","tour":"city.palace","ui":1,"t":3},
+{"out":"shots/tour_well_phone.jpg","tour":"city.well","ui":1,"t":3},
+{"out":"shots/tour_moor_phone.jpg","tour":"city.moor","ui":1,"t":3}
+]}

@@ -1,0 +1,29 @@
+{"w":900,"h":600,"address":"?tour=city","tol":0.02,"eval":[
+{"js":"['a tour asked for: the bar is shown, at its first stop', document.body.classList.contains('tour'), getComputedStyle(document.getElementById('tour')).display, [...document.getElementById('tourHere').children].map((e) => e.textContent).join(', ')]","expect":["a tour asked for: the bar is shown, at its first stop",true,"flex","On arriving, 1 of 8"]},
+{"js":"['the visitor is at that stop, and the address names it', __dbg.P.x, __dbg.P.y, __dbg.P.z, location.search]","expect":["the visitor is at that stop, and the address names it",0,6,30,"?tour=city.round"]},
+{"js":"['a tour is swum alone: no connection for presence, chat or voice', __dbg.net.client === null, __dbg.net.state, __dbg.voice === null]","expect":["a tour is swum alone: no connection for presence, chat or voice",true,"closed",true]},
+{"js":"['the way out is the page with no tour', document.getElementById('tourExit').getAttribute('href') === location.pathname, location.pathname.includes('tour')]","expect":["the way out is the page with no tour",true,false]},
+{"js":"(history.replaceState(null, '', '?paint=off&tour=city.round#kept'), document.getElementById('tourNext').click(), ['next: the temple, and the rest of the address is kept', [...document.getElementById('tourHere').children].map((e) => e.textContent).join(', '), __dbg.P.x, __dbg.P.y, __dbg.P.z, location.search, location.hash])","expect":["next: the temple, and the rest of the address is kept","The temple, 2 of 8",0,6,-22,"?paint=off&tour=city.temple","#kept"]},
+{"js":"['the way out keeps what else the address holds, and drops the tour', document.getElementById('tourExit').getAttribute('href') === location.pathname + '?paint=off#kept']","expect":["the way out keeps what else the address holds, and drops the tour",true]},
+{"js":"(__dbg.view({ at: [10, 9, 20], t: 9 }), document.getElementById('tourHere').click(), ['swum away, then the words pressed: back at the view', __dbg.P.x, __dbg.P.y, __dbg.P.z])","expect":["swum away, then the words pressed: back at the view",0,6,-22]},
+{"js":"(__dbg.view({ at: [10, 9, 20], t: 9 }), ['swum away again, and the address still names the stop', location.search, location.hash])","expect":["swum away again, and the address still names the stop","?paint=off&tour=city.temple","#kept"]},
+{"reload":true},
+{"js":"['the page loaded again: the same stop by the address alone, and the rest of the address kept', [...document.getElementById('tourHere').children].map((e) => e.textContent).join(', '), __dbg.P.x, __dbg.P.y, __dbg.P.z, location.search, location.hash]","expect":["the page loaded again: the same stop by the address alone, and the rest of the address kept","The temple, 2 of 8",0,6,-22,"?paint=off&tour=city.temple","#kept"]},
+{"js":"['and still alone', __dbg.net.client === null]","expect":["and still alone",true]},
+{"js":"(history.replaceState(null, '', location.pathname + '?tour=city.temple'), document.getElementById('tourPrev').click(), document.getElementById('tourPrev').click(), ['back from the first is the last: over the Well, looking down it', [...document.getElementById('tourHere').children].map((e) => e.textContent).join(', '), location.search, __dbg.P.x, __dbg.P.y, __dbg.P.z, +(__dbg.P.pitch * 180 / Math.PI).toFixed(1)])","expect":["back from the first is the last: over the Well, looking down it","The moor door, 8 of 8","?tour=city.moor",-34,5,45.5,-75]},
+{"js":"(document.getElementById('tourNext').click(), ['next from the last is the first', [...document.getElementById('tourHere').children].map((e) => e.textContent).join(', '), location.search])","expect":["next from the last is the first","On arriving, 1 of 8","?tour=city.round"]},
+{"js":"(__dbg.view({ tour: 'city.theatre' }), ['a shot may name a stop: the same view, and the bar and the address are that stop\\'s', __dbg.P.x, __dbg.P.y, __dbg.P.z, __dbg.zoom, [...document.getElementById('tourHere').children].map((e) => e.textContent).join(', '), location.search])","expect":["a shot may name a stop: the same view, and the bar and the address are that stop's",-33,9,8,1,"The theatre, 4 of 8","?tour=city.theatre"]},
+{"js":"(__dbg.view({ at: [10, 9, 20], t: 9 }), document.getElementById('tourHere').click(), ['and the words pressed after it come back to that stop, not to the one before', __dbg.P.x, __dbg.P.y, __dbg.P.z])","expect":["and the words pressed after it come back to that stop, not to the one before",-33,9,8]},
+{"js":"(__dbg.view({ tour: 'city.theatre', zoom: 2 }), ['a shot may bring the view nearer', __dbg.zoom])","expect":["a shot may bring the view nearer",2]},
+{"js":"(__dbg.view({ tour: 'city.theatre', t: 5, after: 1.2 }), ['the next is as near as usual again; a shot may give a time, and be some seconds after it', __dbg.zoom, +__dbg.clock.toFixed(3)])","expect":["the next is as near as usual again; a shot may give a time, and be some seconds after it",1,6.2]}
+],"shots":[
+{"out":"shots/tour_round.jpg","tour":"city.round","ui":1,"t":3},
+{"out":"shots/tour_temple.jpg","tour":"city.temple","ui":1,"t":3},
+{"out":"shots/tour_interstice.jpg","tour":"city.interstice","ui":1,"t":3},
+{"out":"shots/tour_theatre.jpg","tour":"city.theatre","ui":1,"t":3},
+{"out":"shots/tour_theatre_near.jpg","tour":"city.theatre","zoom":2,"ui":1,"t":3},
+{"out":"shots/tour_light.jpg","tour":"city.light","ui":1,"t":3},
+{"out":"shots/tour_palace.jpg","tour":"city.palace","ui":1,"t":3},
+{"out":"shots/tour_well.jpg","tour":"city.well","ui":1,"t":3},
+{"out":"shots/tour_moor.jpg","tour":"city.moor","ui":1,"t":3}
+]}

@@ -6,7 +6,7 @@
 // ===========================================================================
 
 const net = wwwadVisitors({
-  url: wwwadServerUrl(), camera, view: canvas,
+  url: tour ? null : wwwadServerUrl(), camera, view: canvas,       // a tour is swum alone (78-tour.js)
   me: () => [P.x, P.y, P.z, P.yaw, P.pitch],               // the middle of the body, and the way it looks: round, and up or down
   draw: (list) => drawVisitors(list),
   headHeight: DOLPHIN.name,

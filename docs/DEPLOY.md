@@ -156,6 +156,16 @@ the right thumb meanwhile and the view should turn without the
 stick letting go. Deployed by Giles that evening and tried by a
 friend of his on her iPhone: fixed.
 
+**Tours, and `wwwad-core` `e7389ac`** (1 January 2027;
+`docs/DESIGN.md`, "Tours for Giles to look at"). The page alone
+changed (the pin brings only a test tool), so `git pull` and the
+build line are enough, with no restart ("Updating"). To check it,
+put `?tour=city` after the site's address: the page should open
+where a visitor arrives, with a bar at the foot, nobody else there
+and no way to sign in, and the arrows should step through eight
+views. Load the page again at any of them: it should open at the
+same one.
+
 ## What it is
 
 | | |
