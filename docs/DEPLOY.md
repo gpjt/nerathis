@@ -164,7 +164,8 @@ put `?tour=city` after the site's address: the page should open
 where a visitor arrives, with a bar at the foot, nobody else there
 and no way to sign in, and the arrows should step through eight
 views. Load the page again at any of them: it should open at the
-same one.
+same one. Deployed by Giles on 1 January 2027, after he had looked
+at the tour from a served working copy.
 
 ## What it is
 
