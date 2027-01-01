@@ -152,7 +152,7 @@ has been checked in headless Chromium only.
   (decision 30 in `world-wide-wad`'s design note; `wwwad-core`'s
   `docs/STATIC.md` is the account of such files), in
   `static/pictures/`. Until then the build wrote them into the page as
-  text, and the page was 260 kB; it is now 150 kB. `place.json` lists
+  text, and the page was 260 kB; then it was 150 kB. `place.json` lists
   the folder under `static`, the build writes its name and address
   into the page (`build.mjs`), and `75-portals.js` asks for each
   picture by name (`wwwadStatic('pictures', ...)`) as it makes the

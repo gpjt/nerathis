@@ -172,9 +172,10 @@ In the order you will come to them:
 
 - **Settle how Giles will look at work in progress, if it is not
   settled.** He looks mostly on a phone. The working copy is served
-  to it by `npm run serve -- --host` and an address of this machine's
-  on a private network of his, with no sign-in set up, so that every
-  visitor there is a watcher. Which network the machine is opened to
+  to it by `npm run serve -- --host <address>`, the address being one
+  of this machine's on a private network of his (ask him for it the
+  first time), with no sign-in set up, so that every visitor there
+  is a watcher. Which network the machine is opened to
   is his decision, **and the address is his: do not write it in the
   repository**, nor the machine's name. Before you send a first
   link, check that the server answers at it, with the page you have

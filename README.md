@@ -18,9 +18,12 @@ and Hainmoor, and each of those has a portal here.
 The portals lead to the other sites' real addresses, which are written
 in the source as a link's is in a page; so do those of a page built on
 a developer's machine. After a `git pull` that changes `package.json`, run
-`npm install` before building. See `docs/DESIGN.md`; `docs/DEPLOY.md`
-is how it is deployed, at `nerathis.gpjt.dev` (by Giles, on 12 December
-2026).
+`npm install` before building. Since then it has gained voice chat
+(21 December 2026), sign-in for anyone with a Google account and a
+link to a privacy page (30 December), and tours, links that open the
+page alone at a view (`?tour=city`, 1 January 2027). See
+`docs/DESIGN.md`; `docs/DEPLOY.md` is how it is deployed, at
+`nerathis.gpjt.dev` (by Giles, first on 12 December 2026).
 
 ## Commands
 
@@ -28,7 +31,9 @@ is how it is deployed, at `nerathis.gpjt.dev` (by Giles, on 12 December
 npm install
 npx playwright install chromium     # once, for the tests; or set CHROME_PATH
 npm run check                       # build + syntax check
-npm test                            # build, then the tests (about a minute)
+npm test                            # build, then the tests (some minutes; longer if another site's tests are running)
+npm run test:tour                   # one part of it: the tours
+npm run shot -- '<spec>'            # build, then one picture of your own, to be looked at
 npm run shots                       # build, then pictures of the scene into shots/, to be looked at
 npm run serve                       # build, then serve it on http://127.0.0.1:8768/
 ```
