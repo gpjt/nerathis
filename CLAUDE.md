@@ -95,6 +95,9 @@ npm run serve       # http://127.0.0.1:8768/
 
 The tests assert: a failed check prints `FAIL` and the exit code is 1.
 They check behaviour, not appearance. Run browser tests one at a time.
+Another site's tests on the same machine count too: the tools wait for
+those by themselves (since wwwad-core `47b8c79`), and say whose they
+are waiting for.
 
 ## Rules for working here
 

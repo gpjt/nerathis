@@ -668,6 +668,15 @@ Headless Chromium; nobody has opened this tour on a device.
 Moved with it to `wwwad-core` `e7389ac`, whose shot tool the
 tests use. The whole suite passes (exit 0) on that pin with the
 tour in.
+
+**Moved to wwwad-core `47b8c79`: one site's browser tests at a
+time** (1 January 2027). A test tool alone: the first browser a
+test process starts waits for its turn on the machine, so that
+this site's tests and another's, started by agents that know
+nothing of each other, do not run together (core's
+`docs/TESTING.md`, "The tools"). Nothing a visitor meets changed,
+and nothing is to be deployed for it. `npm run test:tour` passes
+on the pin.
 The walking library has the same two comparisons where a thumb
 comes down, and there they cost less: a second thumb on one
 side takes over from the first. To be put right there too.
