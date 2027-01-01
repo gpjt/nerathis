@@ -179,7 +179,9 @@ in "Updating". **He ran it that night, for this site and the other,
 and reports that "all looks good"**: the line ends by listing the
 server's program and saying the service is active, and he was asked
 to sign in and join in after. That update was of the commit before
-the guard, so the guard itself has not yet run on the machine.
+the guard. The guard went out after it by the short update, the
+same night, which "ran with no errors": so the build found the
+pinned commits installed and a `.venv` there, and said nothing.
 "Updating" now says which update to use by one test alone
 (are `package.json` or `place.json` touched?), and the build
 refuses or warns (`docs/DESIGN.md`).
