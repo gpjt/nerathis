@@ -121,6 +121,14 @@ are waiting for.
 - **Names and chat are untrusted text.** Never put them into `innerHTML`,
   a shader or a URL without escaping. Use `wwwadCleanName`,
   `wwwadCleanText` and `wwwadCleanColour` from core.
+- **A deploy is the whole update whenever `package.json` or
+  `place.json` is touched**, whatever the change is for: a pin moved
+  for a test tool alone has still moved. Never give Giles an
+  `npm ci` without `uv sync` and a restart after it: it takes the
+  server's `.venv` away, and the site then runs from memory until it
+  next restarts and cannot (`docs/DEPLOY.md`, "Updating" and "Left
+  with no `.venv`"). Say which update it is by looking at those two
+  files in the commits being deployed, not by what the change means.
 - **Keys and people's addresses never go in the repo.** Do not ask Giles
   to paste a secret into a conversation.
 - **A change to the protocol is a design decision**, made in core and

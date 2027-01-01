@@ -677,6 +677,27 @@ nothing of each other, do not run together (core's
 `docs/TESTING.md`, "The tools"). Nothing a visitor meets changed,
 and nothing is to be deployed for it. `npm run test:tour` passes
 on the pin.
+
+**The build checks what it is built from** (1 January 2027).
+On the deployed machine this site's server was found with no
+program on disk to start from (`docs/DEPLOY.md`, "Left with no
+`.venv`"): updates that moved a pin had been put out as if
+only the page had changed, with an `npm ci` and no `uv sync`
+or restart after it. Two blocks in `build.mjs`, taken from
+Amagasa Street, whose new keeper found the fault and built
+them: before anything is written, the build compares each
+dependency that `package.json` pins to a commit with what npm
+says it installed, and refuses if they differ; and after
+building it prints a `NOTE` if the server has no `.venv`. It
+does not fail for that, since a fresh copy on a developer's
+machine has none until `npm run serve` or a test makes one.
+Tried by hand here in four cases: as it stands (built, the
+same page byte for byte as without the blocks); a pin changed
+in `package.json` (refused, nothing written); the `.venv`
+moved aside (built, with the `NOTE`); npm's record moved aside
+(refused). No test in the suite does any of it. Not yet run
+on the deployed machine: the cure went out that night from the
+commit before it, and Giles reports that all looks good.
 The walking library has the same two comparisons where a thumb
 comes down, and there they cost less: a second thumb on one
 side takes over from the first. To be put right there too.
