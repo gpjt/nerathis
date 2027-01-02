@@ -65,6 +65,12 @@ const SITE = site(), SHOTS = SITE.shots, FLAG = SITE.flag;
   check('from outside he is drawn', await until('!window.__dbg.visitors()[0].hidden'), await others());
   for (let i = 1; i <= 12; i++) { ben.move([0.5 - i * 0.04, 12 - i * 0.25, 24 + i * 0.48], 180, 0); await new Promise((r) => setTimeout(r, 110)); }       // he swims to where she is
   check('with her eye inside his body, he is not drawn', await until('window.__dbg.visitors()[0].hidden'), await others());
+  // His dolphin's eyes are where he is, and its body lies behind them (until 2 January 2027 its middle was there, and each of these two went the other way).
+  for (let i = 1; i <= 3; i++) { ben.move([0.02 - i * 0.007, 9, 29.76 - i * 0.32], 180, 0); await new Promise((r) => setTimeout(r, 110)); }       // he backs off to 1.2 m in front of her, still facing her
+  check('facing her from 1.2 m, his nose is short of her eye, and he is drawn', await until('!window.__dbg.visitors()[0].hidden'), await others());
+  for (let i = 1; i <= 8; i++) { ben.move([0, 9, 28.8 + i * 0.4], 180, 0); await new Promise((r) => setTimeout(r, 110)); }       // and swims on through her, to 2 m past
+  check('2 m past her and facing away, his body is where she is, and he is not drawn', await until('window.__dbg.visitors()[0].hidden'), await others());
+  for (let i = 1; i <= 5; i++) { ben.move([0, 9, 32 - i * 0.448], 180, 0); await new Promise((r) => setTimeout(r, 110)); }       // back to where he was
   check('the server refused him nothing on the way', benErrors.length === 0, benErrors);
 
   ben.move([0.02, 29, 29.76], 180, 0);                      // twenty metres straight up in one go

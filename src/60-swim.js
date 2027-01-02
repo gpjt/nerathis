@@ -6,14 +6,16 @@
 // who arrives gently floats with their eyes just out of the water.
 //
 // This is Nerathis's own, written fresh; it uses nothing of the walking code
-// the other sites share. Positions are the middle of the body.
+// the other sites share. A position is where its visitor sees from. Their
+// dolphin's eyes are drawn there (70-dolphins.js), and it is the middle of
+// the half-metre ball that is kept out of stone.
 // ===========================================================================
 
 const SWIM = { cruise: 3.4, hurry: 7.2, back: 1.8, turn: 1.9, tilt: 1.2, radius: 0.5, float: 0.22, gravity: 9.8, step: 0.65 };       // metres a second, radians a second, metres
 // The city's places: name, x, y, z, heading in degrees (0 = north, 90 = west), and optionally how far up one looks there. The last three are where a visitor
 // from each of the other sites arrives, by the portal that leads back. The same list is in place.json, which the server reads;
 // a test checks that the two agree.
-const PLACES = [['The Round', 0, 6, 30, 0], ['Temple', 0, 6, -22, 0], ['Theatre', -30, 8, 4, 90], ['Houses', 14, 8, 12, 232], ['Arches', -46, 6, -22, 0], ['The Light', 44, 5, -22, 0], ['The Well', -34, 6, 58, 0],
+const PLACES = [['The Round', 0, 6, 30, 0], ['Temple', 0, 6, -22, 0], ['Theatre', -30, 8, 4, 90], ['Houses', 14, 8, 12, 232], ['Arches', -46, 6, -24.5, 0], ['The Light', 44, 5, -22, 0], ['The Well', -34, 6, 58, 0],
   ['Interstice door', 0, 5, -58.5, 180], ['Palazzo door', 44, 15.2, -39.6, 180], ['Hainmoor door', -34, -14.5, 44, 0, 70]];
 // Places by portals are left out of the Places menu, so that portals are found by swimming. They are still places: the site at
 // the other end of each portal asks for its one by name.
@@ -49,7 +51,7 @@ function resolve(fromX, fromZ) {
       let dx = P.x - cx, dy = P.y - cy, dz = P.z - cz; const d2 = dx * dx + dy * dy + dz * dz;
       if (d2 >= R * R) continue;
       if (d2 > 1e-9) { const d = Math.sqrt(d2), push = (R - d) / d; P.x += dx * push; P.y += dy * push; P.z += dz * push; continue; }
-      // the middle of the body is inside the box: leave by the nearest face
+      // the swimmer's own position is inside the box: leave by the nearest face
       const out = [[P.x - b.min[0], -1, 0, 0], [b.max[0] - P.x, 1, 0, 0], [P.y - b.min[1], 0, -1, 0], [b.max[1] - P.y, 0, 1, 0], [P.z - b.min[2], 0, 0, -1], [b.max[2] - P.z, 0, 0, 1]].sort((a, c) => a[0] - c[0])[0];
       P.x += out[1] * (out[0] + R); P.y += out[2] * (out[0] + R); P.z += out[3] * (out[0] + R);
     }
@@ -65,7 +67,7 @@ function resolve(fromX, fromZ) {
   }
   // Solid ground. A swimmer rides up over a rise no higher than a step (a stair, a tier of the theatre); anything higher is a wall
   // to them (the temple's platform, the side of the well's shaft), and they are kept on the side they came from.
-  // The ground under a body is the highest under any part of it: its middle and eight points round its girth.
+  // The ground under that ball is the highest under any part of it: its middle and eight points round its girth.
   const groundUnder = (x, z) => { let h = groundAt(x, z); for (const [dx, dz] of GIRTH) { const v = groundAt(x + dx * R, z + dz * R); if (v > h) h = v; } return h; };
   const under = (x, z) => groundUnder(x, z) + R - P.y;
   if (under(P.x, P.z) > SWIM.step) {

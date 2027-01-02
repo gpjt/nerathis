@@ -1,15 +1,21 @@
 // ===========================================================================
-// How other visitors look here: dolphins. Each is drawn where its visitor is
-// (the middle of the body), pointing the way they look, up and down as well as
+// How other visitors look here: dolphins. Each is drawn with its eyes where
+// its visitor is, since that is where its visitor sees from, and the body
+// lies behind them. It points the way they look, up and down as well as
 // round, with its tail beating as it moves. A visitor's colour is a stripe
 // along each flank.
+//
+// Until 2 January 2027 the middle of the body was where its visitor is, a
+// metre behind where they see from, so that its nose was through whatever
+// they swam up to. Nothing keeps the rest of the body out of stone: one that
+// turns right round against a wall has its tail in it until it swims off.
 //
 // The shared code (wwwad-core's wwwad-visitors.js) keeps the list of who is
 // here and hands it to drawVisitors each frame. Visitors are not colliders.
 // ===========================================================================
 
 const VISITOR_MAX = 32;                                    // how many visitors from the network are drawn at once
-const DOLPHIN = { pivot: 0.5, name: 0.62 };                // where the tail joins the body, metres behind the middle; and how far above the middle a name goes
+const DOLPHIN = { pivot: 0.5, name: 0.62, eyes: [0.045, -0.93] };      // where the tail joins the body, metres behind the middle; how far above its visitor a name goes; and where the eyes are from the middle: up, and along (the nose is toward -z)
 let drawVisitors = () => 0;                                // set by buildVisitors; draws the visitors in the list and says how many
 
 function buildVisitors() {
@@ -55,6 +61,7 @@ function buildVisitors() {
       const v = list[i], going = Math.hypot(v.speed, v.rise);
       v.tilt = v.pitch || 0;                                 // they point where their visitor looks, as the swimmer does
       euler.set(v.tilt, v.yaw, 0); turn.setFromEuler(euler); at.set(v.x, v.y, v.z); size.set(v.s, v.s * v.tall, v.s);
+      at.sub(off.set(0, DOLPHIN.eyes[0] * size.y, DOLPHIN.eyes[1] * size.z).applyQuaternion(turn));      // the visitor is at the eyes, so the middle of the body is behind them
       // Someone whose body the eye is inside (two people at one spot, as when one has just joined in) is not drawn: the inside of a dolphin is no view.
       nose.set(0, 0, -1).applyQuaternion(turn); off.copy(camera.position).sub(at); off.addScaledVector(nose, -clamp(off.dot(nose), -1.3, 1.3));
       v.hidden = off.length() < 0.6; if (v.hidden) size.setScalar(0);

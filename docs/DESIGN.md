@@ -84,7 +84,8 @@ has been checked in headless Chromium only.
   faster, they leave the water, fall under gravity, and come back in.
   Nobody can fly: in the air there is nothing to push against.
 - **Other people are dolphins** (`src/70-dolphins.js`), about 2.6 m
-  long, grey-blue above and pale below, drawn where their visitor is (the
+  long, grey-blue above and pale below, drawn with their eyes where
+  their visitor is and the body behind (until 2 January 2027, the
   middle of the body). The tail beats as they move.
 - **A visitor's colour is a stripe along each flank.** It was first the
   colour of the eyes; Giles tried that on 11 December 2026 and found it
@@ -309,8 +310,9 @@ calls do without**, so that the two files can become one:
   has no length when someone looks straight up or down. Someone
   straight above or below is on neither side.
 - **Full volume out to three metres** (`fullWithin: 3`), where the
-  street has one and a half. A dolphin is 2.6 m long, and the eye is
-  at its middle.
+  street has one and a half. A dolphin is 2.6 m long. (Its visitor
+  was at its middle when this was set, and is at its eyes since 2
+  January 2027; the three metres were left.)
 - **A site with no sound of its own.** The street has its rain, and
   its loudspeaker is "the site's mix": rain and voices. Nerathis is
   silent. So here the loudspeaker is voices alone, and it and its
@@ -551,7 +553,8 @@ for eight seconds at the most. The same core can tell a site what
 figure its visitor wears, so that their view can be put at its
 eyes; **Nerathis does not use that**, taking no avatars. Where a
 swimmer sees from (the middle of a dolphin, a metre behind its
-eyes) is a question of its own, still to be put to Giles. Nothing
+eyes) was a question of its own, answered on 2 January 2027: "A
+dolphin is drawn with its eyes where its visitor is", below. Nothing
 in `src/` changed, and the whole suite passes on the new pin.
 Deployed by Giles on 30 December 2026, who tried it and found it
 right.
@@ -627,6 +630,10 @@ notes record no earlier trial of this place on an iPhone.
 two on her iPhone**: "She confirms that it's fixed." So the
 cure is right on an iPhone; what numbers her phone gives its
 touches was not looked at.
+The walking library had the same two comparisons where a thumb
+comes down, and there they cost less: a second thumb on one
+side took over from the first. Put right there in `wwwad-walk`
+`6ef3ccb`, on 1 January 2027.
 
 **Tours for Giles to look at** (1 January 2027). Giles would have
 every site's agent answer "give it a go" with links to views of
@@ -698,9 +705,56 @@ moved aside (built, with the `NOTE`); npm's record moved aside
 (refused). No test in the suite does any of it. Run on the
 deployed machine that night, by the short update after the cure:
 no refusal and no `NOTE` (Giles: "no errors").
-The walking library has the same two comparisons where a thumb
-comes down, and there they cost less: a second thumb on one
-side takes over from the first. To be put right there too.
+
+**A dolphin is drawn with its eyes where its visitor is** (2
+January 2027; Giles: "Yes, the eyes way"). A visitor sees from
+their own position, and a dolphin was drawn with the middle of
+its body there, 0.93 m behind its eyes. So its nose was 1.31 m
+ahead of where its visitor saw from: 0.8 m through any wall they
+swam up to (nobody gets nearer than half a metre), and out of
+the far side of a thin one; and two people 2.2 m apart had their
+noses 0.9 m from each other's view (1.8 m now). The change moves
+the drawing and nothing else: the body is put 0.93 m back along
+the way it points (`src/70-dolphins.js`, one line). What the
+swimmer sees, how they collide and what is sent are all as they
+were.
+**Shown to Giles first as a trial**: a switch in the address
+that drew them the old way, and a tour of four views with
+dolphins put in them by the clock (to a thin wall and back, face
+to face, turning on the spot, swimming round), served to him on
+his own network. Eighteen pictures of those views, both ways,
+were looked at here, and five at a phone's shape. The switch,
+the tour and the means of putting dolphins into a stop were
+taken out once he had chosen.
+**What it costs, and is queued**: a dolphin turns about its
+head, not its middle; and one that has turned right round hard
+against a wall has 2 m of its body in the stone until it swims
+off, where the old way had 1.1 m of tail there. Giles: "I'd like
+to work out a way around that, but yes, it's OK for now", as a
+task of its own, low on the list (the project's design note has
+it). One way was thought through and not tried: keeping the
+whole body out of stone by collision. The channel on the Arches
+is 1.8 m wide, and a body 2.6 m long that could not pass through
+stone could not turn round or look up in it.
+**The Arches place moved 2.5 m north**, to `[-46, 6, -24.5]`,
+here and in `place.json` (Giles agreed): it had its visitor's
+back half a metre from the theatre's outer wall, so an arriving
+dolphin would have had 2 m of body in it (1.1 m before). No
+other site asks for that place by name. No other Place has any
+of the body in stone (measured in the page, along the body's
+length, against the colliders).
+**A name** stays 0.62 m above its visitor, which is now over the
+head and not the fin: pictures of a real visitor side on,
+facing, and looking steeply up and down were looked at and sent
+to Giles. `fullWithin` stays 3.
+**Checked**: `test/server.cjs` has two new checks, each of which
+went the other way before: facing the page's visitor from 1.2 m
+the other dolphin is drawn, and 2 m past them and facing away it
+is not (their eye is inside its body).
+The whole suite passes (exit 0) with them. Headless Chromium
+only; nobody has yet met another dolphin drawn this way. Not
+deployed. `place.json` is touched, so the deploy is the whole
+update.
 
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM

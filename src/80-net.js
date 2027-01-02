@@ -7,7 +7,7 @@
 
 const net = wwwadVisitors({
   url: tour ? null : wwwadServerUrl(), camera, view: canvas,       // a tour is swum alone (78-tour.js)
-  me: () => [P.x, P.y, P.z, P.yaw, P.pitch],               // the middle of the body, and the way it looks: round, and up or down
+  me: () => [P.x, P.y, P.z, P.yaw, P.pitch],               // where they see from, which is where their dolphin's eyes are drawn, and the way it looks: round, and up or down
   draw: (list) => drawVisitors(list),
   headHeight: DOLPHIN.name,
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),
