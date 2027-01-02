@@ -330,8 +330,9 @@ heard:
 - The reverb (`90-main.js`): amount 0.3, length 1.6 s, brightness
   1200 Hz, starting after 30 ms, fading with distance by 0.35. Meant
   as a long, dull wash, as of water. Claude's guesses. The menu's
-  Advanced part is how Giles tuned the street's by ear, and gives
-  the numbers back as JSON.
+  "Tuning" (called "Advanced" until 2 January 2027, and since
+  then shown only at `?sound=tune`) is how Giles tuned the
+  street's by ear, and gives the numbers back as JSON.
 
 **The buttons at the top are pictures now**, in the street's order
 and drawing: loudspeaker with its arrow, microphone, Places (a pin),
@@ -705,6 +706,24 @@ moved aside (built, with the `NOTE`); npm's record moved aside
 (refused). No test in the suite does any of it. Run on the
 deployed machine that night, by the short update after the cure:
 no refusal and no `NOTE` (Giles: "no errors").
+
+**Moved to wwwad-core `c8f8e23`: the voice numbers are the owner's
+"Tuning"** (2 January 2027). The sound menu's "Advanced" section,
+which every denizen had, is now "Tuning" and is shown only when
+the page's address ends `?sound=tune`: the voice code's numbers,
+"Reset tuning", "Copy settings as JSON" and the line about the
+nearest voice. No browser remembers those numbers now, and what
+one held is dropped when it next loads the page. Signing in comes
+back to the plain address, so whoever tunes signs in and joins in
+first and then opens that one. **Nerathis's reverb is still
+Claude's guesses**: this is where Giles would set it. Nothing in
+`src/` changed but a comment. `test/voice.cjs`, which is this
+site's own, follows core's: Ben opens the place at that address
+after joining in, and Ada at the plain one has no such section.
+The whole suite passes (exit 0) on the pin, and the menu at a
+phone's shape was looked at, with "Tuning" in it
+(`shots/sound_phone_menu.jpg`). Headless Chromium. Not deployed:
+`package.json` is touched, so it is the whole update.
 
 **A dolphin is drawn with its eyes where its visitor is** (2
 January 2027; Giles: "Yes, the eyes way"). A visitor sees from

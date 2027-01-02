@@ -228,8 +228,9 @@ In the order you will come to them:
   question is which of two looks better, or how much of something is
   right (a colour, a size, a speed), a switch or a slider on the
   page, for a while, answers it faster than rounds of pictures: the
-  sound menu's Advanced part does this for how the water answers a
-  voice. Show the
+  sound menu's "Tuning" does this for how the water answers a
+  voice (it is shown only at `?sound=tune`, to someone who has
+  joined in). Show the
   number it is at, so that they can send it back to you. A setting
   in the address (`?tour=city.temple&paint=off`) is kept from
   stop to stop, so two links can show the two ways. When the choice
@@ -290,5 +291,11 @@ In the order you will come to them:
 - Say what a claim rests on: read in the source, shown by a test,
   documented, or only plausible.
 - Commit or push only when asked. Commit directly to `main`.
+- **Deploy commands, and what to try after them, are given only
+  once what they deploy is pushed.** Ask whether to commit and push
+  in a message with no deploy command in it, and give the commands
+  in the message that reports the push. A command that stands above
+  a closing question is easily run before the question is read
+  (Giles, 2 January 2027).
 
 - **To move to a newer core**, run `npm install "git+https://github.com/gpjt/wwwad-core.git#<commit>"`. Editing the commit in `package.json` and running `npm install` keeps the old one, because the lock file still names it.

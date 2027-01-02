@@ -70,7 +70,7 @@ async function main() {
     // three metres, where the street has one and a half. place.json's radius is larger to match.
     fullWithin: 3,
     // How the water answers a voice: a long, dull wash. Claude's guesses, 21 December 2026, heard by nobody: for Giles to
-    // tune by ear with the sound menu's Advanced part, which gives the numbers back as JSON.
+    // tune by ear under "Tuning" in the sound menu, which is shown at ?sound=tune and gives the numbers back as JSON.
     tune: { reverb: 0.3, reverbSeconds: 1.6, reverbBright: 1200, reverbDelayMs: 30, reverbFar: 0.35 },
     changed: (what) => { if (sound) sound.voiceChanged(what); }, notice: (text) => { if (sound) sound.note(text); } });
   sound = wwwadSound({ buttons: $('sound'), box: $('soundBox'), buttonClass: 'chip',

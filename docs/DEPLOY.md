@@ -209,6 +209,17 @@ not jarring": it turns about its head, and a turning movement of
 its own would carry it. Improving how a dolphin moves is on the
 project's list.
 
+**Moved to `wwwad-core` `c8f8e23`: "Tuning" at `?sound=tune`** (2
+January 2027; `docs/DESIGN.md` has the change). The whole update,
+since `package.json` is touched. To check it, signed in and joined
+in with the sound on: at the plain address the sound menu should
+hold "Voices" and "Reset the volume" and nothing under them; with
+`?sound=tune` on the end of the address it should also hold
+"Tuning", open, with eight controls, "Reset tuning", "Copy
+settings as JSON" and a line about the nearest voice. A number
+moved there is back at the site's own when the page is loaded
+again ("Reverb amount" is 0.3 here).
+
 ## What it is
 
 | | |
