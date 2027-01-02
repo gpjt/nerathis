@@ -197,6 +197,18 @@ views. Load the page again at any of them: it should open at the
 same one. Deployed by Giles on 1 January 2027, after he had looked
 at the tour from a served working copy.
 
+**A dolphin drawn with its eyes where its visitor is** (2 January
+2027, commit `dbaa638`; `docs/DESIGN.md` has the change). The
+whole update, since `place.json` is touched (the Arches place
+moved). Deployed by Giles that day by the one line in "Updating",
+and tried by him with two devices signed in: a nose stops short
+of a wall swum up to; two dolphins face to face do not fill each
+other's view; one arriving at the Arches is clear of the wall
+behind it. A dolphin turning on the spot is "not quite right, but
+not jarring": it turns about its head, and a turning movement of
+its own would carry it. Improving how a dolphin moves is on the
+project's list.
+
 ## What it is
 
 | | |

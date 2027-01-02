@@ -751,10 +751,15 @@ to Giles. `fullWithin` stays 3.
 went the other way before: facing the page's visitor from 1.2 m
 the other dolphin is drawn, and 2 m past them and facing away it
 is not (their eye is inside its body).
-The whole suite passes (exit 0) with them. Headless Chromium
-only; nobody has yet met another dolphin drawn this way. Not
-deployed. `place.json` is touched, so the deploy is the whole
-update.
+The whole suite passes (exit 0) with them, in headless Chromium.
+**Deployed and tried by Giles on 2 January 2027**, two devices
+signed in: the nose stops short of a wall, two face to face do
+not fill each other's view, and an arrival at the Arches is
+clear of the wall. Turning on the spot is "not quite right, but
+not jarring. If we had a good turning animation it would work
+fine": a dolphin's body is stiff but for its tail, and it turns
+about its head. Improving how a dolphin moves is on the
+project's list.
 
 **Deployed** by Giles on 12 December 2026, at `nerathis.gpjt.dev`, by
 `docs/DEPLOY.md` and `deploy/nerathis.service`: a fourth site on the VM
