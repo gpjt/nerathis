@@ -218,7 +218,11 @@ hold "Voices" and "Reset the volume" and nothing under them; with
 "Tuning", open, with eight controls, "Reset tuning", "Copy
 settings as JSON" and a line about the nearest voice. A number
 moved there is back at the site's own when the page is loaded
-again ("Reverb amount" is 0.3 here).
+again ("Reverb amount" is 0.3 here). **Deployed by Giles, 2
+January 2027, who tried all three on the live site:** no such
+section at the plain address; "Tuning" with its controls at
+`?sound=tune`; a number moved and back at the site's own after a
+reload.
 
 ## What it is
 

@@ -722,8 +722,10 @@ site's own, follows core's: Ben opens the place at that address
 after joining in, and Ada at the plain one has no such section.
 The whole suite passes (exit 0) on the pin, and the menu at a
 phone's shape was looked at, with "Tuning" in it
-(`shots/sound_phone_menu.jpg`). Headless Chromium. Not deployed:
-`package.json` is touched, so it is the whole update.
+(`shots/sound_phone_menu.jpg`). Headless Chromium. **Deployed
+the same day, and tried by Giles on the live site:** nothing of
+it at the plain address, "Tuning" at `?sound=tune`, and a number
+moved there back at the site's own after a reload.
 
 **A dolphin is drawn with its eyes where its visitor is** (2
 January 2027; Giles: "Yes, the eyes way"). A visitor sees from
